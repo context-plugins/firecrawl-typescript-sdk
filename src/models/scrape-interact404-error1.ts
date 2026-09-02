@@ -1,0 +1,12 @@
+import { s, type Schema } from "../core/index.js";
+
+export type ScrapeInteract404Error1 = {
+  success?: boolean;
+  error?: string;
+};
+
+export const scrapeInteract404Error1Schema: Schema<ScrapeInteract404Error1> =
+  s.object<ScrapeInteract404Error1>({
+    success: s.optional(s.boolean()),
+    error: s.optional(s.string()),
+  });

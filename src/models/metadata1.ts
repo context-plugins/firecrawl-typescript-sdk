@@ -1,0 +1,43 @@
+import { s, type Schema } from "../core/index.js";
+import { descriptionSchema, type Description } from "./unions/description.js";
+import { keywordsSchema, type Keywords } from "./unions/keywords.js";
+import { language1Schema, type Language1 } from "./unions/language1.js";
+import { titleSchema, type Title } from "./unions/title.js";
+
+export type Metadata1 = {
+  title?: Title;
+  description?: Description;
+  language?: Language1 | null;
+  sourceUrl?: string;
+  url?: string;
+  keywords?: Keywords;
+  ogLocaleAlternate?: string[];
+  anyOtherMetadata?: string;
+  statusCode?: number;
+  numPages?: number;
+  totalPages?: number;
+  error?: string | null;
+  concurrencyLimited?: boolean;
+  concurrencyQueueDurationMs?: number;
+};
+
+export const metadata1Schema: Schema<Metadata1> = s.object<Metadata1>({
+  title: s.optional(s.lazy(() => titleSchema)),
+  description: s.optional(s.lazy(() => descriptionSchema)),
+  language: s.optionalNullable(s.lazy(() => language1Schema)),
+  sourceUrl: s.optional(s.string()),
+  url: s.optional(s.string()),
+  keywords: s.optional(s.lazy(() => keywordsSchema)),
+  ogLocaleAlternate: s.optional(s.array(s.string())),
+  anyOtherMetadata: s.optional(s.string()),
+  statusCode: s.optional(s.number()),
+  numPages: s.optional(s.number()),
+  totalPages: s.optional(s.number()),
+  error: s.optionalNullable(s.string()),
+  concurrencyLimited: s.optional(s.boolean()),
+  concurrencyQueueDurationMs: s.optional(s.number()),
+  _keysMap: {
+    sourceUrl: "sourceURL",
+    anyOtherMetadata: "<any other metadata>",
+  },
+});

@@ -1,0 +1,11 @@
+import { s, type Schema } from "../core/index.js";
+
+export type Scrape429Error2 = {
+  success?: boolean;
+  error?: string;
+};
+
+export const scrape429Error2Schema: Schema<Scrape429Error2> = s.object<Scrape429Error2>({
+  success: s.optional(s.boolean()),
+  error: s.optional(s.string()),
+});

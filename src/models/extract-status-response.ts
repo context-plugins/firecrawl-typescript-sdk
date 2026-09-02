@@ -1,0 +1,18 @@
+import { s, type Schema } from "../core/index.js";
+import { status4Schema, type Status4 } from "./status4.js";
+
+export type ExtractStatusResponse = {
+  success?: boolean;
+  data?: Record<string, unknown>;
+  status?: Status4;
+  expiresAt?: Date;
+  tokensUsed?: number;
+};
+
+export const extractStatusResponseSchema: Schema<ExtractStatusResponse> = s.object<ExtractStatusResponse>({
+  success: s.optional(s.boolean()),
+  data: s.optional(s.record(s.string(), s.unknown())),
+  status: s.optional(s.lazy(() => status4Schema)),
+  expiresAt: s.optional(s.dateTime()),
+  tokensUsed: s.optional(s.number()),
+});

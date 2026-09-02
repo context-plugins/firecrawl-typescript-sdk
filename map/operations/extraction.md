@@ -1,0 +1,50 @@
+<!-- Generated file — do not edit; regenerated with the SDK. -->
+
+# Extraction — operations
+
+Accessor: `client.extraction` · Source: `src/resources/extraction.ts` · 2 operations · Request and error types: namespace `Extraction`
+
+**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `firecrawl-api`; the `Source` path is where to **read** the shape, never what to import. `ResponseError` and the runtime error family are excluded — see sdk-map.md.
+
+### extractData
+
+- **Signature**: `extractData(request: Extraction.ExtractDataRequest, options?: RequestOptions): ApiPromise<ExtractResponse, Extraction.ExtractDataError>`
+- **Wire**: `POST /extract`
+- **Auth**: `bearerAuth`
+- **Request body**: `application/json` — the `body` field
+- **Returns**: `ExtractResponse`
+- **Error**: `Extraction.ExtractDataError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error arms**: `"extract400Error1"` [400] `Extract400Error1` · `"extract500Error1"` [500] `Extract500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+
+**Fields** — `Extraction.ExtractDataRequest` (1):
+
+| Field | Channel | Type | Req |
+| --- | --- | --- | --- |
+| `body` | `body` | `ExtractRequest` | yes |
+
+| Type | Schema value | Source |
+| --- | --- | --- |
+| `ExtractRequest` | `extractRequestSchema` | `src/models/extract-request.ts` |
+| `ExtractResponse` | `extractResponseSchema` | `src/models/extract-response.ts` |
+| `Extract400Error1` | `extract400Error1Schema` | `src/models/extract400-error1.ts` |
+| `Extract500Error1` | `extract500Error1Schema` | `src/models/extract500-error1.ts` |
+
+### getExtractStatus
+
+- **Signature**: `getExtractStatus(request: Extraction.GetExtractStatusRequest, options?: RequestOptions): ApiPromise<ExtractStatusResponse, ResponseError>`
+- **Wire**: `GET /extract/{id}`
+- **Auth**: `bearerAuth`
+- **Request body**: none — no `Content-Type` header is sent
+- **Returns**: `ExtractStatusResponse`
+- **Error**: `ResponseError` — untyped, `payload.kind` always `"undeclared"`
+
+**Fields** — `Extraction.GetExtractStatusRequest` (1):
+
+| Field | Channel | Type | Req |
+| --- | --- | --- | --- |
+| `id` | `path` | `string` | yes |
+
+| Type | Schema value | Source |
+| --- | --- | --- |
+| `ExtractStatusResponse` | `extractStatusResponseSchema` | `src/models/extract-status-response.ts` |
+

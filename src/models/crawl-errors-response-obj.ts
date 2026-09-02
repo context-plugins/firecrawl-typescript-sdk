@@ -1,0 +1,12 @@
+import { s, type Schema } from "../core/index.js";
+import { errorSchema, type Error } from "./error.js";
+
+export type CrawlErrorsResponseObj = {
+  errors?: Error[];
+  robotsBlocked?: string[];
+};
+
+export const crawlErrorsResponseObjSchema: Schema<CrawlErrorsResponseObj> = s.object<CrawlErrorsResponseObj>({
+  errors: s.optional(s.array(s.lazy(() => errorSchema))),
+  robotsBlocked: s.optional(s.array(s.string())),
+});

@@ -1,0 +1,82 @@
+import type { AuthSchemes } from "../auth-schemes.js";
+import type { ApiPromise, Declared, ErrorDecoders, RawClient, RequestOptions } from "../core/index.js";
+import { ResponseError, s } from "../core/index.js";
+import { extractRequestSchema, type ExtractRequest } from "../models/extract-request.js";
+import { extractResponseSchema, type ExtractResponse } from "../models/extract-response.js";
+import {
+  extractStatusResponseSchema,
+  type ExtractStatusResponse,
+} from "../models/extract-status-response.js";
+import { extract400Error1Schema, type Extract400Error1 } from "../models/extract400-error1.js";
+import { extract500Error1Schema, type Extract500Error1 } from "../models/extract500-error1.js";
+import type { Servers } from "../servers.js";
+
+export class Extraction {
+  readonly #rawClient: RawClient;
+  readonly #servers: Servers;
+  readonly #auth: AuthSchemes;
+
+  constructor(rawClient: RawClient, servers: Servers, auth: AuthSchemes) {
+    this.#rawClient = rawClient;
+    this.#servers = servers;
+    this.#auth = auth;
+  }
+
+  extractData(
+    request: Extraction.ExtractDataRequest,
+    options?: RequestOptions,
+  ): ApiPromise<ExtractResponse, Extraction.ExtractDataError> {
+    return this.#rawClient.execute(
+      {
+        method: "POST",
+        url: this.#servers.default("/extract"),
+        auth: this.#auth.bearerAuth,
+        body: { kind: "json", value: request.body, schema: extractRequestSchema },
+      },
+      {
+        success: { kind: "json", schema: extractResponseSchema },
+        errorFactory: Extraction.ExtractDataError,
+      },
+      options,
+    );
+  }
+
+  getExtractStatus(
+    request: Extraction.GetExtractStatusRequest,
+    options?: RequestOptions,
+  ): ApiPromise<ExtractStatusResponse, ResponseError> {
+    return this.#rawClient.execute<ExtractStatusResponse, ResponseError>(
+      {
+        method: "GET",
+        url: this.#servers.default("/extract/{id}"),
+        auth: this.#auth.bearerAuth,
+        pathParams: [{ name: "id", value: request.id, schema: s.string() }],
+        body: { kind: "empty" },
+      },
+      {
+        success: { kind: "json", schema: extractStatusResponseSchema },
+        errorFactory: ResponseError,
+      },
+      options,
+    );
+  }
+}
+
+export namespace Extraction {
+  export type ExtractDataRequest = {
+    body: ExtractRequest;
+  };
+
+  export class ExtractDataError extends ResponseError<
+    Declared<"extract400Error1", Extract400Error1> | Declared<"extract500Error1", Extract500Error1>
+  > {
+    static readonly errors: ErrorDecoders<ExtractDataError> = [
+      { on: 400, kind: "extract400Error1", decode: { kind: "json", schema: extract400Error1Schema } },
+      { on: 500, kind: "extract500Error1", decode: { kind: "json", schema: extract500Error1Schema } },
+    ];
+  }
+
+  export type GetExtractStatusRequest = {
+    id: string;
+  };
+}

@@ -1,0 +1,2884 @@
+# Reference
+
+> Source: [FirecrawlApiClient](src/client.ts)
+
+## Monitoring
+
+> Source: [Monitoring](src/resources/monitoring.ts)
+
+<details>
+<summary><code>createMonitor(request: Monitoring.CreateMonitorRequest, options?: RequestOptions): ApiPromise&lt;MonitorResponse, Monitoring.CreateMonitorError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.monitoring.createMonitor({ body });
+  // TODO: Handle 'response' of type MonitorResponse
+} catch (err) {
+  if (err instanceof Monitoring.CreateMonitorError && err.payload.kind === "error400") {
+    // TODO: Handle 'err.payload' — the "error400" arm declares no body
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>body</code> | <code>[MonitorCreateRequest](src/models/monitor-create-request.ts)</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[MonitorResponse](src/models/monitor-response.ts)</code>
+
+**OnError**: <code>[Monitoring.CreateMonitorError](src/resources/monitoring.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>deleteMonitor(request: Monitoring.DeleteMonitorRequest, options?: RequestOptions): ApiPromise&lt;SuccessResponse, Monitoring.DeleteMonitorError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.monitoring.deleteMonitor({ monitorId });
+  // TODO: Handle 'response' of type SuccessResponse
+} catch (err) {
+  if (err instanceof Monitoring.DeleteMonitorError && err.payload.kind === "error404") {
+    // TODO: Handle 'err.payload' — the "error404" arm declares no body
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>monitorId</code> | <code>string</code> | The monitor ID |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[SuccessResponse](src/models/success-response.ts)</code>
+
+**OnError**: <code>[Monitoring.DeleteMonitorError](src/resources/monitoring.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>getMonitor(request: Monitoring.GetMonitorRequest, options?: RequestOptions): ApiPromise&lt;MonitorResponse, Monitoring.GetMonitorError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.monitoring.getMonitor({ monitorId });
+  // TODO: Handle 'response' of type MonitorResponse
+} catch (err) {
+  if (err instanceof Monitoring.GetMonitorError && err.payload.kind === "error404") {
+    // TODO: Handle 'err.payload' — the "error404" arm declares no body
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>monitorId</code> | <code>string</code> | The monitor ID |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[MonitorResponse](src/models/monitor-response.ts)</code>
+
+**OnError**: <code>[Monitoring.GetMonitorError](src/resources/monitoring.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>getMonitorCheck(request: Monitoring.GetMonitorCheckRequest, options?: RequestOptions): ApiPromise&lt;MonitorCheckDetailResponse, Monitoring.GetMonitorCheckError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.monitoring.getMonitorCheck({ monitorId, checkId });
+  // TODO: Handle 'response' of type MonitorCheckDetailResponse
+} catch (err) {
+  if (err instanceof Monitoring.GetMonitorCheckError && err.payload.kind === "error404") {
+    // TODO: Handle 'err.payload' — the "error404" arm declares no body
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>monitorId</code> | <code>string</code> | The monitor ID |
+| <code>checkId</code> | <code>string</code> | The monitor check ID |
+| <code>limit?</code> | <code>number</code> | - |
+| <code>skip?</code> | <code>number</code> | Number of page results to skip. Use the `next` URL from the previous response for pagination. |
+| <code>status?</code> | <code>[Status3](src/models/status3.ts)</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[MonitorCheckDetailResponse](src/models/monitor-check-detail-response.ts)</code>
+
+**OnError**: <code>[Monitoring.GetMonitorCheckError](src/resources/monitoring.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>listMonitorChecks(request: Monitoring.ListMonitorChecksRequest, options?: RequestOptions): ApiPromise&lt;MonitorCheckListResponse, ResponseError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.monitoring.listMonitorChecks({ monitorId });
+  // TODO: Handle 'response' of type MonitorCheckListResponse
+} catch (err) {
+  // TODO: Handle 'err' of type ResponseError
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>monitorId</code> | <code>string</code> | The monitor ID |
+| <code>limit?</code> | <code>number</code> | - |
+| <code>offset?</code> | <code>number</code> | - |
+| <code>status?</code> | <code>[Status2](src/models/status2.ts)</code> | Filter checks by status. |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[MonitorCheckListResponse](src/models/monitor-check-list-response.ts)</code>
+
+**OnError**: <code>[ResponseError](src/core/response-error.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>listMonitors(request: Monitoring.ListMonitorsRequest, options?: RequestOptions): ApiPromise&lt;MonitorListResponse, ResponseError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.monitoring.listMonitors();
+  // TODO: Handle 'response' of type MonitorListResponse
+} catch (err) {
+  // TODO: Handle 'err' of type ResponseError
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>limit?</code> | <code>number</code> | - |
+| <code>offset?</code> | <code>number</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[MonitorListResponse](src/models/monitor-list-response.ts)</code>
+
+**OnError**: <code>[ResponseError](src/core/response-error.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>runMonitor(request: Monitoring.RunMonitorRequest, options?: RequestOptions): ApiPromise&lt;MonitorRunResponse, Monitoring.RunMonitorError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.monitoring.runMonitor({ monitorId });
+  // TODO: Handle 'response' of type MonitorRunResponse
+} catch (err) {
+  if (err instanceof Monitoring.RunMonitorError && err.payload.kind === "error409") {
+    // TODO: Handle 'err.payload' — the "error409" arm declares no body
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>monitorId</code> | <code>string</code> | The monitor ID |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[MonitorRunResponse](src/models/monitor-run-response.ts)</code>
+
+**OnError**: <code>[Monitoring.RunMonitorError](src/resources/monitoring.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>updateMonitor(request: Monitoring.UpdateMonitorRequest, options?: RequestOptions): ApiPromise&lt;MonitorResponse, Monitoring.UpdateMonitorError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.monitoring.updateMonitor({ monitorId, body });
+  // TODO: Handle 'response' of type MonitorResponse
+} catch (err) {
+  if (err instanceof Monitoring.UpdateMonitorError && err.payload.kind === "error404") {
+    // TODO: Handle 'err.payload' — the "error404" arm declares no body
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>monitorId</code> | <code>string</code> | The monitor ID |
+| <code>body</code> | <code>[MonitorUpdateRequest](src/models/monitor-update-request.ts)</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[MonitorResponse](src/models/monitor-response.ts)</code>
+
+**OnError**: <code>[Monitoring.UpdateMonitorError](src/resources/monitoring.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+## Scraping
+
+> Source: [Scraping](src/resources/scraping.ts)
+
+<details>
+<summary><code>cancelBatchScrape(request: Scraping.CancelBatchScrapeRequest, options?: RequestOptions): ApiPromise&lt;BatchScrapeResponse, Scraping.CancelBatchScrapeError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.scraping.cancelBatchScrape({ id });
+  // TODO: Handle 'response' of type BatchScrapeResponse
+} catch (err) {
+  if (err instanceof Scraping.CancelBatchScrapeError && err.payload.kind === "batchScrape404Error1") {
+    // TODO: Handle 'err.payload.body' of type BatchScrape404Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | The ID of the batch scrape job |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[BatchScrapeResponse](src/models/batch-scrape-response.ts)</code>
+
+**OnError**: <code>[Scraping.CancelBatchScrapeError](src/resources/scraping.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>getBatchScrapeErrors(request: Scraping.GetBatchScrapeErrorsRequest, options?: RequestOptions): ApiPromise&lt;CrawlErrorsResponseObj, Scraping.GetBatchScrapeErrorsError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.scraping.getBatchScrapeErrors({ id });
+  // TODO: Handle 'response' of type CrawlErrorsResponseObj
+} catch (err) {
+  if (
+    err instanceof Scraping.GetBatchScrapeErrorsError && err.payload.kind === "batchScrapeErrors402Error1"
+  ) {
+    // TODO: Handle 'err.payload.body' of type BatchScrapeErrors402Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | The ID of the batch scrape job |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[CrawlErrorsResponseObj](src/models/crawl-errors-response-obj.ts)</code>
+
+**OnError**: <code>[Scraping.GetBatchScrapeErrorsError](src/resources/scraping.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>getBatchScrapeStatus(request: Scraping.GetBatchScrapeStatusRequest, options?: RequestOptions): ApiPromise&lt;BatchScrapeStatusResponseObj, Scraping.GetBatchScrapeStatusError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.scraping.getBatchScrapeStatus({ id });
+  // TODO: Handle 'response' of type BatchScrapeStatusResponseObj
+} catch (err) {
+  if (err instanceof Scraping.GetBatchScrapeStatusError && err.payload.kind === "batchScrape402Error1") {
+    // TODO: Handle 'err.payload.body' of type BatchScrape402Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | The ID of the batch scrape job |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[BatchScrapeStatusResponseObj](src/models/batch-scrape-status-response-obj.ts)</code>
+
+**OnError**: <code>[Scraping.GetBatchScrapeStatusError](src/resources/scraping.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>getScrapeStatus(request: Scraping.GetScrapeStatusRequest, options?: RequestOptions): ApiPromise&lt;ScrapeResponse, Scraping.GetScrapeStatusError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.scraping.getScrapeStatus({ jobId });
+  // TODO: Handle 'response' of type ScrapeResponse
+} catch (err) {
+  if (err instanceof Scraping.GetScrapeStatusError && err.payload.kind === "scrape402Error21") {
+    // TODO: Handle 'err.payload.body' of type Scrape402Error21
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>jobId</code> | <code>string</code> | The ID of the job |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[ScrapeResponse](src/models/scrape-response.ts)</code>
+
+**OnError**: <code>[Scraping.GetScrapeStatusError](src/resources/scraping.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>interactWithScrapeBrowserSession(request: Scraping.InteractWithScrapeBrowserSessionRequest, options?: RequestOptions): ApiPromise&lt;ScrapeInteractResponse, Scraping.InteractWithScrapeBrowserSessionError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.scraping.interactWithScrapeBrowserSession({ jobId, body });
+  // TODO: Handle 'response' of type ScrapeInteractResponse
+} catch (err) {
+  if (
+    err instanceof Scraping.InteractWithScrapeBrowserSessionError &&
+      err.payload.kind === "scrapeInteract400Error1"
+  ) {
+    // TODO: Handle 'err.payload.body' of type ScrapeInteract400Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>jobId</code> | <code>string</code> | The scrape job ID |
+| <code>body</code> | <code>[ScrapeInteractRequest](src/models/scrape-interact-request.ts)</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[ScrapeInteractResponse](src/models/scrape-interact-response.ts)</code>
+
+**OnError**: <code>[Scraping.InteractWithScrapeBrowserSessionError](src/resources/scraping.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>parseFile(options?: RequestOptions): ApiPromise&lt;ScrapeResponse, Scraping.ParseFileError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.scraping.parseFile();
+  // TODO: Handle 'response' of type ScrapeResponse
+} catch (err) {
+  if (err instanceof Scraping.ParseFileError && err.payload.kind === "parse400Error1") {
+    // TODO: Handle 'err.payload.body' of type Parse400Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[ScrapeResponse](src/models/scrape-response.ts)</code>
+
+**OnError**: <code>[Scraping.ParseFileError](src/resources/scraping.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>scrapeAndExtractFromUrl(request: Scraping.ScrapeAndExtractFromUrlRequest, options?: RequestOptions): ApiPromise&lt;ScrapeResponse, Scraping.ScrapeAndExtractFromUrlError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.scraping.scrapeAndExtractFromUrl({ body });
+  // TODO: Handle 'response' of type ScrapeResponse
+} catch (err) {
+  if (err instanceof Scraping.ScrapeAndExtractFromUrlError && err.payload.kind === "scrape402Error1") {
+    // TODO: Handle 'err.payload.body' of type Scrape402Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>body</code> | <code>[ScrapeRequest](src/models/scrape-request.ts)</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[ScrapeResponse](src/models/scrape-response.ts)</code>
+
+**OnError**: <code>[Scraping.ScrapeAndExtractFromUrlError](src/resources/scraping.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>scrapeAndExtractFromUrls(request: Scraping.ScrapeAndExtractFromUrlsRequest, options?: RequestOptions): ApiPromise&lt;BatchScrapeResponseObj, Scraping.ScrapeAndExtractFromUrlsError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.scraping.scrapeAndExtractFromUrls({ body });
+  // TODO: Handle 'response' of type BatchScrapeResponseObj
+} catch (err) {
+  if (err instanceof Scraping.ScrapeAndExtractFromUrlsError && err.payload.kind === "batchScrape402Error1") {
+    // TODO: Handle 'err.payload.body' of type BatchScrape402Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>body</code> | <code>[BatchScrapeRequest](src/models/batch-scrape-request.ts)</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[BatchScrapeResponseObj](src/models/batch-scrape-response-obj.ts)</code>
+
+**OnError**: <code>[Scraping.ScrapeAndExtractFromUrlsError](src/resources/scraping.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>stopInteractiveScrapeBrowserSession(request: Scraping.StopInteractiveScrapeBrowserSessionRequest, options?: RequestOptions): ApiPromise&lt;SuccessResponse, Scraping.StopInteractiveScrapeBrowserSessionError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.scraping.stopInteractiveScrapeBrowserSession({ jobId });
+  // TODO: Handle 'response' of type SuccessResponse
+} catch (err) {
+  if (
+    err instanceof Scraping.StopInteractiveScrapeBrowserSessionError &&
+      err.payload.kind === "scrapeInteract403Error1"
+  ) {
+    // TODO: Handle 'err.payload.body' of type ScrapeInteract403Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>jobId</code> | <code>string</code> | The scrape job ID |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[SuccessResponse](src/models/success-response.ts)</code>
+
+**OnError**: <code>[Scraping.StopInteractiveScrapeBrowserSessionError](src/resources/scraping.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+## Crawling
+
+> Source: [Crawling](src/resources/crawling.ts)
+
+<details>
+<summary><code>cancelCrawl(request: Crawling.CancelCrawlRequest, options?: RequestOptions): ApiPromise&lt;CrawlResponse1, Crawling.CancelCrawlError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.crawling.cancelCrawl({ id });
+  // TODO: Handle 'response' of type CrawlResponse1
+} catch (err) {
+  if (err instanceof Crawling.CancelCrawlError && err.payload.kind === "crawl404Error1") {
+    // TODO: Handle 'err.payload.body' of type Crawl404Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | The ID of the crawl job |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[CrawlResponse1](src/models/crawl-response1.ts)</code>
+
+**OnError**: <code>[Crawling.CancelCrawlError](src/resources/crawling.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>crawlParamsPreview(request: Crawling.CrawlParamsPreviewRequestParams, options?: RequestOptions): ApiPromise&lt;CrawlParamsPreviewResponse, Crawling.CrawlParamsPreviewError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.crawling.crawlParamsPreview({ body });
+  // TODO: Handle 'response' of type CrawlParamsPreviewResponse
+} catch (err) {
+  if (err instanceof Crawling.CrawlParamsPreviewError && err.payload.kind === "crawlParamsPreview400Error1") {
+    // TODO: Handle 'err.payload.body' of type CrawlParamsPreview400Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>body</code> | <code>[CrawlParamsPreviewRequest](src/models/crawl-params-preview-request.ts)</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[CrawlParamsPreviewResponse](src/models/crawl-params-preview-response.ts)</code>
+
+**OnError**: <code>[Crawling.CrawlParamsPreviewError](src/resources/crawling.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>crawlUrls(request: Crawling.CrawlUrlsRequest, options?: RequestOptions): ApiPromise&lt;CrawlResponse, Crawling.CrawlUrlsError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.crawling.crawlUrls({ body });
+  // TODO: Handle 'response' of type CrawlResponse
+} catch (err) {
+  if (err instanceof Crawling.CrawlUrlsError && err.payload.kind === "crawl402Error1") {
+    // TODO: Handle 'err.payload.body' of type Crawl402Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>body</code> | <code>[CrawlRequest](src/models/crawl-request.ts)</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[CrawlResponse](src/models/crawl-response.ts)</code>
+
+**OnError**: <code>[Crawling.CrawlUrlsError](src/resources/crawling.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>getActiveCrawls(options?: RequestOptions): ApiPromise&lt;CrawlActiveResponse, Crawling.GetActiveCrawlsError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.crawling.getActiveCrawls();
+  // TODO: Handle 'response' of type CrawlActiveResponse
+} catch (err) {
+  if (err instanceof Crawling.GetActiveCrawlsError && err.payload.kind === "crawlActive402Error1") {
+    // TODO: Handle 'err.payload.body' of type CrawlActive402Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[CrawlActiveResponse](src/models/crawl-active-response.ts)</code>
+
+**OnError**: <code>[Crawling.GetActiveCrawlsError](src/resources/crawling.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>getCrawlErrors(request: Crawling.GetCrawlErrorsRequest, options?: RequestOptions): ApiPromise&lt;CrawlErrorsResponseObj, Crawling.GetCrawlErrorsError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.crawling.getCrawlErrors({ id });
+  // TODO: Handle 'response' of type CrawlErrorsResponseObj
+} catch (err) {
+  if (err instanceof Crawling.GetCrawlErrorsError && err.payload.kind === "crawlErrors402Error1") {
+    // TODO: Handle 'err.payload.body' of type CrawlErrors402Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | The ID of the crawl job |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[CrawlErrorsResponseObj](src/models/crawl-errors-response-obj.ts)</code>
+
+**OnError**: <code>[Crawling.GetCrawlErrorsError](src/resources/crawling.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>getCrawlStatus(request: Crawling.GetCrawlStatusRequest, options?: RequestOptions): ApiPromise&lt;CrawlStatusResponseObj, Crawling.GetCrawlStatusError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.crawling.getCrawlStatus({ id });
+  // TODO: Handle 'response' of type CrawlStatusResponseObj
+} catch (err) {
+  if (err instanceof Crawling.GetCrawlStatusError && err.payload.kind === "crawl402Error1") {
+    // TODO: Handle 'err.payload.body' of type Crawl402Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | The ID of the crawl job |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[CrawlStatusResponseObj](src/models/crawl-status-response-obj.ts)</code>
+
+**OnError**: <code>[Crawling.GetCrawlStatusError](src/resources/crawling.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+## Mapping
+
+> Source: [Mapping](src/resources/mapping.ts)
+
+<details>
+<summary><code>mapUrls(request: Mapping.MapUrlsRequest, options?: RequestOptions): ApiPromise&lt;MapResponse, Mapping.MapUrlsError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.mapping.mapUrls({ body });
+  // TODO: Handle 'response' of type MapResponse
+} catch (err) {
+  if (err instanceof Mapping.MapUrlsError && err.payload.kind === "map402Error1") {
+    // TODO: Handle 'err.payload.body' of type Map402Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>body</code> | <code>[MapRequest](src/models/map-request.ts)</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[MapResponse](src/models/map-response.ts)</code>
+
+**OnError**: <code>[Mapping.MapUrlsError](src/resources/mapping.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+## Extraction
+
+> Source: [Extraction](src/resources/extraction.ts)
+
+<details>
+<summary><code>extractData(request: Extraction.ExtractDataRequest, options?: RequestOptions): ApiPromise&lt;ExtractResponse, Extraction.ExtractDataError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.extraction.extractData({ body });
+  // TODO: Handle 'response' of type ExtractResponse
+} catch (err) {
+  if (err instanceof Extraction.ExtractDataError && err.payload.kind === "extract400Error1") {
+    // TODO: Handle 'err.payload.body' of type Extract400Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>body</code> | <code>[ExtractRequest](src/models/extract-request.ts)</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[ExtractResponse](src/models/extract-response.ts)</code>
+
+**OnError**: <code>[Extraction.ExtractDataError](src/resources/extraction.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>getExtractStatus(request: Extraction.GetExtractStatusRequest, options?: RequestOptions): ApiPromise&lt;ExtractStatusResponse, ResponseError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.extraction.getExtractStatus({ id });
+  // TODO: Handle 'response' of type ExtractStatusResponse
+} catch (err) {
+  // TODO: Handle 'err' of type ResponseError
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | The ID of the extract job |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[ExtractStatusResponse](src/models/extract-status-response.ts)</code>
+
+**OnError**: <code>[ResponseError](src/core/response-error.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+## Agent
+
+> Source: [Agent](src/resources/agent.ts)
+
+<details>
+<summary><code>cancelAgent(request: Agent.CancelAgentRequest, options?: RequestOptions): ApiPromise&lt;SuccessResponse, ResponseError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.agent.cancelAgent({ jobId });
+  // TODO: Handle 'response' of type SuccessResponse
+} catch (err) {
+  // TODO: Handle 'err' of type ResponseError
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>jobId</code> | <code>string</code> | The ID of the agent job |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[SuccessResponse](src/models/success-response.ts)</code>
+
+**OnError**: <code>[ResponseError](src/core/response-error.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>getAgentStatus(request: Agent.GetAgentStatusRequest, options?: RequestOptions): ApiPromise&lt;AgentResponse1, ResponseError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.agent.getAgentStatus({ jobId });
+  // TODO: Handle 'response' of type AgentResponse1
+} catch (err) {
+  // TODO: Handle 'err' of type ResponseError
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>jobId</code> | <code>string</code> | The ID of the agent job |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[AgentResponse1](src/models/agent-response1.ts)</code>
+
+**OnError**: <code>[ResponseError](src/core/response-error.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>startAgent(request: Agent.StartAgentRequest, options?: RequestOptions): ApiPromise&lt;AgentResponse, Agent.StartAgentError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.agent.startAgent({ body });
+  // TODO: Handle 'response' of type AgentResponse
+} catch (err) {
+  if (err instanceof Agent.StartAgentError && err.payload.kind === "agent402Error1") {
+    // TODO: Handle 'err.payload.body' of type Agent402Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>body</code> | <code>[AgentRequest](src/models/agent-request.ts)</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[AgentResponse](src/models/agent-response.ts)</code>
+
+**OnError**: <code>[Agent.StartAgentError](src/resources/agent.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+## Billing
+
+> Source: [Billing](src/resources/billing.ts)
+
+<details>
+<summary><code>getCreditUsage(options?: RequestOptions): ApiPromise&lt;TeamCreditUsageResponse, Billing.GetCreditUsageError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.billing.getCreditUsage();
+  // TODO: Handle 'response' of type TeamCreditUsageResponse
+} catch (err) {
+  if (err instanceof Billing.GetCreditUsageError && err.payload.kind === "teamCreditUsage404Error1") {
+    // TODO: Handle 'err.payload.body' of type TeamCreditUsage404Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[TeamCreditUsageResponse](src/models/team-credit-usage-response.ts)</code>
+
+**OnError**: <code>[Billing.GetCreditUsageError](src/resources/billing.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>getHistoricalCreditUsage(request: Billing.GetHistoricalCreditUsageRequest, options?: RequestOptions): ApiPromise&lt;TeamCreditUsageHistoricalResponse, Billing.GetHistoricalCreditUsageError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.billing.getHistoricalCreditUsage();
+  // TODO: Handle 'response' of type TeamCreditUsageHistoricalResponse
+} catch (err) {
+  if (
+    err instanceof Billing.GetHistoricalCreditUsageError &&
+      err.payload.kind === "teamCreditUsageHistorical500Error1"
+  ) {
+    // TODO: Handle 'err.payload.body' of type TeamCreditUsageHistorical500Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>byApiKey?</code> | <code>boolean</code> | Get historical credit usage by API key |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[TeamCreditUsageHistoricalResponse](src/models/team-credit-usage-historical-response.ts)</code>
+
+**OnError**: <code>[Billing.GetHistoricalCreditUsageError](src/resources/billing.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>getHistoricalTokenUsage(request: Billing.GetHistoricalTokenUsageRequest, options?: RequestOptions): ApiPromise&lt;TeamTokenUsageHistoricalResponse, Billing.GetHistoricalTokenUsageError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.billing.getHistoricalTokenUsage();
+  // TODO: Handle 'response' of type TeamTokenUsageHistoricalResponse
+} catch (err) {
+  if (
+    err instanceof Billing.GetHistoricalTokenUsageError &&
+      err.payload.kind === "teamTokenUsageHistorical500Error1"
+  ) {
+    // TODO: Handle 'err.payload.body' of type TeamTokenUsageHistorical500Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>byApiKey?</code> | <code>boolean</code> | Get historical token usage by API key |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[TeamTokenUsageHistoricalResponse](src/models/team-token-usage-historical-response.ts)</code>
+
+**OnError**: <code>[Billing.GetHistoricalTokenUsageError](src/resources/billing.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>getTokenUsage(options?: RequestOptions): ApiPromise&lt;TeamTokenUsageResponse, Billing.GetTokenUsageError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.billing.getTokenUsage();
+  // TODO: Handle 'response' of type TeamTokenUsageResponse
+} catch (err) {
+  if (err instanceof Billing.GetTokenUsageError && err.payload.kind === "teamTokenUsage404Error1") {
+    // TODO: Handle 'err.payload.body' of type TeamTokenUsage404Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[TeamTokenUsageResponse](src/models/team-token-usage-response.ts)</code>
+
+**OnError**: <code>[Billing.GetTokenUsageError](src/resources/billing.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+## Miscellaneous
+
+> Source: [Miscellaneous](src/resources/miscellaneous.ts)
+
+<details>
+<summary><code>getQueueStatus(options?: RequestOptions): ApiPromise&lt;TeamQueueStatusResponse, ResponseError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.miscellaneous.getQueueStatus();
+  // TODO: Handle 'response' of type TeamQueueStatusResponse
+} catch (err) {
+  // TODO: Handle 'err' of type ResponseError
+}
+```
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[TeamQueueStatusResponse](src/models/team-queue-status-response.ts)</code>
+
+**OnError**: <code>[ResponseError](src/core/response-error.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+## Account
+
+> Source: [Account](src/resources/account.ts)
+
+<details>
+<summary><code>getActivity(request: Account.GetActivityRequest, options?: RequestOptions): ApiPromise&lt;TeamActivityResponse, ResponseError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Lists your team's recent API activity from the last 24 hours. Returns metadata about each job including the job ID, which can be used with the corresponding GET endpoint (e.g. GET /crawl/{id}) to retrieve full results. Supports cursor-based pagination and filtering by endpoint.
+
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.account.getActivity();
+  // TODO: Handle 'response' of type TeamActivityResponse
+} catch (err) {
+  // TODO: Handle 'err' of type ResponseError
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>endpoint?</code> | <code>[Endpoint1](src/models/endpoint1.ts)</code> | Filter by endpoint |
+| <code>limit?</code> | <code>number</code> | Maximum number of results per page |
+| <code>cursor?</code> | <code>string</code> | Cursor for pagination. Use the cursor value from the previous response. |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[TeamActivityResponse](src/models/team-activity-response.ts)</code>
+
+**OnError**: <code>[ResponseError](src/core/response-error.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+## Search
+
+> Source: [Search](src/resources/search.ts)
+
+<details>
+<summary><code>searchAndScrape(request: Search.SearchAndScrapeRequest, options?: RequestOptions): ApiPromise&lt;SearchResponse, Search.SearchAndScrapeError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.search.searchAndScrape({ body });
+  // TODO: Handle 'response' of type SearchResponse
+} catch (err) {
+  if (err instanceof Search.SearchAndScrapeError && err.payload.kind === "search408Error1") {
+    // TODO: Handle 'err.payload.body' of type Search408Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>body</code> | <code>[SearchRequest](src/models/search-request.ts)</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[SearchResponse](src/models/search-response.ts)</code>
+
+**OnError**: <code>[Search.SearchAndScrapeError](src/resources/search.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>submitSearchFeedback(request: Search.SubmitSearchFeedbackRequest, options?: RequestOptions): ApiPromise&lt;FeedbackResponse, Search.SubmitSearchFeedbackError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.search.submitSearchFeedback({ jobId, body });
+  // TODO: Handle 'response' of type FeedbackResponse
+} catch (err) {
+  if (err instanceof Search.SubmitSearchFeedbackError && err.payload.kind === "feedbackErrorResponse") {
+    // TODO: Handle 'err.payload.body' of type FeedbackErrorResponse
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>jobId</code> | <code>string</code> | Search job id returned by /search. |
+| <code>body</code> | <code>[SearchFeedbackRequest](src/models/search-feedback-request.ts)</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[FeedbackResponse](src/models/feedback-response.ts)</code>
+
+**OnError**: <code>[Search.SubmitSearchFeedbackError](src/resources/search.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+## Interact
+
+> Source: [Interact](src/resources/interact.ts)
+
+<details>
+<summary><code>createBrowserSession(request: Interact.CreateBrowserSessionRequest, options?: RequestOptions): ApiPromise&lt;InteractResponse, Interact.CreateBrowserSessionError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.interact.createBrowserSession({ body });
+  // TODO: Handle 'response' of type InteractResponse
+} catch (err) {
+  if (err instanceof Interact.CreateBrowserSessionError && err.payload.kind === "interact402Error1") {
+    // TODO: Handle 'err.payload.body' of type Interact402Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>body</code> | <code>[InteractRequest](src/models/interact-request.ts)</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[InteractResponse](src/models/interact-response.ts)</code>
+
+**OnError**: <code>[Interact.CreateBrowserSessionError](src/resources/interact.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>deleteBrowserSession(request: Interact.DeleteBrowserSessionRequest, options?: RequestOptions): ApiPromise&lt;InteractResponse2, Interact.DeleteBrowserSessionError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.interact.deleteBrowserSession({ sessionId });
+  // TODO: Handle 'response' of type InteractResponse2
+} catch (err) {
+  if (err instanceof Interact.DeleteBrowserSessionError && err.payload.kind === "interact402Error1") {
+    // TODO: Handle 'err.payload.body' of type Interact402Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>sessionId</code> | <code>string</code> | The interact session ID |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[InteractResponse2](src/models/interact-response2.ts)</code>
+
+**OnError**: <code>[Interact.DeleteBrowserSessionError](src/resources/interact.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>executeBrowserCode(request: Interact.ExecuteBrowserCodeRequest, options?: RequestOptions): ApiPromise&lt;InteractExecuteResponse, Interact.ExecuteBrowserCodeError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.interact.executeBrowserCode({ sessionId, body });
+  // TODO: Handle 'response' of type InteractExecuteResponse
+} catch (err) {
+  if (err instanceof Interact.ExecuteBrowserCodeError && err.payload.kind === "interactExecute402Error1") {
+    // TODO: Handle 'err.payload.body' of type InteractExecute402Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>sessionId</code> | <code>string</code> | The interact session ID |
+| <code>body</code> | <code>[InteractExecuteRequest](src/models/interact-execute-request.ts)</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[InteractExecuteResponse](src/models/interact-execute-response.ts)</code>
+
+**OnError**: <code>[Interact.ExecuteBrowserCodeError](src/resources/interact.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>listBrowserSessions(request: Interact.ListBrowserSessionsRequest, options?: RequestOptions): ApiPromise&lt;InteractResponse1, Interact.ListBrowserSessionsError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.interact.listBrowserSessions();
+  // TODO: Handle 'response' of type InteractResponse1
+} catch (err) {
+  if (err instanceof Interact.ListBrowserSessionsError && err.payload.kind === "interact402Error1") {
+    // TODO: Handle 'err.payload.body' of type Interact402Error1
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>status?</code> | <code>[Status10](src/models/status10.ts)</code> | Filter sessions by status |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[InteractResponse1](src/models/interact-response1.ts)</code>
+
+**OnError**: <code>[Interact.ListBrowserSessionsError](src/resources/interact.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+## Feedback
+
+> Source: [Feedback](src/resources/feedback.ts)
+
+<details>
+<summary><code>submitEndpointFeedback(request: Feedback.SubmitEndpointFeedbackRequest, options?: RequestOptions): ApiPromise&lt;FeedbackResponse, Feedback.SubmitEndpointFeedbackError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.feedback.submitEndpointFeedback({ body });
+  // TODO: Handle 'response' of type FeedbackResponse
+} catch (err) {
+  if (err instanceof Feedback.SubmitEndpointFeedbackError && err.payload.kind === "feedbackErrorResponse") {
+    // TODO: Handle 'err.payload.body' of type FeedbackErrorResponse
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>body</code> | <code>[EndpointFeedbackRequest](src/models/endpoint-feedback-request.ts)</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[FeedbackResponse](src/models/feedback-response.ts)</code>
+
+**OnError**: <code>[Feedback.SubmitEndpointFeedbackError](src/resources/feedback.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>submitSearchFeedback(request: Feedback.SubmitSearchFeedbackRequest, options?: RequestOptions): ApiPromise&lt;FeedbackResponse, Feedback.SubmitSearchFeedbackError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.feedback.submitSearchFeedback({ jobId, body });
+  // TODO: Handle 'response' of type FeedbackResponse
+} catch (err) {
+  if (err instanceof Feedback.SubmitSearchFeedbackError && err.payload.kind === "feedbackErrorResponse") {
+    // TODO: Handle 'err.payload.body' of type FeedbackErrorResponse
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>jobId</code> | <code>string</code> | Search job id returned by /search. |
+| <code>body</code> | <code>[SearchFeedbackRequest](src/models/search-feedback-request.ts)</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[FeedbackResponse](src/models/feedback-response.ts)</code>
+
+**OnError**: <code>[Feedback.SubmitSearchFeedbackError](src/resources/feedback.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+## Support
+
+> Source: [Support](src/resources/support.ts)
+
+<details>
+<summary><code>askSupportAgent(request: Support.AskSupportAgentRequest, options?: RequestOptions): ApiPromise&lt;SupportAskResponse, Support.AskSupportAgentError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Diagnose Firecrawl job, account, and API usage issues with an AI support agent.
+
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.support.askSupportAgent({ body });
+  // TODO: Handle 'response' of type SupportAskResponse
+} catch (err) {
+  if (err instanceof Support.AskSupportAgentError && err.payload.kind === "supportProxyErrorResponse") {
+    // TODO: Handle 'err.payload.body' of type SupportProxyErrorResponse
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>body</code> | <code>[SupportAskRequest](src/models/support-ask-request.ts)</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[SupportAskResponse](src/models/support-ask-response.ts)</code>
+
+**OnError**: <code>[Support.AskSupportAgentError](src/resources/support.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>searchSupportDocs(request: Support.SearchSupportDocsRequest, options?: RequestOptions): ApiPromise&lt;SupportDocsSearchResponse, Support.SearchSupportDocsError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Answer Firecrawl documentation questions using the public docs corpus.
+
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.support.searchSupportDocs({ body });
+  // TODO: Handle 'response' of type SupportDocsSearchResponse
+} catch (err) {
+  if (err instanceof Support.SearchSupportDocsError && err.payload.kind === "supportProxyErrorResponse") {
+    // TODO: Handle 'err.payload.body' of type SupportProxyErrorResponse
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>body</code> | <code>[SupportDocsSearchRequest](src/models/support-docs-search-request.ts)</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[SupportDocsSearchResponse](src/models/support-docs-search-response.ts)</code>
+
+**OnError**: <code>[Support.SearchSupportDocsError](src/resources/support.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+## ResearchApi
+
+> Source: [ResearchApi](src/resources/research-api.ts)
+
+<details>
+<summary><code>researchGetPaper(request: ResearchApi.ResearchGetPaperRequest, options?: RequestOptions): ApiPromise&lt;SearchResearchPapersResponse, ResearchApi.ResearchGetPaperError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.researchApi.researchGetPaper({ id });
+  // TODO: Handle 'response' of type SearchResearchPapersResponse
+} catch (err) {
+  if (err instanceof ResearchApi.ResearchGetPaperError && err.payload.kind === "error400") {
+    // TODO: Handle 'err.payload' — the "error400" arm declares no body
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Paper reference: a canonical paperId or source-specific primaryId. |
+| <code>query?</code> | <code>string</code> | When present, returns the top matching full-text passages for this question. Omit it to inspect metadata only. |
+| <code>k?</code> | <code>number</code> | Passage count for read mode. Only valid when query is present. |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[SearchResearchPapersResponse](src/models/unions/search-research-papers-response.ts)</code>
+
+**OnError**: <code>[ResearchApi.ResearchGetPaperError](src/resources/research-api.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>researchRelatedPapers(request: ResearchApi.ResearchRelatedPapersRequest, options?: RequestOptions): ApiPromise&lt;ResearchSimilarPapersResponse, ResearchApi.ResearchRelatedPapersError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.researchApi.researchRelatedPapers({ id, intent });
+  // TODO: Handle 'response' of type ResearchSimilarPapersResponse
+} catch (err) {
+  if (err instanceof ResearchApi.ResearchRelatedPapersError && err.payload.kind === "error400") {
+    // TODO: Handle 'err.payload' — the "error400" arm declares no body
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Primary seed paper reference. |
+| <code>intent</code> | <code>string</code> | Natural-language ranking/filtering intent used for semantic ranking. |
+| <code>mode?</code> | <code>[Mode5](src/models/mode5.ts)</code> | Structural expansion mode. |
+| <code>k?</code> | <code>number</code> | Maximum number of related papers to return. |
+| <code>rerank?</code> | <code>boolean</code> | Apply an additional rerank over fused candidates. |
+| <code>anchor?</code> | <code>string</code> | Additional seed paper reference. Repeat this parameter for multiple anchors. |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[ResearchSimilarPapersResponse](src/models/research-similar-papers-response.ts)</code>
+
+**OnError**: <code>[ResearchApi.ResearchRelatedPapersError](src/resources/research-api.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>researchSearchPapers(request: ResearchApi.ResearchSearchPapersRequest, options?: RequestOptions): ApiPromise&lt;ResearchSearchPapersResponse, ResearchApi.ResearchSearchPapersError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.researchApi.researchSearchPapers({ query });
+  // TODO: Handle 'response' of type ResearchSearchPapersResponse
+} catch (err) {
+  if (err instanceof ResearchApi.ResearchSearchPapersError && err.payload.kind === "error400") {
+    // TODO: Handle 'err.payload' — the "error400" arm declares no body
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>query</code> | <code>string</code> | Natural-language paper search query. |
+| <code>k?</code> | <code>number</code> | Maximum number of ranked papers to return. |
+| <code>authors?</code> | <code>string</code> | Author substring filter. Repeat or pass a comma-separated value; all filters must match. |
+| <code>categories?</code> | <code>string</code> | Paper category filter. Repeat or pass a comma-separated value; all filters must match. |
+| <code>from?</code> | <code>string</code> (date) | Inclusive lower bound on created/updated date. |
+| <code>to?</code> | <code>string</code> (date) | Inclusive upper bound on created/updated date. |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[ResearchSearchPapersResponse](src/models/research-search-papers-response.ts)</code>
+
+**OnError**: <code>[ResearchApi.ResearchSearchPapersError](src/resources/research-api.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+## Developer
+
+> Source: [Developer](src/resources/developer.ts)
+
+<details>
+<summary><code>developerSearch(request: Developer.DeveloperSearchRequest, options?: RequestOptions): ApiPromise&lt;DeveloperSearchResponse, Developer.DeveloperSearchError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.developer.developerSearch({ query });
+  // TODO: Handle 'response' of type DeveloperSearchResponse
+} catch (err) {
+  if (err instanceof Developer.DeveloperSearchError && err.payload.kind === "error400") {
+    // TODO: Handle 'err.payload' — the "error400" arm declares no body
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>query</code> | <code>string</code> | Natural-language question or search phrase. |
+| <code>k?</code> | <code>number</code> | Number of ranked results to return. |
+| <code>types?</code> | <code>[Types1](src/models/types1.ts)[]</code> | Result kinds to search. Defaults to all four. Accepts a repeated parameter (`types=issue&types=pull_request`) or one comma-separated value (`types=issue,pull_request`). |
+| <code>repos?</code> | <code>string[]</code> | Repository slugs to scope the repository half of the index to, such as `firecrawl/firecrawl`. Applies to the `issue`, `pull_request`, and `readme` types only. Sent together with `sources`, the two halves are combined rather than intersected, so matching results come back from either. Returns 400 when no repository type is in `types`, reporting that `repos` cannot match any requested type and that you should add repository types or drop `repos`. |
+| <code>sources?</code> | <code>string[]</code> | Documentation source ids to scope the documentation half to, at most 20. Applies to the `doc` type only. Not a fixed enum: ids reflect the documentation sites in the index and the set grows over time, so confirm an id resolves by sending it and reading the `sources` array on the response. Returns 400 with `sources cannot match any requested type; add doc or drop sources` when `doc` is not in `types`. |
+| <code>skills?</code> | <code>[Skills](src/models/skills.ts)</code> | Set to `only` to limit the search to indexed agent-skill files. |
+| <code>passages?</code> | <code>number</code> | Matched passages to return per result. |
+| <code>language?</code> | <code>string</code> | Repository primary language, such as `Rust`. Applies to repository results only; sending it with no `sources` scope returns no `doc` results. See [how the repository filters scope a search](/api-reference/endpoint/developer-search#how-the-repository-filters-scope-a-search). |
+| <code>topic?</code> | <code>string</code> | Repository topic, such as `async`. Applies to repository results only; sending it with no `sources` scope returns no `doc` results. |
+| <code>license?</code> | <code>string</code> | Repository license, such as `MIT`. Applies to repository results only; sending it with no `sources` scope returns no `doc` results. |
+| <code>minStars?</code> | <code>number</code> | Lower bound on repository stars. Applies to repository results only; sending it with no `sources` scope returns no `doc` results. |
+| <code>maxStars?</code> | <code>number</code> | Upper bound on repository stars. Applies to repository results only; sending it with no `sources` scope returns no `doc` results. |
+| <code>archived?</code> | <code>boolean</code> | Include or exclude archived repositories. Applies to repository results only; sending it with no `sources` scope returns no `doc` results. |
+| <code>fork?</code> | <code>boolean</code> | Include or exclude forks. Applies to repository results only; sending it with no `sources` scope returns no `doc` results. |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[DeveloperSearchResponse](src/models/developer-search-response.ts)</code>
+
+**OnError**: <code>[Developer.DeveloperSearchError](src/resources/developer.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>developerSearchPost(request: Developer.DeveloperSearchPostRequest, options?: RequestOptions): ApiPromise&lt;DeveloperSearchResponse, Developer.DeveloperSearchPostError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.developer.developerSearchPost({ body });
+  // TODO: Handle 'response' of type DeveloperSearchResponse
+} catch (err) {
+  if (err instanceof Developer.DeveloperSearchPostError && err.payload.kind === "error400") {
+    // TODO: Handle 'err.payload' — the "error400" arm declares no body
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>body</code> | <code>[SearchDeveloperRequest](src/models/search-developer-request.ts)</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[DeveloperSearchResponse](src/models/developer-search-response.ts)</code>
+
+**OnError**: <code>[Developer.DeveloperSearchPostError](src/resources/developer.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+## ThreatProtection
+
+> Source: [ThreatProtection](src/resources/threat-protection.ts)
+
+<details>
+<summary><code>getThreatProtection(options?: RequestOptions): ApiPromise&lt;TeamThreatProtectionResponse, ThreatProtection.GetThreatProtectionError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.threatProtection.getThreatProtection();
+  // TODO: Handle 'response' of type TeamThreatProtectionResponse
+} catch (err) {
+  if (err instanceof ThreatProtection.GetThreatProtectionError && err.payload.kind === "error403") {
+    // TODO: Handle 'err.payload' — the "error403" arm declares no body
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[TeamThreatProtectionResponse](src/models/team-threat-protection-response.ts)</code>
+
+**OnError**: <code>[ThreatProtection.GetThreatProtectionError](src/resources/threat-protection.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>updateThreatProtection(request: ThreatProtection.UpdateThreatProtectionRequest, options?: RequestOptions): ApiPromise&lt;TeamThreatProtectionResponse, ThreatProtection.UpdateThreatProtectionError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Full-document update. Unspecified fields reset to defaults. Enterprise feature, team admins only.
+
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.threatProtection.updateThreatProtection({ body });
+  // TODO: Handle 'response' of type TeamThreatProtectionResponse
+} catch (err) {
+  if (err instanceof ThreatProtection.UpdateThreatProtectionError && err.payload.kind === "error400") {
+    // TODO: Handle 'err.payload' — the "error400" arm declares no body
+  }
+}
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>body</code> | <code>[TeamThreatProtectionRequest](src/models/team-threat-protection-request.ts)</code> | - |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[TeamThreatProtectionResponse](src/models/team-threat-protection-response.ts)</code>
+
+**OnError**: <code>[ThreatProtection.UpdateThreatProtectionError](src/resources/threat-protection.ts)</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+

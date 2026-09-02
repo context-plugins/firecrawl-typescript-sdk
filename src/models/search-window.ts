@@ -1,0 +1,13 @@
+import { s, type EnumSchema } from "../core/index.js";
+
+export const SearchWindow = {
+  _5M: "5m",
+  _15M: "15m",
+  _1H: "1h",
+  _6H: "6h",
+  _24H: "24h",
+  _7D: "7d",
+} as const;
+export type SearchWindow = (typeof SearchWindow)[keyof typeof SearchWindow] | (string & {});
+
+export const searchWindowSchema: EnumSchema<SearchWindow> = s.enumOf<SearchWindow>(SearchWindow);
