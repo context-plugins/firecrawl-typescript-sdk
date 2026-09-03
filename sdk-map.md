@@ -187,7 +187,7 @@ Take the pair from an operation's **Type sources** table. **Do not derive the pa
 | Group | Count | Directory |
 | --- | --- | --- |
 | Objects | 303 | `src/models/` |
-| Enums (open; const companion plus schema) | 85 | `src/models/` |
+| Enums (open; const companion plus schema) | 51 | `src/models/` |
 | Unions without a discriminant | 16 | `src/models/unions/` |
 
 **Conventions.** Every model is a plain `type`, not a class — build one with an object literal; there is no constructor and no builder. `f: T` is required, `f?: T` is optional (omit the key), and `f: T | null` is a **required, nullable** field where `null` is a value distinct from an omitted key. Optional properties are declared `f?: T`, not `f?: T | undefined`, so under `exactOptionalPropertyTypes` you must **omit or spread** an absent field rather than assign `undefined` to it.
@@ -241,42 +241,8 @@ Take the pair from an operation's **Type sources** table. **Do not derive the pa
 | `Status7` | `Cancelled` to `"cancelled"` | `status7Schema` |
 | `Status9` | `Processing` to `"processing"` · `Completed` to `"completed"` · `Failed` to `"failed"` | `status9Schema` |
 | `Trigger` | `Scheduled` to `"scheduled"` · `Manual` to `"manual"` | `triggerSchema` |
-| `Type` | `Scrape` to `"scrape"` | `typeSchema` |
-| `Type1` | `Markdown` to `"markdown"` | `type1Schema` |
-| `Type10` | `Branding` to `"branding"` | `type10Schema` |
-| `Type11` | `Product` to `"product"` | `type11Schema` |
-| `Type12` | `Menu` to `"menu"` | `type12Schema` |
-| `Type13` | `Audio` to `"audio"` | `type13Schema` |
-| `Type14` | `Video` to `"video"` | `type14Schema` |
-| `Type15` | `Question` to `"question"` | `type15Schema` |
-| `Type16` | `Highlights` to `"highlights"` | `type16Schema` |
-| `Type17` | `Pdf` to `"pdf"` | `type17Schema` |
-| `Type18` | `Wait` to `"wait"` | `type18Schema` |
-| `Type19` | `Wait` to `"wait"` | `type19Schema` |
-| `Type2` | `Summary` to `"summary"` | `type2Schema` |
-| `Type20` | `Screenshot` to `"screenshot"` | `type20Schema` |
-| `Type21` | `Click` to `"click"` | `type21Schema` |
-| `Type22` | `Write` to `"write"` | `type22Schema` |
-| `Type23` | `Press` to `"press"` | `type23Schema` |
-| `Type24` | `Scroll` to `"scroll"` | `type24Schema` |
-| `Type25` | `Scrape` to `"scrape"` | `type25Schema` |
-| `Type26` | `ExecuteJavascript` to `"executeJavascript"` | `type26Schema` |
-| `Type27` | `Pdf` to `"pdf"` | `type27Schema` |
-| `Type28` | `Crawl` to `"crawl"` | `type28Schema` |
-| `Type29` | `Search` to `"search"` | `type29Schema` |
-| `Type3` | `Html` to `"html"` | `type3Schema` |
-| `Type30` | `Added` to `"added"` · `Removed` to `"removed"` · `Changed` to `"changed"` | `type30Schema` |
-| `Type39` | `Doc` to `"doc"` · `Issue` to `"issue"` · `PullRequest` to `"pull_request"` · `Readme` to `"readme"` | `type39Schema` |
-| `Type4` | `RawHtml` to `"rawHtml"` | `type4Schema` |
-| `Type40` | `Web` to `"web"` | `type40Schema` |
-| `Type42` | `News` to `"news"` | `type42Schema` |
-| `Type43` | `Github` to `"github"` | `type43Schema` |
-| `Type44` | `Research` to `"research"` | `type44Schema` |
-| `Type5` | `Links` to `"links"` | `type5Schema` |
-| `Type6` | `Images` to `"images"` | `type6Schema` |
-| `Type7` | `Screenshot` to `"screenshot"` | `type7Schema` |
-| `Type8` | `Json` to `"json"` | `type8Schema` |
-| `Type9` | `ChangeTracking` to `"changeTracking"` | `type9Schema` |
+| `Type` | `Added` to `"added"` · `Removed` to `"removed"` · `Changed` to `"changed"` | `typeSchema` |
+| `Type1` | `Doc` to `"doc"` · `Issue` to `"issue"` · `PullRequest` to `"pull_request"` · `Readme` to `"readme"` | `type1Schema` |
 | `Visibility` | `Visible` to `"visible"` · `Hidden` to `"hidden"` | `visibilitySchema` |
 | `Endpoint1` | `Scrape` to `"scrape"` · `Crawl` to `"crawl"` · `BatchScrape` to `"batch_scrape"` · `Search` to `"search"` · `Extract` to `"extract"` · `Llmstxt` to `"llmstxt"` · `DeepResearch` to `"deep_research"` · `Map` to `"map"` · `Agent` to `"agent"` · `Browser` to `"browser"` · `Interact` to `"interact"` | `endpoint1Schema` |
 | `Mode5` | `Similar` to `"similar"` · `Citers` to `"citers"` · `References` to `"references"` | `mode5Schema` |

@@ -1,13 +1,12 @@
 import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
-import { type22Schema, type Type22 } from "./type22.js";
 
 export type WriteText = {
-  type: Type22;
+  type: "write";
   text: string;
 };
 
 export const writeTextSchema: Schema<WriteText> = s.object<WriteText>({
-  type: type22Schema,
+  type: s.literal("write"),
   text: s.string(),
 });
