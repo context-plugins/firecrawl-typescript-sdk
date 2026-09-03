@@ -1,4 +1,5 @@
-import { s, type Schema } from "../../core/index.js";
+import * as s from "../../core/validation/index.js";
+import type { Schema } from "../../core/validation/schema.js";
 import { gitHubSchema, type GitHub } from "../git-hub.js";
 import { pdfSchema, type Pdf } from "../pdf.js";
 import { researchSchema, type Research } from "../research.js";

@@ -1,4 +1,5 @@
-import { s, type Schema } from "../../core/index.js";
+import * as s from "../../core/validation/index.js";
+import type { Schema } from "../../core/validation/schema.js";
 import { waitByDurationSchema, type WaitByDuration } from "../wait-by-duration.js";
 import { waitForElementSchema, type WaitForElement } from "../wait-for-element.js";
 

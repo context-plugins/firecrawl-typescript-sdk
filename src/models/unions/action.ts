@@ -1,4 +1,5 @@
-import { s, type Schema } from "../../core/index.js";
+import * as s from "../../core/validation/index.js";
+import type { Schema } from "../../core/validation/schema.js";
 import { clickSchema, type Click } from "../click.js";
 import { executeJavaScriptSchema, type ExecuteJavaScript } from "../execute-java-script.js";
 import { generatePdfSchema, type GeneratePdf } from "../generate-pdf.js";

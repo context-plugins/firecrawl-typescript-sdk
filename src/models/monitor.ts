@@ -1,4 +1,5 @@
-import { s, type Schema } from "../core/index.js";
+import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import { monitorNotificationSchema, type MonitorNotification } from "./monitor-notification.js";
 import { monitorSummarySchema, type MonitorSummary } from "./monitor-summary.js";
 import { monitorWebhookSchema, type MonitorWebhook } from "./monitor-webhook.js";

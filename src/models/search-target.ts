@@ -1,4 +1,5 @@
-import { s, type Schema } from "../core/index.js";
+import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import { searchWindowSchema, type SearchWindow } from "./search-window.js";
 import { type29Schema, type Type29 } from "./type29.js";
 

@@ -1,6 +1,9 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import type { ApiPromise, Declared, ErrorDecoders, RawClient, RequestOptions } from "../core/index.js";
-import { ResponseError, s } from "../core/index.js";
+import type { ApiPromise } from "../core/api-promise.js";
+import type { RequestOptions } from "../core/api-request.js";
+import type { RawClient } from "../core/raw-client.js";
+import { ResponseError, type Declared, type ErrorDecoders } from "../core/response-error.js";
+import * as s from "../core/validation/index.js";
 import { crawlActiveResponseSchema, type CrawlActiveResponse } from "../models/crawl-active-response.js";
 import { crawlActive402Error1Schema, type CrawlActive402Error1 } from "../models/crawl-active402-error1.js";
 import { crawlActive429Error1Schema, type CrawlActive429Error1 } from "../models/crawl-active429-error1.js";

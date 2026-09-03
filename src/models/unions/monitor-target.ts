@@ -1,4 +1,5 @@
-import { s, type Schema } from "../../core/index.js";
+import * as s from "../../core/validation/index.js";
+import type { Schema } from "../../core/validation/schema.js";
 import { crawlTargetSchema, type CrawlTarget } from "../crawl-target.js";
 import { scrapeTargetSchema, type ScrapeTarget } from "../scrape-target.js";
 import { searchTargetSchema, type SearchTarget } from "../search-target.js";

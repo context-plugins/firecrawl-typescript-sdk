@@ -1,4 +1,5 @@
-import { s, type Schema } from "../core/index.js";
+import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import { auditMetadataSchema, type AuditMetadata } from "./audit-metadata.js";
 import { locationSchema, type Location } from "./location.js";
 import { sitemap2Schema, type Sitemap2 } from "./sitemap2.js";

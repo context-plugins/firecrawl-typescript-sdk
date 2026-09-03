@@ -1,4 +1,5 @@
-import { s, type Schema } from "../core/index.js";
+import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import { mode2Schema, type Mode2 } from "./mode2.js";
 import { redactPiiEntitySchema, type RedactPiiEntity } from "./redact-pii-entity.js";
 import { replaceStyleSchema, type ReplaceStyle } from "./replace-style.js";

@@ -1,4 +1,5 @@
-import { s, type Schema } from "../core/index.js";
+import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import { diffSchema, type Diff } from "./diff.js";
 import { monitorPageJudgmentSchema, type MonitorPageJudgment } from "./monitor-page-judgment.js";
 import { snapshotSchema, type Snapshot } from "./snapshot.js";

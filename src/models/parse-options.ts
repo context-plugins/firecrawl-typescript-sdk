@@ -1,4 +1,5 @@
-import { s, type Schema } from "../core/index.js";
+import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import { auditMetadataSchema, type AuditMetadata } from "./audit-metadata.js";
 import { parser1Schema, type Parser1 } from "./parser1.js";
 import { proxy1Schema, type Proxy1 } from "./proxy1.js";
