@@ -4,7 +4,7 @@
 
 Accessor: `client.monitoring` · Source: `src/resources/monitoring.ts` · 8 operations · Request and error types: namespace `Monitoring`
 
-**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `firecrawl-api`; the `Source` path is where to **read** the shape, never what to import. `ResponseError` and the runtime error family are excluded — see sdk-map.md.
+**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `firecrawl-api`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
 
 ### createMonitor
 
@@ -12,8 +12,9 @@ Accessor: `client.monitoring` · Source: `src/resources/monitoring.ts` · 8 oper
 - **Wire**: `POST /monitor`
 - **Auth**: `bearerAuth`
 - **Request body**: `application/json` — the `body` field
+- **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `MonitorResponse`
-- **Error**: `Monitoring.CreateMonitorError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Monitoring.CreateMonitorError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error400"` [400] no body · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Monitoring.CreateMonitorRequest` (1):
@@ -33,8 +34,9 @@ Accessor: `client.monitoring` · Source: `src/resources/monitoring.ts` · 8 oper
 - **Wire**: `DELETE /monitor/{monitorId}`
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
+- **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `SuccessResponse`
-- **Error**: `Monitoring.DeleteMonitorError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Monitoring.DeleteMonitorError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error404"` [404] no body · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Monitoring.DeleteMonitorRequest` (1):
@@ -54,7 +56,7 @@ Accessor: `client.monitoring` · Source: `src/resources/monitoring.ts` · 8 oper
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `MonitorResponse`
-- **Error**: `Monitoring.GetMonitorError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Monitoring.GetMonitorError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error404"` [404] no body · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Monitoring.GetMonitorRequest` (1):
@@ -74,7 +76,7 @@ Accessor: `client.monitoring` · Source: `src/resources/monitoring.ts` · 8 oper
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `MonitorCheckDetailResponse`
-- **Error**: `Monitoring.GetMonitorCheckError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Monitoring.GetMonitorCheckError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error404"` [404] no body · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Monitoring.GetMonitorCheckRequest` (5):
@@ -94,12 +96,12 @@ Accessor: `client.monitoring` · Source: `src/resources/monitoring.ts` · 8 oper
 
 ### listMonitorChecks
 
-- **Signature**: `listMonitorChecks(request: Monitoring.ListMonitorChecksRequest, options?: RequestOptions): ApiPromise<MonitorCheckListResponse, ResponseError>`
+- **Signature**: `listMonitorChecks(request: Monitoring.ListMonitorChecksRequest, options?: RequestOptions): ApiPromise<MonitorCheckListResponse, ApiError>`
 - **Wire**: `GET /monitor/{monitorId}/checks`
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `MonitorCheckListResponse`
-- **Error**: `ResponseError` — untyped, `payload.kind` always `"undeclared"`
+- **Error**: `FirecrawlApiError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `Monitoring.ListMonitorChecksRequest` (4):
 
@@ -117,12 +119,12 @@ Accessor: `client.monitoring` · Source: `src/resources/monitoring.ts` · 8 oper
 
 ### listMonitors
 
-- **Signature**: `listMonitors(request: Monitoring.ListMonitorsRequest, options?: RequestOptions): ApiPromise<MonitorListResponse, ResponseError>`
+- **Signature**: `listMonitors(request: Monitoring.ListMonitorsRequest, options?: RequestOptions): ApiPromise<MonitorListResponse, ApiError>`
 - **Wire**: `GET /monitor`
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `MonitorListResponse`
-- **Error**: `ResponseError` — untyped, `payload.kind` always `"undeclared"`
+- **Error**: `FirecrawlApiError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `Monitoring.ListMonitorsRequest` (2):
 
@@ -141,8 +143,9 @@ Accessor: `client.monitoring` · Source: `src/resources/monitoring.ts` · 8 oper
 - **Wire**: `POST /monitor/{monitorId}/run`
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
+- **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `MonitorRunResponse`
-- **Error**: `Monitoring.RunMonitorError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Monitoring.RunMonitorError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error409"` [409] no body · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Monitoring.RunMonitorRequest` (1):
@@ -161,8 +164,9 @@ Accessor: `client.monitoring` · Source: `src/resources/monitoring.ts` · 8 oper
 - **Wire**: `PATCH /monitor/{monitorId}`
 - **Auth**: `bearerAuth`
 - **Request body**: `application/json` — the `body` field
+- **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `MonitorResponse`
-- **Error**: `Monitoring.UpdateMonitorError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Monitoring.UpdateMonitorError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error404"` [404] no body · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Monitoring.UpdateMonitorRequest` (2):

@@ -4,7 +4,7 @@
 
 Accessor: `client.search` · Source: `src/resources/search.ts` · 2 operations · Request and error types: namespace `Search`
 
-**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `firecrawl-api`; the `Source` path is where to **read** the shape, never what to import. `ResponseError` and the runtime error family are excluded — see sdk-map.md.
+**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `firecrawl-api`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
 
 ### searchAndScrape
 
@@ -12,8 +12,9 @@ Accessor: `client.search` · Source: `src/resources/search.ts` · 2 operations �
 - **Wire**: `POST /search`
 - **Auth**: `bearerAuth`
 - **Request body**: `application/json` — the `body` field
+- **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `SearchResponse`
-- **Error**: `Search.SearchAndScrapeError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Search.SearchAndScrapeError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"search408Error1"` [408] `Search408Error1` · `"search500Error1"` [500] `Search500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Search.SearchAndScrapeRequest` (1):
@@ -35,8 +36,9 @@ Accessor: `client.search` · Source: `src/resources/search.ts` · 2 operations �
 - **Wire**: `POST /search/{jobId}/feedback`
 - **Auth**: `bearerAuth`
 - **Request body**: `application/json` — the `body` field
+- **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `FeedbackResponse`
-- **Error**: `Search.SubmitSearchFeedbackError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Search.SubmitSearchFeedbackError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"feedbackErrorResponse"` [400] `FeedbackErrorResponse` · `"feedbackErrorResponse2"` [403] `FeedbackErrorResponse` · `"feedbackErrorResponse3"` [404] `FeedbackErrorResponse` · `"feedbackErrorResponse4"` [409] `FeedbackErrorResponse` · `"feedbackErrorResponse5"` [500] `FeedbackErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Search.SubmitSearchFeedbackRequest` (2):

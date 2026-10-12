@@ -4,7 +4,7 @@
 
 Accessor: `client.extraction` · Source: `src/resources/extraction.ts` · 2 operations · Request and error types: namespace `Extraction`
 
-**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `firecrawl-api`; the `Source` path is where to **read** the shape, never what to import. `ResponseError` and the runtime error family are excluded — see sdk-map.md.
+**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `firecrawl-api`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
 
 ### extractData
 
@@ -12,8 +12,9 @@ Accessor: `client.extraction` · Source: `src/resources/extraction.ts` · 2 oper
 - **Wire**: `POST /extract`
 - **Auth**: `bearerAuth`
 - **Request body**: `application/json` — the `body` field
+- **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ExtractResponse`
-- **Error**: `Extraction.ExtractDataError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Extraction.ExtractDataError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"extract400Error1"` [400] `Extract400Error1` · `"extract500Error1"` [500] `Extract500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Extraction.ExtractDataRequest` (1):
@@ -31,12 +32,12 @@ Accessor: `client.extraction` · Source: `src/resources/extraction.ts` · 2 oper
 
 ### getExtractStatus
 
-- **Signature**: `getExtractStatus(request: Extraction.GetExtractStatusRequest, options?: RequestOptions): ApiPromise<ExtractStatusResponse, ResponseError>`
+- **Signature**: `getExtractStatus(request: Extraction.GetExtractStatusRequest, options?: RequestOptions): ApiPromise<ExtractStatusResponse, ApiError>`
 - **Wire**: `GET /extract/{id}`
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `ExtractStatusResponse`
-- **Error**: `ResponseError` — untyped, `payload.kind` always `"undeclared"`
+- **Error**: `FirecrawlApiError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `Extraction.GetExtractStatusRequest` (1):
 

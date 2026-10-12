@@ -4,6 +4,10 @@ import { images6Schema, type Images6 } from "./images6.js";
 import { news1Schema, type News1 } from "./news1.js";
 import { web1Schema, type Web1 } from "./web1.js";
 
+/**
+ * The search results. The arrays available will depend on the sources you specified in the request.
+ * By default, the `web` array will be returned.
+ */
 export type Data8 = {
   web?: Web1[];
   images?: Images6[];

@@ -1,8 +1,9 @@
 import type { AuthSchemes } from "../auth-schemes.js";
+import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
-import { ResponseError, type Declared, type ErrorDecoders } from "../core/response-error.js";
+import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import { crawlActiveResponseSchema, type CrawlActiveResponse } from "../models/crawl-active-response.js";
 import { crawlActive402Error1Schema, type CrawlActive402Error1 } from "../models/crawl-active402-error1.js";
@@ -59,6 +60,18 @@ export class Crawling {
     this.#auth = auth;
   }
 
+  /**
+   * Cancel a crawl job
+   *
+   * @returns Successful cancellation
+   *
+   * @throws {@link Crawling.CancelCrawlError} when the API answers with an error status — narrow on
+   * `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   cancelCrawl(
     request: Crawling.CancelCrawlRequest,
     options?: RequestOptions,
@@ -66,9 +79,11 @@ export class Crawling {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        url: this.#servers.default("/crawl/{id}"),
+        urlTemplate: this.#servers.default("/crawl/{id}"),
         auth: this.#auth.bearerAuth,
         pathParams: [{ name: "id", value: request.id, schema: s.string() }],
+        query: [],
+        headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: { kind: "empty" },
       },
       {
@@ -79,6 +94,18 @@ export class Crawling {
     );
   }
 
+  /**
+   * Preview crawl parameters generated from natural language prompt
+   *
+   * @returns Successful response with generated crawl parameters
+   *
+   * @throws {@link Crawling.CrawlParamsPreviewError} when the API answers with an error status —
+   * narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   crawlParamsPreview(
     request: Crawling.CrawlParamsPreviewRequestParams,
     options?: RequestOptions,
@@ -86,8 +113,11 @@ export class Crawling {
     return this.#rawClient.execute(
       {
         method: "POST",
-        url: this.#servers.default("/crawl/params-preview"),
+        urlTemplate: this.#servers.default("/crawl/params-preview"),
         auth: this.#auth.bearerAuth,
+        pathParams: [],
+        query: [],
+        headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: { kind: "json", value: request.body, schema: crawlParamsPreviewRequestSchema },
       },
       {
@@ -98,6 +128,18 @@ export class Crawling {
     );
   }
 
+  /**
+   * Crawl multiple URLs based on options
+   *
+   * @returns Successful response
+   *
+   * @throws {@link Crawling.CrawlUrlsError} when the API answers with an error status — narrow on
+   * `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   crawlUrls(
     request: Crawling.CrawlUrlsRequest,
     options?: RequestOptions,
@@ -105,8 +147,11 @@ export class Crawling {
     return this.#rawClient.execute(
       {
         method: "POST",
-        url: this.#servers.default("/crawl"),
+        urlTemplate: this.#servers.default("/crawl"),
         auth: this.#auth.bearerAuth,
+        pathParams: [],
+        query: [],
+        headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: { kind: "json", value: request.body, schema: crawlRequestSchema },
       },
       {
@@ -117,12 +162,27 @@ export class Crawling {
     );
   }
 
+  /**
+   * Get all active crawls for the authenticated team
+   *
+   * @returns Successful response
+   *
+   * @throws {@link Crawling.GetActiveCrawlsError} when the API answers with an error status —
+   * narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   getActiveCrawls(options?: RequestOptions): ApiPromise<CrawlActiveResponse, Crawling.GetActiveCrawlsError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/crawl/active"),
+        urlTemplate: this.#servers.default("/crawl/active"),
         auth: this.#auth.bearerAuth,
+        pathParams: [],
+        query: [],
+        headers: [],
         body: { kind: "empty" },
       },
       {
@@ -133,6 +193,18 @@ export class Crawling {
     );
   }
 
+  /**
+   * Get the errors of a crawl job
+   *
+   * @returns Successful response
+   *
+   * @throws {@link Crawling.GetCrawlErrorsError} when the API answers with an error status — narrow
+   * on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   getCrawlErrors(
     request: Crawling.GetCrawlErrorsRequest,
     options?: RequestOptions,
@@ -140,9 +212,11 @@ export class Crawling {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/crawl/{id}/errors"),
+        urlTemplate: this.#servers.default("/crawl/{id}/errors"),
         auth: this.#auth.bearerAuth,
         pathParams: [{ name: "id", value: request.id, schema: s.string() }],
+        query: [],
+        headers: [],
         body: { kind: "empty" },
       },
       {
@@ -153,6 +227,18 @@ export class Crawling {
     );
   }
 
+  /**
+   * Get the status of a crawl job
+   *
+   * @returns Successful response
+   *
+   * @throws {@link Crawling.GetCrawlStatusError} when the API answers with an error status — narrow
+   * on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   getCrawlStatus(
     request: Crawling.GetCrawlStatusRequest,
     options?: RequestOptions,
@@ -160,9 +246,11 @@ export class Crawling {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/crawl/{id}"),
+        urlTemplate: this.#servers.default("/crawl/{id}"),
         auth: this.#auth.bearerAuth,
         pathParams: [{ name: "id", value: request.id, schema: s.string() }],
+        query: [],
+        headers: [],
         body: { kind: "empty" },
       },
       {
@@ -176,12 +264,15 @@ export class Crawling {
 
 export namespace Crawling {
   export type CancelCrawlRequest = {
+    /** The ID of the crawl job */
     id: string;
   };
 
-  export class CancelCrawlError extends ResponseError<
-    Declared<"crawl404Error1", Crawl404Error1> | Declared<"crawl500Error1", Crawl500Error1>
-  > {
+  export class CancelCrawlError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      Declared<"crawl404Error1", Crawl404Error1> | Declared<"crawl500Error1", Crawl500Error1>
+    >;
+
     static readonly errors: ErrorDecoders<CancelCrawlError> = [
       { on: 404, kind: "crawl404Error1", decode: { kind: "json", schema: crawl404Error1Schema } },
       { on: 500, kind: "crawl500Error1", decode: { kind: "json", schema: crawl500Error1Schema } },
@@ -192,11 +283,13 @@ export namespace Crawling {
     body: CrawlParamsPreviewRequest;
   };
 
-  export class CrawlParamsPreviewError extends ResponseError<
-    | Declared<"crawlParamsPreview400Error1", CrawlParamsPreview400Error1>
-    | Declared<"crawlParamsPreview401Error1", CrawlParamsPreview401Error1>
-    | Declared<"crawlParamsPreview500Error1", CrawlParamsPreview500Error1>
-  > {
+  export class CrawlParamsPreviewError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"crawlParamsPreview400Error1", CrawlParamsPreview400Error1>
+      | Declared<"crawlParamsPreview401Error1", CrawlParamsPreview401Error1>
+      | Declared<"crawlParamsPreview500Error1", CrawlParamsPreview500Error1>
+    >;
+
     static readonly errors: ErrorDecoders<CrawlParamsPreviewError> = [
       {
         on: 400,
@@ -220,11 +313,13 @@ export namespace Crawling {
     body: CrawlRequest;
   };
 
-  export class CrawlUrlsError extends ResponseError<
-    | Declared<"crawl402Error1", Crawl402Error1>
-    | Declared<"crawl429Error1", Crawl429Error1>
-    | Declared<"crawl500Error1", Crawl500Error1>
-  > {
+  export class CrawlUrlsError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"crawl402Error1", Crawl402Error1>
+      | Declared<"crawl429Error1", Crawl429Error1>
+      | Declared<"crawl500Error1", Crawl500Error1>
+    >;
+
     static readonly errors: ErrorDecoders<CrawlUrlsError> = [
       { on: 402, kind: "crawl402Error1", decode: { kind: "json", schema: crawl402Error1Schema } },
       { on: 429, kind: "crawl429Error1", decode: { kind: "json", schema: crawl429Error1Schema } },
@@ -232,11 +327,13 @@ export namespace Crawling {
     ];
   }
 
-  export class GetActiveCrawlsError extends ResponseError<
-    | Declared<"crawlActive402Error1", CrawlActive402Error1>
-    | Declared<"crawlActive429Error1", CrawlActive429Error1>
-    | Declared<"crawlActive500Error1", CrawlActive500Error1>
-  > {
+  export class GetActiveCrawlsError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"crawlActive402Error1", CrawlActive402Error1>
+      | Declared<"crawlActive429Error1", CrawlActive429Error1>
+      | Declared<"crawlActive500Error1", CrawlActive500Error1>
+    >;
+
     static readonly errors: ErrorDecoders<GetActiveCrawlsError> = [
       { on: 402, kind: "crawlActive402Error1", decode: { kind: "json", schema: crawlActive402Error1Schema } },
       { on: 429, kind: "crawlActive429Error1", decode: { kind: "json", schema: crawlActive429Error1Schema } },
@@ -245,14 +342,17 @@ export namespace Crawling {
   }
 
   export type GetCrawlErrorsRequest = {
+    /** The ID of the crawl job */
     id: string;
   };
 
-  export class GetCrawlErrorsError extends ResponseError<
-    | Declared<"crawlErrors402Error1", CrawlErrors402Error1>
-    | Declared<"crawlErrors429Error1", CrawlErrors429Error1>
-    | Declared<"crawlErrors500Error1", CrawlErrors500Error1>
-  > {
+  export class GetCrawlErrorsError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"crawlErrors402Error1", CrawlErrors402Error1>
+      | Declared<"crawlErrors429Error1", CrawlErrors429Error1>
+      | Declared<"crawlErrors500Error1", CrawlErrors500Error1>
+    >;
+
     static readonly errors: ErrorDecoders<GetCrawlErrorsError> = [
       { on: 402, kind: "crawlErrors402Error1", decode: { kind: "json", schema: crawlErrors402Error1Schema } },
       { on: 429, kind: "crawlErrors429Error1", decode: { kind: "json", schema: crawlErrors429Error1Schema } },
@@ -261,14 +361,17 @@ export namespace Crawling {
   }
 
   export type GetCrawlStatusRequest = {
+    /** The ID of the crawl job */
     id: string;
   };
 
-  export class GetCrawlStatusError extends ResponseError<
-    | Declared<"crawl402Error1", Crawl402Error1>
-    | Declared<"crawl429Error1", Crawl429Error1>
-    | Declared<"crawl500Error1", Crawl500Error1>
-  > {
+  export class GetCrawlStatusError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"crawl402Error1", Crawl402Error1>
+      | Declared<"crawl429Error1", Crawl429Error1>
+      | Declared<"crawl500Error1", Crawl500Error1>
+    >;
+
     static readonly errors: ErrorDecoders<GetCrawlStatusError> = [
       { on: 402, kind: "crawl402Error1", decode: { kind: "json", schema: crawl402Error1Schema } },
       { on: 429, kind: "crawl429Error1", decode: { kind: "json", schema: crawl429Error1Schema } },

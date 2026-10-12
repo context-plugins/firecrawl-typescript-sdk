@@ -3,8 +3,11 @@ import type { Schema } from "../core/validation/schema.js";
 
 export type Error = {
   id?: string;
+  /** ISO timestamp of failure */
   timestamp?: string | null;
+  /** Scraped URL */
   url?: string;
+  /** Error message */
   error?: string;
 };
 

@@ -1,8 +1,10 @@
 import type { AuthSchemes } from "../auth-schemes.js";
+import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
-import { ResponseError, type Declared, type ErrorDecoders } from "../core/response-error.js";
+import { uuid } from "../core/uuid.js";
+import * as s from "../core/validation/index.js";
 import { supportAskRequestSchema, type SupportAskRequest } from "../models/support-ask-request.js";
 import { supportAskResponseSchema, type SupportAskResponse } from "../models/support-ask-response.js";
 import {
@@ -30,6 +32,21 @@ export class Support {
     this.#auth = auth;
   }
 
+  /**
+   * Ask the Firecrawl support agent
+   *
+   * @remarks
+   * Diagnose Firecrawl job, account, and API usage issues with an AI support agent.
+   *
+   * @returns Support agent answer
+   *
+   * @throws {@link Support.AskSupportAgentError} when the API answers with an error status — narrow
+   * on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   askSupportAgent(
     request: Support.AskSupportAgentRequest,
     options?: RequestOptions,
@@ -37,8 +54,11 @@ export class Support {
     return this.#rawClient.execute(
       {
         method: "POST",
-        url: this.#servers.default("/support/ask"),
+        urlTemplate: this.#servers.default("/support/ask"),
         auth: this.#auth.bearerAuth,
+        pathParams: [],
+        query: [],
+        headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: { kind: "json", value: request.body, schema: supportAskRequestSchema },
       },
       {
@@ -49,6 +69,21 @@ export class Support {
     );
   }
 
+  /**
+   * Search Firecrawl docs with citations
+   *
+   * @remarks
+   * Answer Firecrawl documentation questions using the public docs corpus.
+   *
+   * @returns Docs-grounded answer
+   *
+   * @throws {@link Support.SearchSupportDocsError} when the API answers with an error status —
+   * narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   searchSupportDocs(
     request: Support.SearchSupportDocsRequest,
     options?: RequestOptions,
@@ -56,8 +91,11 @@ export class Support {
     return this.#rawClient.execute(
       {
         method: "POST",
-        url: this.#servers.default("/support/docs-search"),
+        urlTemplate: this.#servers.default("/support/docs-search"),
         auth: this.#auth.bearerAuth,
+        pathParams: [],
+        query: [],
+        headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: { kind: "json", value: request.body, schema: supportDocsSearchRequestSchema },
       },
       {
@@ -74,12 +112,14 @@ export namespace Support {
     body: SupportAskRequest;
   };
 
-  export class AskSupportAgentError extends ResponseError<
-    | Declared<"supportProxyErrorResponse", SupportProxyErrorResponse>
-    | Declared<"supportProxyErrorResponse2", SupportProxyErrorResponse>
-    | Declared<"supportProxyErrorResponse3", SupportProxyErrorResponse>
-    | Declared<"supportProxyErrorResponse4", SupportProxyErrorResponse>
-  > {
+  export class AskSupportAgentError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"supportProxyErrorResponse", SupportProxyErrorResponse>
+      | Declared<"supportProxyErrorResponse2", SupportProxyErrorResponse>
+      | Declared<"supportProxyErrorResponse3", SupportProxyErrorResponse>
+      | Declared<"supportProxyErrorResponse4", SupportProxyErrorResponse>
+    >;
+
     static readonly errors: ErrorDecoders<AskSupportAgentError> = [
       {
         on: 400,
@@ -108,12 +148,14 @@ export namespace Support {
     body: SupportDocsSearchRequest;
   };
 
-  export class SearchSupportDocsError extends ResponseError<
-    | Declared<"supportProxyErrorResponse", SupportProxyErrorResponse>
-    | Declared<"supportProxyErrorResponse2", SupportProxyErrorResponse>
-    | Declared<"supportProxyErrorResponse3", SupportProxyErrorResponse>
-    | Declared<"supportProxyErrorResponse4", SupportProxyErrorResponse>
-  > {
+  export class SearchSupportDocsError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"supportProxyErrorResponse", SupportProxyErrorResponse>
+      | Declared<"supportProxyErrorResponse2", SupportProxyErrorResponse>
+      | Declared<"supportProxyErrorResponse3", SupportProxyErrorResponse>
+      | Declared<"supportProxyErrorResponse4", SupportProxyErrorResponse>
+    >;
+
     static readonly errors: ErrorDecoders<SearchSupportDocsError> = [
       {
         on: 400,

@@ -2,9 +2,7 @@ import * as s from "../core/validation/index.js";
 import type { EnumSchema } from "../core/validation/schema.js";
 
 export const Type = {
-  Added: "added",
-  Removed: "removed",
-  Changed: "changed",
+  Scrape: "scrape",
 } as const;
 export type Type = (typeof Type)[keyof typeof Type] | (string & {});
 

@@ -1,6 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { EnumSchema } from "../core/validation/schema.js";
 
+/** Proxy mode for parse uploads. `/parse` supports only `basic` and `auto`. */
 export const Proxy1 = {
   Basic: "basic",
   Auto: "auto",

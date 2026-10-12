@@ -3,10 +3,15 @@ import type { Schema } from "../core/validation/schema.js";
 import { endpoint2Schema, type Endpoint2 } from "./endpoint2.js";
 
 export type Data7 = {
+  /** The job ID. Use this with the corresponding GET endpoint to retrieve results. */
   id?: string;
+  /** The endpoint used for this job */
   endpoint?: Endpoint2;
+  /** The API version used for this request */
   apiVersion?: string;
+  /** When the job was created */
   createdAt?: Date;
+  /** The URL or query that was submitted */
   target?: string | null;
 };
 

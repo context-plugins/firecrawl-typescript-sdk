@@ -1,6 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { EnumSchema } from "../core/validation/schema.js";
 
+/** Sitemap handling strategy */
 export const Sitemap1 = {
   Skip: "skip",
   Include: "include",

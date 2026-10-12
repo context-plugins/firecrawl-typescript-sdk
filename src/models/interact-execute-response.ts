@@ -3,11 +3,17 @@ import type { Schema } from "../core/validation/schema.js";
 
 export type InteractExecuteResponse = {
   success?: boolean;
+  /** Standard output from the code execution */
   stdout?: string | null;
+  /** Standard output (alias for stdout) */
   result?: string | null;
+  /** Standard error output from the code execution */
   stderr?: string | null;
+  /** Exit code of the executed process */
   exitCode?: number | null;
+  /** Whether the process was killed due to timeout */
   killed?: boolean;
+  /** Error message if the code raised an exception */
   error?: string | null;
 };
 
@@ -17,7 +23,7 @@ export const interactExecuteResponseSchema: Schema<InteractExecuteResponse> =
     stdout: s.optionalNullable(s.string()),
     result: s.optionalNullable(s.string()),
     stderr: s.optionalNullable(s.string()),
-    exitCode: s.optionalNullable(s.number()),
+    exitCode: s.optionalNullable(s.int()),
     killed: s.optional(s.boolean()),
     error: s.optionalNullable(s.string()),
   });

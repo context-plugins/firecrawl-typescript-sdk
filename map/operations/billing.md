@@ -4,7 +4,7 @@
 
 Accessor: `client.billing` · Source: `src/resources/billing.ts` · 4 operations · Request and error types: namespace `Billing`
 
-**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `firecrawl-api`; the `Source` path is where to **read** the shape, never what to import. `ResponseError` and the runtime error family are excluded — see sdk-map.md.
+**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `firecrawl-api`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
 
 ### getCreditUsage
 
@@ -13,7 +13,7 @@ Accessor: `client.billing` · Source: `src/resources/billing.ts` · 4 operations
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `TeamCreditUsageResponse`
-- **Error**: `Billing.GetCreditUsageError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Billing.GetCreditUsageError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"teamCreditUsage404Error1"` [404] `TeamCreditUsage404Error1` · `"teamCreditUsage500Error1"` [500] `TeamCreditUsage500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 | Type | Schema value | Source |
@@ -29,7 +29,7 @@ Accessor: `client.billing` · Source: `src/resources/billing.ts` · 4 operations
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `TeamCreditUsageHistoricalResponse`
-- **Error**: `Billing.GetHistoricalCreditUsageError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Billing.GetHistoricalCreditUsageError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"teamCreditUsageHistorical500Error1"` [500] `TeamCreditUsageHistorical500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Billing.GetHistoricalCreditUsageRequest` (1):
@@ -50,7 +50,7 @@ Accessor: `client.billing` · Source: `src/resources/billing.ts` · 4 operations
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `TeamTokenUsageHistoricalResponse`
-- **Error**: `Billing.GetHistoricalTokenUsageError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Billing.GetHistoricalTokenUsageError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"teamTokenUsageHistorical500Error1"` [500] `TeamTokenUsageHistorical500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Billing.GetHistoricalTokenUsageRequest` (1):
@@ -71,7 +71,7 @@ Accessor: `client.billing` · Source: `src/resources/billing.ts` · 4 operations
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `TeamTokenUsageResponse`
-- **Error**: `Billing.GetTokenUsageError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Billing.GetTokenUsageError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"teamTokenUsage404Error1"` [404] `TeamTokenUsage404Error1` · `"teamTokenUsage500Error1"` [500] `TeamTokenUsage500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 | Type | Schema value | Source |

@@ -4,7 +4,7 @@
 
 Accessor: `client.researchApi` · Source: `src/resources/research-api.ts` · 3 operations · Request and error types: namespace `ResearchApi`
 
-**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `firecrawl-api`; the `Source` path is where to **read** the shape, never what to import. `ResponseError` and the runtime error family are excluded — see sdk-map.md.
+**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `firecrawl-api`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
 
 ### researchGetPaper
 
@@ -13,7 +13,7 @@ Accessor: `client.researchApi` · Source: `src/resources/research-api.ts` · 3 o
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `SearchResearchPapersResponse`
-- **Error**: `ResearchApi.ResearchGetPaperError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `ResearchApi.ResearchGetPaperError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error400"` [400] no body · `"error401"` [401] no body · `"error404"` [404] no body · `"error429"` [429] no body · `"error500"` [500] no body · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `ResearchApi.ResearchGetPaperRequest` (3):
@@ -35,7 +35,7 @@ Accessor: `client.researchApi` · Source: `src/resources/research-api.ts` · 3 o
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `ResearchSimilarPapersResponse`
-- **Error**: `ResearchApi.ResearchRelatedPapersError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `ResearchApi.ResearchRelatedPapersError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error400"` [400] no body · `"error401"` [401] no body · `"error429"` [429] no body · `"error500"` [500] no body · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `ResearchApi.ResearchRelatedPapersRequest` (6):
@@ -61,7 +61,7 @@ Accessor: `client.researchApi` · Source: `src/resources/research-api.ts` · 3 o
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `ResearchSearchPapersResponse`
-- **Error**: `ResearchApi.ResearchSearchPapersError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `ResearchApi.ResearchSearchPapersError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error400"` [400] no body · `"error401"` [401] no body · `"error429"` [429] no body · `"error500"` [500] no body · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `ResearchApi.ResearchSearchPapersRequest` (6):

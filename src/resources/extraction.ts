@@ -1,8 +1,9 @@
 import type { AuthSchemes } from "../auth-schemes.js";
+import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
-import { ResponseError, type Declared, type ErrorDecoders } from "../core/response-error.js";
+import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import { extractRequestSchema, type ExtractRequest } from "../models/extract-request.js";
 import { extractResponseSchema, type ExtractResponse } from "../models/extract-response.js";
@@ -25,6 +26,18 @@ export class Extraction {
     this.#auth = auth;
   }
 
+  /**
+   * Extract structured data from pages using LLMs
+   *
+   * @returns Successful extraction
+   *
+   * @throws {@link Extraction.ExtractDataError} when the API answers with an error status — narrow
+   * on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   extractData(
     request: Extraction.ExtractDataRequest,
     options?: RequestOptions,
@@ -32,8 +45,11 @@ export class Extraction {
     return this.#rawClient.execute(
       {
         method: "POST",
-        url: this.#servers.default("/extract"),
+        urlTemplate: this.#servers.default("/extract"),
         auth: this.#auth.bearerAuth,
+        pathParams: [],
+        query: [],
+        headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: { kind: "json", value: request.body, schema: extractRequestSchema },
       },
       {
@@ -44,21 +60,34 @@ export class Extraction {
     );
   }
 
+  /**
+   * Get the status of an extract job
+   *
+   * @returns Successful response
+   *
+   * @throws {@link ApiError} when the API answers with an error status
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   getExtractStatus(
     request: Extraction.GetExtractStatusRequest,
     options?: RequestOptions,
-  ): ApiPromise<ExtractStatusResponse, ResponseError> {
-    return this.#rawClient.execute<ExtractStatusResponse, ResponseError>(
+  ): ApiPromise<ExtractStatusResponse, ApiError> {
+    return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/extract/{id}"),
+        urlTemplate: this.#servers.default("/extract/{id}"),
         auth: this.#auth.bearerAuth,
         pathParams: [{ name: "id", value: request.id, schema: s.string() }],
+        query: [],
+        headers: [],
         body: { kind: "empty" },
       },
       {
         success: { kind: "json", schema: extractStatusResponseSchema },
-        errorFactory: ResponseError,
+        errorFactory: ApiError,
       },
       options,
     );
@@ -70,9 +99,11 @@ export namespace Extraction {
     body: ExtractRequest;
   };
 
-  export class ExtractDataError extends ResponseError<
-    Declared<"extract400Error1", Extract400Error1> | Declared<"extract500Error1", Extract500Error1>
-  > {
+  export class ExtractDataError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      Declared<"extract400Error1", Extract400Error1> | Declared<"extract500Error1", Extract500Error1>
+    >;
+
     static readonly errors: ErrorDecoders<ExtractDataError> = [
       { on: 400, kind: "extract400Error1", decode: { kind: "json", schema: extract400Error1Schema } },
       { on: 500, kind: "extract500Error1", decode: { kind: "json", schema: extract500Error1Schema } },
@@ -80,6 +111,7 @@ export namespace Extraction {
   }
 
   export type GetExtractStatusRequest = {
+    /** The ID of the extract job */
     id: string;
   };
 }

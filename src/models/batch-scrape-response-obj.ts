@@ -5,6 +5,11 @@ export type BatchScrapeResponseObj = {
   success?: boolean;
   id?: string;
   url?: string;
+  /**
+   * If ignoreInvalidURLs is true, this is an array containing the invalid URLs that were specified
+   * in the request. If there were no invalid URLs, this will be an empty array. If
+   * ignoreInvalidURLs is false, this field will be undefined.
+   */
   invalidUrLs?: string[] | null;
 };
 

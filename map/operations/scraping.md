@@ -4,7 +4,7 @@
 
 Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operations · Request and error types: namespace `Scraping`
 
-**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `firecrawl-api`; the `Source` path is where to **read** the shape, never what to import. `ResponseError` and the runtime error family are excluded — see sdk-map.md.
+**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `firecrawl-api`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
 
 ### cancelBatchScrape
 
@@ -12,8 +12,9 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 - **Wire**: `DELETE /batch/scrape/{id}`
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
+- **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `BatchScrapeResponse`
-- **Error**: `Scraping.CancelBatchScrapeError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Scraping.CancelBatchScrapeError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"batchScrape404Error1"` [404] `BatchScrape404Error1` · `"batchScrape500Error1"` [500] `BatchScrape500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Scraping.CancelBatchScrapeRequest` (1):
@@ -35,7 +36,7 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `CrawlErrorsResponseObj`
-- **Error**: `Scraping.GetBatchScrapeErrorsError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Scraping.GetBatchScrapeErrorsError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"batchScrapeErrors402Error1"` [402] `BatchScrapeErrors402Error1` · `"batchScrapeErrors429Error1"` [429] `BatchScrapeErrors429Error1` · `"batchScrapeErrors500Error1"` [500] `BatchScrapeErrors500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Scraping.GetBatchScrapeErrorsRequest` (1):
@@ -58,7 +59,7 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `BatchScrapeStatusResponseObj`
-- **Error**: `Scraping.GetBatchScrapeStatusError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Scraping.GetBatchScrapeStatusError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"batchScrape402Error1"` [402] `BatchScrape402Error1` · `"batchScrape429Error1"` [429] `BatchScrape429Error1` · `"batchScrape500Error1"` [500] `BatchScrape500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Scraping.GetBatchScrapeStatusRequest` (1):
@@ -81,7 +82,7 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `ScrapeResponse`
-- **Error**: `Scraping.GetScrapeStatusError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Scraping.GetScrapeStatusError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"scrape402Error21"` [402] `Scrape402Error21` · `"scrape429Error21"` [429] `Scrape429Error21` · `"scrape500Error21"` [500] `Scrape500Error21` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Scraping.GetScrapeStatusRequest` (1):
@@ -103,8 +104,9 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 - **Wire**: `POST /scrape/{jobId}/interact`
 - **Auth**: `bearerAuth`
 - **Request body**: `application/json` — the `body` field
+- **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ScrapeInteractResponse`
-- **Error**: `Scraping.InteractWithScrapeBrowserSessionError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Scraping.InteractWithScrapeBrowserSessionError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"scrapeInteract400Error1"` [400] `ScrapeInteract400Error1` · `"scrapeInteract402Error1"` [402] `ScrapeInteract402Error1` · `"scrapeInteract403Error1"` [403] `ScrapeInteract403Error1` · `"scrapeInteract404Error1"` [404] `ScrapeInteract404Error1` · `"scrapeInteract409Error1"` [409] `ScrapeInteract409Error1` · `"scrapeInteract410Error1"` [410] `ScrapeInteract410Error1` · `"scrapeInteract429Error1"` [429] `ScrapeInteract429Error1` · `"scrapeInteract502Error1"` [502] `ScrapeInteract502Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Scraping.InteractWithScrapeBrowserSessionRequest` (2):
@@ -129,16 +131,25 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 
 ### parseFile
 
-- **Signature**: `parseFile(options?: RequestOptions): ApiPromise<ScrapeResponse, Scraping.ParseFileError>`
+- **Signature**: `parseFile(request: Scraping.ParseFileRequest, options?: RequestOptions): ApiPromise<ScrapeResponse, Scraping.ParseFileError>`
 - **Wire**: `POST /parse`
 - **Auth**: `bearerAuth`
-- **Request body**: none — no `Content-Type` header is sent
+- **Request body**: `multipart/form-data` — every field marked `form`. `file` is a file part, framed as bytes rather than encoded; `options` travels as one `application/json` part. The platform writes the boundary, or the SDK does when a file part streams
+- **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ScrapeResponse`
-- **Error**: `Scraping.ParseFileError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Scraping.ParseFileError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"parse400Error1"` [400] `Parse400Error1` · `"parse402Error1"` [402] `Parse402Error1` · `"parse429Error1"` [429] `Parse429Error1` · `"parse500Error1"` [500] `Parse500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+
+**Fields** — `Scraping.ParseFileRequest` (2):
+
+| Field | Channel | Type | Req |
+| --- | --- | --- | --- |
+| `file` | `form` | `FileInput` | yes |
+| `options` | `form` | `ParseOptions` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
+| `ParseOptions` | `parseOptionsSchema` | `src/models/parse-options.ts` |
 | `ScrapeResponse` | `scrapeResponseSchema` | `src/models/scrape-response.ts` |
 | `Parse400Error1` | `parse400Error1Schema` | `src/models/parse400-error1.ts` |
 | `Parse402Error1` | `parse402Error1Schema` | `src/models/parse402-error1.ts` |
@@ -151,8 +162,9 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 - **Wire**: `POST /scrape`
 - **Auth**: `bearerAuth`
 - **Request body**: `application/json` — the `body` field
+- **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ScrapeResponse`
-- **Error**: `Scraping.ScrapeAndExtractFromUrlError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Scraping.ScrapeAndExtractFromUrlError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"scrape402Error1"` [402] `Scrape402Error1` · `"scrape429Error1"` [429] `Scrape429Error1` · `"scrape500Error1"` [500] `Scrape500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Scraping.ScrapeAndExtractFromUrlRequest` (1):
@@ -175,8 +187,9 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 - **Wire**: `POST /batch/scrape`
 - **Auth**: `bearerAuth`
 - **Request body**: `application/json` — the `body` field
+- **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `BatchScrapeResponseObj`
-- **Error**: `Scraping.ScrapeAndExtractFromUrlsError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Scraping.ScrapeAndExtractFromUrlsError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"batchScrape402Error1"` [402] `BatchScrape402Error1` · `"batchScrape429Error1"` [429] `BatchScrape429Error1` · `"batchScrape500Error1"` [500] `BatchScrape500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Scraping.ScrapeAndExtractFromUrlsRequest` (1):
@@ -199,8 +212,9 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 - **Wire**: `DELETE /scrape/{jobId}/interact`
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
+- **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `SuccessResponse`
-- **Error**: `Scraping.StopInteractiveScrapeBrowserSessionError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Scraping.StopInteractiveScrapeBrowserSessionError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"scrapeInteract403Error1"` [403] `ScrapeInteract403Error1` · `"scrapeInteract404Error1"` [404] `ScrapeInteract404Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Scraping.StopInteractiveScrapeBrowserSessionRequest` (1):

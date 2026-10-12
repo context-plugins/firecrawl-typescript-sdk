@@ -6,13 +6,21 @@ import { priceSchema, type Price } from "./price.js";
 import { saleSchema, type Sale } from "./sale.js";
 
 export type Variant = {
+  /** The variant identifier. */
   id?: string;
+  /** The variant SKU. */
   sku?: string;
+  /** The variant title. */
   title?: string;
+  /** The variant option values (e.g. { "color": "Black" }). */
   values?: Record<string, string>;
+  /** The current price of the variant. */
   price?: Price;
+  /** Sale/discount information for the variant, present when the variant is discounted. */
   sale?: Sale;
+  /** The availability of the variant. Always present on a variant. */
   availability: Availability;
+  /** Variant images. */
   images?: Images3[];
 };
 

@@ -1,6 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
 
+/** Which result types are indexed for this repository: `issue`, `pullRequest`, and `readme`. */
 export type Types = {
   issue?: boolean;
   pullRequest?: boolean;

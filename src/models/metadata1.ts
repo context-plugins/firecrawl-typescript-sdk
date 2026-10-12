@@ -6,19 +6,41 @@ import { language1Schema, type Language1 } from "./unions/language1.js";
 import { titleSchema, type Title } from "./unions/title.js";
 
 export type Metadata1 = {
+  /** Title extracted from the page, can be a string or array of strings */
   title?: Title;
+  /** Description extracted from the page, can be a string or array of strings */
   description?: Description;
+  /** Language extracted from the page, can be a string or array of strings */
   language?: Language1 | null;
+  /**
+   * The original URL that was requested. May differ from the page's final URL if redirects
+   * occurred.
+   */
   sourceUrl?: string;
+  /** The final URL of the page after all redirects have been followed. */
   url?: string;
+  /** Keywords extracted from the page, can be a string or array of strings */
   keywords?: Keywords;
+  /** Alternative locales for the page */
   ogLocaleAlternate?: string[];
   anyOtherMetadata?: string;
+  /** The status code of the page */
   statusCode?: number;
+  /** For PDF inputs, the number of pages parsed (capped by the parsers maxPages option). */
   numPages?: number;
+  /**
+   * For PDF inputs, the document's true page count before any maxPages capping. Omitted when it
+   * cannot be determined; a totalPages greater than numPages indicates the result was truncated.
+   */
   totalPages?: number;
+  /** The error message of the page */
   error?: string | null;
+  /** Whether this scrape was throttled due to team concurrency limits */
   concurrencyLimited?: boolean;
+  /**
+   * Time in milliseconds the request waited in the concurrency queue. Only present when
+   * concurrencyLimited is true.
+   */
   concurrencyQueueDurationMs?: number;
 };
 
@@ -31,12 +53,12 @@ export const metadata1Schema: Schema<Metadata1> = s.object<Metadata1>({
   keywords: s.optional(s.lazy(() => keywordsSchema)),
   ogLocaleAlternate: s.optional(s.array(s.string())),
   anyOtherMetadata: s.optional(s.string()),
-  statusCode: s.optional(s.number()),
-  numPages: s.optional(s.number()),
-  totalPages: s.optional(s.number()),
+  statusCode: s.optional(s.int()),
+  numPages: s.optional(s.int()),
+  totalPages: s.optional(s.int()),
   error: s.optionalNullable(s.string()),
   concurrencyLimited: s.optional(s.boolean()),
-  concurrencyQueueDurationMs: s.optional(s.number()),
+  concurrencyQueueDurationMs: s.optional(s.float64()),
   _keysMap: {
     sourceUrl: "sourceURL",
     anyOtherMetadata: "<any other metadata>",

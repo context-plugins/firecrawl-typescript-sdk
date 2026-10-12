@@ -14,7 +14,7 @@ export const researchSimilarPapersResponseSchema: Schema<ResearchSimilarPapersRe
   s.object<ResearchSimilarPapersResponse>({
     success: s.boolean(),
     results: s.array(s.lazy(() => researchPaperResultSchema)),
-    poolSize: s.number(),
+    poolSize: s.int(),
     truncated: s.boolean(),
     note: s.optionalNullable(s.string()),
   });

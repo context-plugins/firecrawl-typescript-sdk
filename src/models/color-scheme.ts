@@ -1,6 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { EnumSchema } from "../core/validation/schema.js";
 
+/** The detected color scheme of the page. */
 export const ColorScheme = {
   Light: "light",
   Dark: "dark",

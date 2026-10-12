@@ -1,8 +1,8 @@
 import type { AuthSchemes } from "../auth-schemes.js";
+import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
-import { ResponseError, type Declared, type ErrorDecoders } from "../core/response-error.js";
 import * as s from "../core/validation/index.js";
 import {
   teamCreditUsageHistoricalResponseSchema,
@@ -57,12 +57,27 @@ export class Billing {
     this.#auth = auth;
   }
 
+  /**
+   * Get remaining credits for the authenticated team
+   *
+   * @returns Successful response
+   *
+   * @throws {@link Billing.GetCreditUsageError} when the API answers with an error status — narrow
+   * on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   getCreditUsage(options?: RequestOptions): ApiPromise<TeamCreditUsageResponse, Billing.GetCreditUsageError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/team/credit-usage"),
+        urlTemplate: this.#servers.default("/team/credit-usage"),
         auth: this.#auth.bearerAuth,
+        pathParams: [],
+        query: [],
+        headers: [],
         body: { kind: "empty" },
       },
       {
@@ -73,6 +88,18 @@ export class Billing {
     );
   }
 
+  /**
+   * Get historical credit usage for the authenticated team
+   *
+   * @returns Successful response
+   *
+   * @throws {@link Billing.GetHistoricalCreditUsageError} when the API answers with an error status
+   * — narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   getHistoricalCreditUsage(
     request: Billing.GetHistoricalCreditUsageRequest,
     options?: RequestOptions,
@@ -80,9 +107,11 @@ export class Billing {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/team/credit-usage/historical"),
+        urlTemplate: this.#servers.default("/team/credit-usage/historical"),
         auth: this.#auth.bearerAuth,
+        pathParams: [],
         query: [{ name: "byApiKey", value: request.byApiKey, schema: s.defaulted(s.boolean(), false) }],
+        headers: [],
         body: { kind: "empty" },
       },
       {
@@ -93,6 +122,18 @@ export class Billing {
     );
   }
 
+  /**
+   * Get historical token usage for the authenticated team (Extract only)
+   *
+   * @returns Successful response
+   *
+   * @throws {@link Billing.GetHistoricalTokenUsageError} when the API answers with an error status
+   * — narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   getHistoricalTokenUsage(
     request: Billing.GetHistoricalTokenUsageRequest,
     options?: RequestOptions,
@@ -100,9 +141,11 @@ export class Billing {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/team/token-usage/historical"),
+        urlTemplate: this.#servers.default("/team/token-usage/historical"),
         auth: this.#auth.bearerAuth,
+        pathParams: [],
         query: [{ name: "byApiKey", value: request.byApiKey, schema: s.defaulted(s.boolean(), false) }],
+        headers: [],
         body: { kind: "empty" },
       },
       {
@@ -113,12 +156,27 @@ export class Billing {
     );
   }
 
+  /**
+   * Get remaining tokens for the authenticated team (Extract only)
+   *
+   * @returns Successful response
+   *
+   * @throws {@link Billing.GetTokenUsageError} when the API answers with an error status — narrow
+   * on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   getTokenUsage(options?: RequestOptions): ApiPromise<TeamTokenUsageResponse, Billing.GetTokenUsageError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/team/token-usage"),
+        urlTemplate: this.#servers.default("/team/token-usage"),
         auth: this.#auth.bearerAuth,
+        pathParams: [],
+        query: [],
+        headers: [],
         body: { kind: "empty" },
       },
       {
@@ -131,10 +189,12 @@ export class Billing {
 }
 
 export namespace Billing {
-  export class GetCreditUsageError extends ResponseError<
-    | Declared<"teamCreditUsage404Error1", TeamCreditUsage404Error1>
-    | Declared<"teamCreditUsage500Error1", TeamCreditUsage500Error1>
-  > {
+  export class GetCreditUsageError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"teamCreditUsage404Error1", TeamCreditUsage404Error1>
+      | Declared<"teamCreditUsage500Error1", TeamCreditUsage500Error1>
+    >;
+
     static readonly errors: ErrorDecoders<GetCreditUsageError> = [
       {
         on: 404,
@@ -150,12 +210,15 @@ export namespace Billing {
   }
 
   export type GetHistoricalCreditUsageRequest = {
+    /** Get historical credit usage by API key @default false */
     byApiKey?: boolean;
   };
 
-  export class GetHistoricalCreditUsageError extends ResponseError<
-    Declared<"teamCreditUsageHistorical500Error1", TeamCreditUsageHistorical500Error1>
-  > {
+  export class GetHistoricalCreditUsageError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      Declared<"teamCreditUsageHistorical500Error1", TeamCreditUsageHistorical500Error1>
+    >;
+
     static readonly errors: ErrorDecoders<GetHistoricalCreditUsageError> = [
       {
         on: 500,
@@ -166,12 +229,15 @@ export namespace Billing {
   }
 
   export type GetHistoricalTokenUsageRequest = {
+    /** Get historical token usage by API key @default false */
     byApiKey?: boolean;
   };
 
-  export class GetHistoricalTokenUsageError extends ResponseError<
-    Declared<"teamTokenUsageHistorical500Error1", TeamTokenUsageHistorical500Error1>
-  > {
+  export class GetHistoricalTokenUsageError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      Declared<"teamTokenUsageHistorical500Error1", TeamTokenUsageHistorical500Error1>
+    >;
+
     static readonly errors: ErrorDecoders<GetHistoricalTokenUsageError> = [
       {
         on: 500,
@@ -181,10 +247,12 @@ export namespace Billing {
     ];
   }
 
-  export class GetTokenUsageError extends ResponseError<
-    | Declared<"teamTokenUsage404Error1", TeamTokenUsage404Error1>
-    | Declared<"teamTokenUsage500Error1", TeamTokenUsage500Error1>
-  > {
+  export class GetTokenUsageError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"teamTokenUsage404Error1", TeamTokenUsage404Error1>
+      | Declared<"teamTokenUsage500Error1", TeamTokenUsage500Error1>
+    >;
+
     static readonly errors: ErrorDecoders<GetTokenUsageError> = [
       {
         on: 404,

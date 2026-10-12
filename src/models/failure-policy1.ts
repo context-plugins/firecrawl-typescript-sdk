@@ -1,6 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { EnumSchema } from "../core/validation/schema.js";
 
+/** Behavior when the classifier is unreachable: `closed` blocks (default), `open` allows. */
 export const FailurePolicy1 = {
   Open: "open",
   Closed: "closed",

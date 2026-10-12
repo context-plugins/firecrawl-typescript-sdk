@@ -1,6 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
 
+/** Primary button styles. */
 export type ButtonPrimary = {
   background?: string;
   textColor?: string;

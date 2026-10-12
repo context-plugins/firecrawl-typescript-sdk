@@ -1,8 +1,8 @@
 import type { AuthSchemes } from "../auth-schemes.js";
+import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
-import { ResponseError, type Declared, type ErrorDecoders } from "../core/response-error.js";
 import * as s from "../core/validation/index.js";
 import { Mode5, mode5Schema } from "../models/mode5.js";
 import {
@@ -30,6 +30,18 @@ export class ResearchApi {
     this.#auth = auth;
   }
 
+  /**
+   * Inspect or read a paper
+   *
+   * @returns Paper metadata or read-mode passages.
+   *
+   * @throws {@link ResearchApi.ResearchGetPaperError} when the API answers with an error status —
+   * narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   researchGetPaper(
     request: ResearchApi.ResearchGetPaperRequest,
     options?: RequestOptions,
@@ -37,13 +49,14 @@ export class ResearchApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/search/research/papers/{id}"),
+        urlTemplate: this.#servers.default("/search/research/papers/{id}"),
         auth: this.#auth.bearerAuth,
         pathParams: [{ name: "id", value: request.id, schema: s.string() }],
         query: [
           { name: "query", value: request.query, schema: s.optional(s.string()) },
-          { name: "k", value: request.k, schema: s.defaulted(s.number(), 4) },
+          { name: "k", value: request.k, schema: s.defaulted(s.int(), 4) },
         ],
+        headers: [],
         body: { kind: "empty" },
       },
       {
@@ -54,6 +67,18 @@ export class ResearchApi {
     );
   }
 
+  /**
+   * Find related papers
+   *
+   * @returns Ranked related papers.
+   *
+   * @throws {@link ResearchApi.ResearchRelatedPapersError} when the API answers with an error
+   * status — narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   researchRelatedPapers(
     request: ResearchApi.ResearchRelatedPapersRequest,
     options?: RequestOptions,
@@ -61,16 +86,17 @@ export class ResearchApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/search/research/papers/{id}/similar"),
+        urlTemplate: this.#servers.default("/search/research/papers/{id}/similar"),
         auth: this.#auth.bearerAuth,
         pathParams: [{ name: "id", value: request.id, schema: s.string() }],
         query: [
           { name: "intent", value: request.intent, schema: s.string() },
           { name: "mode", value: request.mode, schema: s.defaulted(mode5Schema, Mode5.Similar) },
-          { name: "k", value: request.k, schema: s.defaulted(s.number(), 40) },
+          { name: "k", value: request.k, schema: s.defaulted(s.int(), 40) },
           { name: "rerank", value: request.rerank, schema: s.optional(s.boolean()) },
           { name: "anchor", value: request.anchor, schema: s.optional(s.string()) },
         ],
+        headers: [],
         body: { kind: "empty" },
       },
       {
@@ -81,6 +107,18 @@ export class ResearchApi {
     );
   }
 
+  /**
+   * Search papers
+   *
+   * @returns Ranked paper results.
+   *
+   * @throws {@link ResearchApi.ResearchSearchPapersError} when the API answers with an error status
+   * — narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   researchSearchPapers(
     request: ResearchApi.ResearchSearchPapersRequest,
     options?: RequestOptions,
@@ -88,16 +126,18 @@ export class ResearchApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/search/research/papers"),
+        urlTemplate: this.#servers.default("/search/research/papers"),
         auth: this.#auth.bearerAuth,
+        pathParams: [],
         query: [
           { name: "query", value: request.query, schema: s.string() },
-          { name: "k", value: request.k, schema: s.defaulted(s.number(), 40) },
+          { name: "k", value: request.k, schema: s.defaulted(s.int(), 40) },
           { name: "authors", value: request.authors, schema: s.optional(s.string()) },
           { name: "categories", value: request.categories, schema: s.optional(s.string()) },
           { name: "from", value: request.from, schema: s.optional(s.dateOnly()) },
           { name: "to", value: request.to, schema: s.optional(s.dateOnly()) },
         ],
+        headers: [],
         body: { kind: "empty" },
       },
       {
@@ -111,18 +151,26 @@ export class ResearchApi {
 
 export namespace ResearchApi {
   export type ResearchGetPaperRequest = {
+    /** Paper reference: a canonical paperId or source-specific primaryId. */
     id: string;
+    /**
+     * When present, returns the top matching full-text passages for this question. Omit it to
+     * inspect metadata only.
+     */
     query?: string;
+    /** Passage count for read mode. Only valid when query is present. @default 4 */
     k?: number;
   };
 
-  export class ResearchGetPaperError extends ResponseError<
-    | Declared<"error400", undefined>
-    | Declared<"error401", undefined>
-    | Declared<"error404", undefined>
-    | Declared<"error429", undefined>
-    | Declared<"error500", undefined>
-  > {
+  export class ResearchGetPaperError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"error400", undefined>
+      | Declared<"error401", undefined>
+      | Declared<"error404", undefined>
+      | Declared<"error429", undefined>
+      | Declared<"error500", undefined>
+    >;
+
     static readonly errors: ErrorDecoders<ResearchGetPaperError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },
       { on: 401, kind: "error401", decode: { kind: "empty" } },
@@ -133,20 +181,28 @@ export namespace ResearchApi {
   }
 
   export type ResearchRelatedPapersRequest = {
+    /** Primary seed paper reference. */
     id: string;
+    /** Natural-language ranking/filtering intent used for semantic ranking. */
     intent: string;
+    /** Structural expansion mode. @default Mode5.Similar */
     mode?: Mode5;
+    /** Maximum number of related papers to return. @default 40 */
     k?: number;
+    /** Apply an additional rerank over fused candidates. */
     rerank?: boolean;
+    /** Additional seed paper reference. Repeat this parameter for multiple anchors. */
     anchor?: string;
   };
 
-  export class ResearchRelatedPapersError extends ResponseError<
-    | Declared<"error400", undefined>
-    | Declared<"error401", undefined>
-    | Declared<"error429", undefined>
-    | Declared<"error500", undefined>
-  > {
+  export class ResearchRelatedPapersError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"error400", undefined>
+      | Declared<"error401", undefined>
+      | Declared<"error429", undefined>
+      | Declared<"error500", undefined>
+    >;
+
     static readonly errors: ErrorDecoders<ResearchRelatedPapersError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },
       { on: 401, kind: "error401", decode: { kind: "empty" } },
@@ -156,20 +212,28 @@ export namespace ResearchApi {
   }
 
   export type ResearchSearchPapersRequest = {
+    /** Natural-language paper search query. */
     query: string;
+    /** Maximum number of ranked papers to return. @default 40 */
     k?: number;
+    /** Author substring filter. Repeat or pass a comma-separated value; all filters must match. */
     authors?: string;
+    /** Paper category filter. Repeat or pass a comma-separated value; all filters must match. */
     categories?: string;
+    /** Inclusive lower bound on created/updated date. */
     from?: string;
+    /** Inclusive upper bound on created/updated date. */
     to?: string;
   };
 
-  export class ResearchSearchPapersError extends ResponseError<
-    | Declared<"error400", undefined>
-    | Declared<"error401", undefined>
-    | Declared<"error429", undefined>
-    | Declared<"error500", undefined>
-  > {
+  export class ResearchSearchPapersError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"error400", undefined>
+      | Declared<"error401", undefined>
+      | Declared<"error429", undefined>
+      | Declared<"error500", undefined>
+    >;
+
     static readonly errors: ErrorDecoders<ResearchSearchPapersError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },
       { on: 401, kind: "error401", decode: { kind: "empty" } },

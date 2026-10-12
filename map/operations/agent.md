@@ -4,16 +4,17 @@
 
 Accessor: `client.agent` · Source: `src/resources/agent.ts` · 3 operations · Request and error types: namespace `Agent`
 
-**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `firecrawl-api`; the `Source` path is where to **read** the shape, never what to import. `ResponseError` and the runtime error family are excluded — see sdk-map.md.
+**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `firecrawl-api`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
 
 ### cancelAgent
 
-- **Signature**: `cancelAgent(request: Agent.CancelAgentRequest, options?: RequestOptions): ApiPromise<SuccessResponse, ResponseError>`
+- **Signature**: `cancelAgent(request: Agent.CancelAgentRequest, options?: RequestOptions): ApiPromise<SuccessResponse, ApiError>`
 - **Wire**: `DELETE /agent/{jobId}`
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
+- **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `SuccessResponse`
-- **Error**: `ResponseError` — untyped, `payload.kind` always `"undeclared"`
+- **Error**: `FirecrawlApiError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `Agent.CancelAgentRequest` (1):
 
@@ -27,12 +28,12 @@ Accessor: `client.agent` · Source: `src/resources/agent.ts` · 3 operations · 
 
 ### getAgentStatus
 
-- **Signature**: `getAgentStatus(request: Agent.GetAgentStatusRequest, options?: RequestOptions): ApiPromise<AgentResponse1, ResponseError>`
+- **Signature**: `getAgentStatus(request: Agent.GetAgentStatusRequest, options?: RequestOptions): ApiPromise<AgentResponse1, ApiError>`
 - **Wire**: `GET /agent/{jobId}`
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `AgentResponse1`
-- **Error**: `ResponseError` — untyped, `payload.kind` always `"undeclared"`
+- **Error**: `FirecrawlApiError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `Agent.GetAgentStatusRequest` (1):
 
@@ -50,8 +51,9 @@ Accessor: `client.agent` · Source: `src/resources/agent.ts` · 3 operations · 
 - **Wire**: `POST /agent`
 - **Auth**: `bearerAuth`
 - **Request body**: `application/json` — the `body` field
+- **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `AgentResponse`
-- **Error**: `Agent.StartAgentError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Agent.StartAgentError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"agent402Error1"` [402] `Agent402Error1` · `"agent429Error1"` [429] `Agent429Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Agent.StartAgentRequest` (1):

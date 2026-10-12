@@ -11,10 +11,10 @@ export type MonitorSummary = {
 };
 
 export const monitorSummarySchema: Schema<MonitorSummary> = s.object<MonitorSummary>({
-  totalPages: s.optional(s.number()),
-  same: s.optional(s.number()),
-  changed: s.optional(s.number()),
-  new: s.optional(s.number()),
-  removed: s.optional(s.number()),
-  error: s.optional(s.number()),
+  totalPages: s.optional(s.int()),
+  same: s.optional(s.int()),
+  changed: s.optional(s.int()),
+  new: s.optional(s.int()),
+  removed: s.optional(s.int()),
+  error: s.optional(s.int()),
 });

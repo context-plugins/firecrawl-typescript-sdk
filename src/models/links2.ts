@@ -3,7 +3,9 @@ import type { Schema } from "../core/validation/schema.js";
 
 export type Links2 = {
   url: string;
+  /** The title of the page, if available. */
   title?: string;
+  /** A description of the page, if available. */
   description?: string;
 };
 

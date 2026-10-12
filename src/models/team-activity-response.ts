@@ -5,7 +5,9 @@ import { data7Schema, type Data7 } from "./data7.js";
 export type TeamActivityResponse = {
   success?: boolean;
   data?: Data7[];
+  /** Cursor to use for the next page. Null if there are no more results. */
   cursor?: string | null;
+  /** Whether there are more results available */
   hasMore?: boolean;
 };
 

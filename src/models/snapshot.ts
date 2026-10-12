@@ -1,7 +1,15 @@
 import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
 
+/**
+ * Snapshot of the current JSON extraction at this run. Present on JSON-extraction and mixed-mode
+ * monitors; absent for markdown-only monitors.
+ */
 export type Snapshot = {
+  /**
+   * The full structured JSON extracted on this run, matching the schema/prompt declared on the
+   * target's `changeTracking` format.
+   */
   json?: Record<string, unknown>;
 };
 

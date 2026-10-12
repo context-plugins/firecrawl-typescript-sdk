@@ -1,6 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { EnumSchema } from "../core/validation/schema.js";
 
+/** The endpoint used for this job */
 export const Endpoint2 = {
   Scrape: "scrape",
   Crawl: "crawl",

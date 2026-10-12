@@ -1,6 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { EnumSchema } from "../core/validation/schema.js";
 
+/** Recency filter — only consider results published within this window. */
 export const SearchWindow = {
   _5M: "5m",
   _15M: "15m",

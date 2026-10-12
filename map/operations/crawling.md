@@ -4,7 +4,7 @@
 
 Accessor: `client.crawling` · Source: `src/resources/crawling.ts` · 6 operations · Request and error types: namespace `Crawling`
 
-**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `firecrawl-api`; the `Source` path is where to **read** the shape, never what to import. `ResponseError` and the runtime error family are excluded — see sdk-map.md.
+**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `firecrawl-api`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
 
 ### cancelCrawl
 
@@ -12,8 +12,9 @@ Accessor: `client.crawling` · Source: `src/resources/crawling.ts` · 6 operatio
 - **Wire**: `DELETE /crawl/{id}`
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
+- **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `CrawlResponse1`
-- **Error**: `Crawling.CancelCrawlError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Crawling.CancelCrawlError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"crawl404Error1"` [404] `Crawl404Error1` · `"crawl500Error1"` [500] `Crawl500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Crawling.CancelCrawlRequest` (1):
@@ -34,8 +35,9 @@ Accessor: `client.crawling` · Source: `src/resources/crawling.ts` · 6 operatio
 - **Wire**: `POST /crawl/params-preview`
 - **Auth**: `bearerAuth`
 - **Request body**: `application/json` — the `body` field
+- **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `CrawlParamsPreviewResponse`
-- **Error**: `Crawling.CrawlParamsPreviewError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Crawling.CrawlParamsPreviewError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"crawlParamsPreview400Error1"` [400] `CrawlParamsPreview400Error1` · `"crawlParamsPreview401Error1"` [401] `CrawlParamsPreview401Error1` · `"crawlParamsPreview500Error1"` [500] `CrawlParamsPreview500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Crawling.CrawlParamsPreviewRequestParams` (1):
@@ -58,8 +60,9 @@ Accessor: `client.crawling` · Source: `src/resources/crawling.ts` · 6 operatio
 - **Wire**: `POST /crawl`
 - **Auth**: `bearerAuth`
 - **Request body**: `application/json` — the `body` field
+- **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `CrawlResponse`
-- **Error**: `Crawling.CrawlUrlsError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Crawling.CrawlUrlsError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"crawl402Error1"` [402] `Crawl402Error1` · `"crawl429Error1"` [429] `Crawl429Error1` · `"crawl500Error1"` [500] `Crawl500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Crawling.CrawlUrlsRequest` (1):
@@ -83,7 +86,7 @@ Accessor: `client.crawling` · Source: `src/resources/crawling.ts` · 6 operatio
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `CrawlActiveResponse`
-- **Error**: `Crawling.GetActiveCrawlsError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Crawling.GetActiveCrawlsError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"crawlActive402Error1"` [402] `CrawlActive402Error1` · `"crawlActive429Error1"` [429] `CrawlActive429Error1` · `"crawlActive500Error1"` [500] `CrawlActive500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 | Type | Schema value | Source |
@@ -100,7 +103,7 @@ Accessor: `client.crawling` · Source: `src/resources/crawling.ts` · 6 operatio
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `CrawlErrorsResponseObj`
-- **Error**: `Crawling.GetCrawlErrorsError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Crawling.GetCrawlErrorsError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"crawlErrors402Error1"` [402] `CrawlErrors402Error1` · `"crawlErrors429Error1"` [429] `CrawlErrors429Error1` · `"crawlErrors500Error1"` [500] `CrawlErrors500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Crawling.GetCrawlErrorsRequest` (1):
@@ -123,7 +126,7 @@ Accessor: `client.crawling` · Source: `src/resources/crawling.ts` · 6 operatio
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `CrawlStatusResponseObj`
-- **Error**: `Crawling.GetCrawlStatusError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Crawling.GetCrawlStatusError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"crawl402Error1"` [402] `Crawl402Error1` · `"crawl429Error1"` [429] `Crawl429Error1` · `"crawl500Error1"` [500] `Crawl500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Crawling.GetCrawlStatusRequest` (1):

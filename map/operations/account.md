@@ -4,16 +4,16 @@
 
 Accessor: `client.account` · Source: `src/resources/account.ts` · 1 operation · Request types: namespace `Account`
 
-**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `firecrawl-api`; the `Source` path is where to **read** the shape, never what to import. `ResponseError` and the runtime error family are excluded — see sdk-map.md.
+**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `firecrawl-api`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
 
 ### getActivity
 
-- **Signature**: `getActivity(request: Account.GetActivityRequest, options?: RequestOptions): ApiPromise<TeamActivityResponse, ResponseError>`
+- **Signature**: `getActivity(request: Account.GetActivityRequest, options?: RequestOptions): ApiPromise<TeamActivityResponse, ApiError>`
 - **Wire**: `GET /team/activity`
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `TeamActivityResponse`
-- **Error**: `ResponseError` — untyped, `payload.kind` always `"undeclared"`
+- **Error**: `FirecrawlApiError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `Account.GetActivityRequest` (3):
 

@@ -3,9 +3,13 @@ import type { Schema } from "../core/validation/schema.js";
 import { itemSchema, type Item } from "./item.js";
 
 export type Section = {
+  /** The section identifier. */
   id?: string;
+  /** The section name. */
   name: string;
+  /** The section description. */
   description?: string | null;
+  /** The items in the section. */
   items: Item[];
 };
 

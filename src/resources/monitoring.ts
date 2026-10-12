@@ -1,8 +1,9 @@
 import type { AuthSchemes } from "../auth-schemes.js";
+import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
-import { ResponseError, type Declared, type ErrorDecoders } from "../core/response-error.js";
+import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import {
   monitorCheckDetailResponseSchema,
@@ -33,6 +34,18 @@ export class Monitoring {
     this.#auth = auth;
   }
 
+  /**
+   * Create a monitor
+   *
+   * @returns Monitor created
+   *
+   * @throws {@link Monitoring.CreateMonitorError} when the API answers with an error status —
+   * narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   createMonitor(
     request: Monitoring.CreateMonitorRequest,
     options?: RequestOptions,
@@ -40,8 +53,11 @@ export class Monitoring {
     return this.#rawClient.execute(
       {
         method: "POST",
-        url: this.#servers.default("/monitor"),
+        urlTemplate: this.#servers.default("/monitor"),
         auth: this.#auth.bearerAuth,
+        pathParams: [],
+        query: [],
+        headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: { kind: "json", value: request.body, schema: monitorCreateRequestSchema },
       },
       {
@@ -52,6 +68,18 @@ export class Monitoring {
     );
   }
 
+  /**
+   * Delete a monitor
+   *
+   * @returns Monitor deleted
+   *
+   * @throws {@link Monitoring.DeleteMonitorError} when the API answers with an error status —
+   * narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   deleteMonitor(
     request: Monitoring.DeleteMonitorRequest,
     options?: RequestOptions,
@@ -59,9 +87,11 @@ export class Monitoring {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        url: this.#servers.default("/monitor/{monitorId}"),
+        urlTemplate: this.#servers.default("/monitor/{monitorId}"),
         auth: this.#auth.bearerAuth,
         pathParams: [{ name: "monitorId", value: request.monitorId, schema: s.string() }],
+        query: [],
+        headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: { kind: "empty" },
       },
       {
@@ -72,6 +102,18 @@ export class Monitoring {
     );
   }
 
+  /**
+   * Get a monitor
+   *
+   * @returns Monitor details
+   *
+   * @throws {@link Monitoring.GetMonitorError} when the API answers with an error status — narrow
+   * on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   getMonitor(
     request: Monitoring.GetMonitorRequest,
     options?: RequestOptions,
@@ -79,9 +121,11 @@ export class Monitoring {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/monitor/{monitorId}"),
+        urlTemplate: this.#servers.default("/monitor/{monitorId}"),
         auth: this.#auth.bearerAuth,
         pathParams: [{ name: "monitorId", value: request.monitorId, schema: s.string() }],
+        query: [],
+        headers: [],
         body: { kind: "empty" },
       },
       {
@@ -92,6 +136,18 @@ export class Monitoring {
     );
   }
 
+  /**
+   * Get a monitor check
+   *
+   * @returns Monitor check details
+   *
+   * @throws {@link Monitoring.GetMonitorCheckError} when the API answers with an error status —
+   * narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   getMonitorCheck(
     request: Monitoring.GetMonitorCheckRequest,
     options?: RequestOptions,
@@ -99,17 +155,18 @@ export class Monitoring {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/monitor/{monitorId}/checks/{checkId}"),
+        urlTemplate: this.#servers.default("/monitor/{monitorId}/checks/{checkId}"),
         auth: this.#auth.bearerAuth,
         pathParams: [
           { name: "monitorId", value: request.monitorId, schema: s.string() },
           { name: "checkId", value: request.checkId, schema: s.string() },
         ],
         query: [
-          { name: "limit", value: request.limit, schema: s.defaulted(s.number(), 25) },
-          { name: "skip", value: request.skip, schema: s.defaulted(s.number(), 0) },
+          { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 25) },
+          { name: "skip", value: request.skip, schema: s.defaulted(s.int(), 0) },
           { name: "status", value: request.status, schema: s.optional(s.lazy(() => status3Schema)) },
         ],
+        headers: [],
         body: { kind: "empty" },
       },
       {
@@ -120,54 +177,91 @@ export class Monitoring {
     );
   }
 
+  /**
+   * List monitor checks
+   *
+   * @returns Monitor checks
+   *
+   * @throws {@link ApiError} when the API answers with an error status
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   listMonitorChecks(
     request: Monitoring.ListMonitorChecksRequest,
     options?: RequestOptions,
-  ): ApiPromise<MonitorCheckListResponse, ResponseError> {
-    return this.#rawClient.execute<MonitorCheckListResponse, ResponseError>(
+  ): ApiPromise<MonitorCheckListResponse, ApiError> {
+    return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/monitor/{monitorId}/checks"),
+        urlTemplate: this.#servers.default("/monitor/{monitorId}/checks"),
         auth: this.#auth.bearerAuth,
         pathParams: [{ name: "monitorId", value: request.monitorId, schema: s.string() }],
         query: [
-          { name: "limit", value: request.limit, schema: s.defaulted(s.number(), 25) },
-          { name: "offset", value: request.offset, schema: s.defaulted(s.number(), 0) },
+          { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 25) },
+          { name: "offset", value: request.offset, schema: s.defaulted(s.int(), 0) },
           { name: "status", value: request.status, schema: s.optional(s.lazy(() => status2Schema)) },
         ],
+        headers: [],
         body: { kind: "empty" },
       },
       {
         success: { kind: "json", schema: monitorCheckListResponseSchema },
-        errorFactory: ResponseError,
+        errorFactory: ApiError,
       },
       options,
     );
   }
 
+  /**
+   * List monitors
+   *
+   * @returns List of monitors
+   *
+   * @throws {@link ApiError} when the API answers with an error status
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   listMonitors(
     request: Monitoring.ListMonitorsRequest,
     options?: RequestOptions,
-  ): ApiPromise<MonitorListResponse, ResponseError> {
-    return this.#rawClient.execute<MonitorListResponse, ResponseError>(
+  ): ApiPromise<MonitorListResponse, ApiError> {
+    return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/monitor"),
+        urlTemplate: this.#servers.default("/monitor"),
         auth: this.#auth.bearerAuth,
+        pathParams: [],
         query: [
-          { name: "limit", value: request.limit, schema: s.defaulted(s.number(), 25) },
-          { name: "offset", value: request.offset, schema: s.defaulted(s.number(), 0) },
+          { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 25) },
+          { name: "offset", value: request.offset, schema: s.defaulted(s.int(), 0) },
         ],
+        headers: [],
         body: { kind: "empty" },
       },
       {
         success: { kind: "json", schema: monitorListResponseSchema },
-        errorFactory: ResponseError,
+        errorFactory: ApiError,
       },
       options,
     );
   }
 
+  /**
+   * Run a monitor
+   *
+   * @returns Monitor check queued
+   *
+   * @throws {@link Monitoring.RunMonitorError} when the API answers with an error status — narrow
+   * on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   runMonitor(
     request: Monitoring.RunMonitorRequest,
     options?: RequestOptions,
@@ -175,9 +269,11 @@ export class Monitoring {
     return this.#rawClient.execute(
       {
         method: "POST",
-        url: this.#servers.default("/monitor/{monitorId}/run"),
+        urlTemplate: this.#servers.default("/monitor/{monitorId}/run"),
         auth: this.#auth.bearerAuth,
         pathParams: [{ name: "monitorId", value: request.monitorId, schema: s.string() }],
+        query: [],
+        headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: { kind: "empty" },
       },
       {
@@ -188,6 +284,18 @@ export class Monitoring {
     );
   }
 
+  /**
+   * Update a monitor
+   *
+   * @returns Monitor updated
+   *
+   * @throws {@link Monitoring.UpdateMonitorError} when the API answers with an error status —
+   * narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   updateMonitor(
     request: Monitoring.UpdateMonitorRequest,
     options?: RequestOptions,
@@ -195,9 +303,11 @@ export class Monitoring {
     return this.#rawClient.execute(
       {
         method: "PATCH",
-        url: this.#servers.default("/monitor/{monitorId}"),
+        urlTemplate: this.#servers.default("/monitor/{monitorId}"),
         auth: this.#auth.bearerAuth,
         pathParams: [{ name: "monitorId", value: request.monitorId, schema: s.string() }],
+        query: [],
+        headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: { kind: "json", value: request.body, schema: monitorUpdateRequestSchema },
       },
       {
@@ -214,74 +324,104 @@ export namespace Monitoring {
     body: MonitorCreateRequest;
   };
 
-  export class CreateMonitorError extends ResponseError<Declared<"error400", undefined>> {
+  export class CreateMonitorError extends ApiError {
+    declare readonly payload: ErrorPayload<Declared<"error400", undefined>>;
+
     static readonly errors: ErrorDecoders<CreateMonitorError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },
     ];
   }
 
   export type DeleteMonitorRequest = {
+    /** The monitor ID */
     monitorId: string;
   };
 
-  export class DeleteMonitorError extends ResponseError<Declared<"error404", undefined>> {
+  export class DeleteMonitorError extends ApiError {
+    declare readonly payload: ErrorPayload<Declared<"error404", undefined>>;
+
     static readonly errors: ErrorDecoders<DeleteMonitorError> = [
       { on: 404, kind: "error404", decode: { kind: "empty" } },
     ];
   }
 
   export type GetMonitorRequest = {
+    /** The monitor ID */
     monitorId: string;
   };
 
-  export class GetMonitorError extends ResponseError<Declared<"error404", undefined>> {
+  export class GetMonitorError extends ApiError {
+    declare readonly payload: ErrorPayload<Declared<"error404", undefined>>;
+
     static readonly errors: ErrorDecoders<GetMonitorError> = [
       { on: 404, kind: "error404", decode: { kind: "empty" } },
     ];
   }
 
   export type GetMonitorCheckRequest = {
+    /** The monitor ID */
     monitorId: string;
+    /** The monitor check ID */
     checkId: string;
+    /** @default 25 */
     limit?: number;
+    /**
+     * Number of page results to skip. Use the `next` URL from the previous response for pagination.
+     *
+     * @default 0
+     */
     skip?: number;
     status?: Status3;
   };
 
-  export class GetMonitorCheckError extends ResponseError<Declared<"error404", undefined>> {
+  export class GetMonitorCheckError extends ApiError {
+    declare readonly payload: ErrorPayload<Declared<"error404", undefined>>;
+
     static readonly errors: ErrorDecoders<GetMonitorCheckError> = [
       { on: 404, kind: "error404", decode: { kind: "empty" } },
     ];
   }
 
   export type ListMonitorChecksRequest = {
+    /** The monitor ID */
     monitorId: string;
+    /** @default 25 */
     limit?: number;
+    /** @default 0 */
     offset?: number;
+    /** Filter checks by status. */
     status?: Status2;
   };
 
   export type ListMonitorsRequest = {
+    /** @default 25 */
     limit?: number;
+    /** @default 0 */
     offset?: number;
   };
 
   export type RunMonitorRequest = {
+    /** The monitor ID */
     monitorId: string;
   };
 
-  export class RunMonitorError extends ResponseError<Declared<"error409", undefined>> {
+  export class RunMonitorError extends ApiError {
+    declare readonly payload: ErrorPayload<Declared<"error409", undefined>>;
+
     static readonly errors: ErrorDecoders<RunMonitorError> = [
       { on: 409, kind: "error409", decode: { kind: "empty" } },
     ];
   }
 
   export type UpdateMonitorRequest = {
+    /** The monitor ID */
     monitorId: string;
     body: MonitorUpdateRequest;
   };
 
-  export class UpdateMonitorError extends ResponseError<Declared<"error404", undefined>> {
+  export class UpdateMonitorError extends ApiError {
+    declare readonly payload: ErrorPayload<Declared<"error404", undefined>>;
+
     static readonly errors: ErrorDecoders<UpdateMonitorError> = [
       { on: 404, kind: "error404", decode: { kind: "empty" } },
     ];

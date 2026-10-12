@@ -4,7 +4,7 @@
 
 Accessor: `client.feedback` · Source: `src/resources/feedback.ts` · 2 operations · Request and error types: namespace `Feedback`
 
-**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `firecrawl-api`; the `Source` path is where to **read** the shape, never what to import. `ResponseError` and the runtime error family are excluded — see sdk-map.md.
+**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `firecrawl-api`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
 
 ### submitEndpointFeedback
 
@@ -12,8 +12,9 @@ Accessor: `client.feedback` · Source: `src/resources/feedback.ts` · 2 operatio
 - **Wire**: `POST /feedback`
 - **Auth**: `bearerAuth`
 - **Request body**: `application/json` — the `body` field
+- **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `FeedbackResponse`
-- **Error**: `Feedback.SubmitEndpointFeedbackError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Feedback.SubmitEndpointFeedbackError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"feedbackErrorResponse"` [400] `FeedbackErrorResponse` · `"feedbackErrorResponse2"` [403] `FeedbackErrorResponse` · `"feedbackErrorResponse3"` [404] `FeedbackErrorResponse` · `"feedbackErrorResponse4"` [409] `FeedbackErrorResponse` · `"feedbackErrorResponse5"` [500] `FeedbackErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Feedback.SubmitEndpointFeedbackRequest` (1):
@@ -34,8 +35,9 @@ Accessor: `client.feedback` · Source: `src/resources/feedback.ts` · 2 operatio
 - **Wire**: `POST /search/{jobId}/feedback`
 - **Auth**: `bearerAuth`
 - **Request body**: `application/json` — the `body` field
+- **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `FeedbackResponse`
-- **Error**: `Feedback.SubmitSearchFeedbackError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Feedback.SubmitSearchFeedbackError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"feedbackErrorResponse"` [400] `FeedbackErrorResponse` · `"feedbackErrorResponse2"` [403] `FeedbackErrorResponse` · `"feedbackErrorResponse3"` [404] `FeedbackErrorResponse` · `"feedbackErrorResponse4"` [409] `FeedbackErrorResponse` · `"feedbackErrorResponse5"` [500] `FeedbackErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Feedback.SubmitSearchFeedbackRequest` (2):

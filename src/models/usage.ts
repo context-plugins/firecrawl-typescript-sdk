@@ -8,7 +8,7 @@ export type Usage = {
 };
 
 export const usageSchema: Schema<Usage> = s.object<Usage>({
-  inputTokens: s.optional(s.number()),
-  outputTokens: s.optional(s.number()),
-  totalTokens: s.optional(s.number()),
+  inputTokens: s.optional(s.int()),
+  outputTokens: s.optional(s.int()),
+  totalTokens: s.optional(s.int()),
 });

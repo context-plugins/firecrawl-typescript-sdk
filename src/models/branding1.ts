@@ -8,18 +8,34 @@ import { images2Schema, type Images2 } from "./images2.js";
 import { spacingSchema, type Spacing } from "./spacing.js";
 import { typographySchema, type Typography } from "./typography.js";
 
+/**
+ * Branding information extracted from the page if `branding` is in `formats`. Includes colors,
+ * fonts, typography, spacing, components, and more.
+ */
 export type Branding1 = {
+  /** The detected color scheme of the page. */
   colorScheme?: ColorScheme;
+  /** URL of the primary logo. */
   logo?: string | null;
+  /** Brand colors extracted from the page. */
   colors?: Colors | null;
+  /** Array of font families used on the page. */
   fonts?: Font[] | null;
+  /** Detailed typography information. */
   typography?: Typography | null;
+  /** Spacing and layout information. */
   spacing?: Spacing | null;
+  /** UI component styles. */
   components?: Components | null;
+  /** Icon style information. */
   icons?: Record<string, unknown> | null;
+  /** Brand images. */
   images?: Images2 | null;
+  /** Animation and transition settings. */
   animations?: Record<string, unknown> | null;
+  /** Layout configuration (grid, header/footer heights). */
   layout?: Record<string, unknown> | null;
+  /** Brand personality traits (tone, energy, target audience). */
   personality?: Record<string, unknown> | null;
 };
 

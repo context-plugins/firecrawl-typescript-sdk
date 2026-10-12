@@ -1,8 +1,9 @@
 import type { AuthSchemes } from "../auth-schemes.js";
+import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
-import { ResponseError, type Declared, type ErrorDecoders } from "../core/response-error.js";
+import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import {
   feedbackErrorResponseSchema,
@@ -30,6 +31,18 @@ export class Search {
     this.#auth = auth;
   }
 
+  /**
+   * Search and optionally scrape search results
+   *
+   * @returns Successful response
+   *
+   * @throws {@link Search.SearchAndScrapeError} when the API answers with an error status — narrow
+   * on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   searchAndScrape(
     request: Search.SearchAndScrapeRequest,
     options?: RequestOptions,
@@ -37,8 +50,11 @@ export class Search {
     return this.#rawClient.execute(
       {
         method: "POST",
-        url: this.#servers.default("/search"),
+        urlTemplate: this.#servers.default("/search"),
         auth: this.#auth.bearerAuth,
+        pathParams: [],
+        query: [],
+        headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: { kind: "json", value: request.body, schema: searchRequestSchema },
       },
       {
@@ -49,6 +65,18 @@ export class Search {
     );
   }
 
+  /**
+   * Submit feedback for a search job
+   *
+   * @returns Feedback recorded
+   *
+   * @throws {@link Search.SubmitSearchFeedbackError} when the API answers with an error status —
+   * narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   submitSearchFeedback(
     request: Search.SubmitSearchFeedbackRequest,
     options?: RequestOptions,
@@ -56,9 +84,11 @@ export class Search {
     return this.#rawClient.execute(
       {
         method: "POST",
-        url: this.#servers.default("/search/{jobId}/feedback"),
+        urlTemplate: this.#servers.default("/search/{jobId}/feedback"),
         auth: this.#auth.bearerAuth,
         pathParams: [{ name: "jobId", value: request.jobId, schema: s.string() }],
+        query: [],
+        headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: { kind: "json", value: request.body, schema: searchFeedbackRequestSchema },
       },
       {
@@ -75,9 +105,11 @@ export namespace Search {
     body: SearchRequest;
   };
 
-  export class SearchAndScrapeError extends ResponseError<
-    Declared<"search408Error1", Search408Error1> | Declared<"search500Error1", Search500Error1>
-  > {
+  export class SearchAndScrapeError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      Declared<"search408Error1", Search408Error1> | Declared<"search500Error1", Search500Error1>
+    >;
+
     static readonly errors: ErrorDecoders<SearchAndScrapeError> = [
       { on: 408, kind: "search408Error1", decode: { kind: "json", schema: search408Error1Schema } },
       { on: 500, kind: "search500Error1", decode: { kind: "json", schema: search500Error1Schema } },
@@ -85,17 +117,20 @@ export namespace Search {
   }
 
   export type SubmitSearchFeedbackRequest = {
+    /** Search job id returned by /search. */
     jobId: string;
     body: SearchFeedbackRequest;
   };
 
-  export class SubmitSearchFeedbackError extends ResponseError<
-    | Declared<"feedbackErrorResponse", FeedbackErrorResponse>
-    | Declared<"feedbackErrorResponse2", FeedbackErrorResponse>
-    | Declared<"feedbackErrorResponse3", FeedbackErrorResponse>
-    | Declared<"feedbackErrorResponse4", FeedbackErrorResponse>
-    | Declared<"feedbackErrorResponse5", FeedbackErrorResponse>
-  > {
+  export class SubmitSearchFeedbackError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"feedbackErrorResponse", FeedbackErrorResponse>
+      | Declared<"feedbackErrorResponse2", FeedbackErrorResponse>
+      | Declared<"feedbackErrorResponse3", FeedbackErrorResponse>
+      | Declared<"feedbackErrorResponse4", FeedbackErrorResponse>
+      | Declared<"feedbackErrorResponse5", FeedbackErrorResponse>
+    >;
+
     static readonly errors: ErrorDecoders<SubmitSearchFeedbackError> = [
       {
         on: 400,

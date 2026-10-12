@@ -8,9 +8,27 @@ import { sourceSchema, type Source } from "./source.js";
 export type DeveloperSearchResponse = {
   success?: boolean;
   results?: DeveloperSearchResult[];
+  /**
+   * Outcome for each result type. Check this when an expected result type is missing: `skipped`
+   * means your `types` value did not ask for that type, while `degraded` or `unavailable` means the
+   * gap came from the index or from a filter, not from the query. A repository filter is one such
+   * cause — see [how the repository filters scope a
+   * search](/api-reference/endpoint/developer-search#how-the-repository-filters-scope-a-search).
+   */
   coverage?: Coverage;
+  /** Whether the ranked list went through the reranking stage. */
   reranked?: boolean;
+  /**
+   * Present only when `repos` was sent. Echoes each slug with whether it is indexed, plus a
+   * per-type breakdown under `types`.
+   */
   repos?: Repo[];
+  /**
+   * Present only when `sources` was sent. Reports each id exactly as requested along with whether
+   * it is indexed. `indexed: true` means the source has a published generation, so documentation
+   * evidence from it may appear; `indexed: false` means nothing from that id can match, which
+   * distinguishes an id that is not in the index from a query that simply found nothing.
+   */
   sources?: Source[];
 };
 

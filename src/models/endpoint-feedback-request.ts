@@ -10,6 +10,7 @@ export type EndpointFeedbackRequest = {
   valuableSources?: ValuableSource[];
   missingContent?: MissingContent[];
   querySuggestions?: string;
+  /** @default "api" */
   origin?: string;
   integration?: string | null;
   endpoint: Endpoint;
@@ -19,6 +20,10 @@ export type EndpointFeedbackRequest = {
   note?: string;
   url?: string;
   pageNumbers?: number[];
+  /**
+   * Small endpoint-specific metadata object. Must be 8KB or smaller; do not include full endpoint
+   * results.
+   */
   metadata?: Record<string, unknown>;
 };
 
@@ -28,7 +33,7 @@ export const endpointFeedbackRequestSchema: Schema<EndpointFeedbackRequest> =
     valuableSources: s.optional(s.array(s.lazy(() => valuableSourceSchema))),
     missingContent: s.optional(s.array(s.lazy(() => missingContentSchema))),
     querySuggestions: s.optional(s.string()),
-    origin: s.optional(s.string()),
+    origin: s.defaulted(s.string(), "api"),
     integration: s.optionalNullable(s.string()),
     endpoint: endpointSchema,
     jobId: s.string(),
@@ -36,6 +41,6 @@ export const endpointFeedbackRequestSchema: Schema<EndpointFeedbackRequest> =
     tags: s.optional(s.array(s.string())),
     note: s.optional(s.string()),
     url: s.optional(s.string()),
-    pageNumbers: s.optional(s.array(s.number())),
+    pageNumbers: s.optional(s.array(s.int())),
     metadata: s.optional(s.record(s.string(), s.unknown())),
   });

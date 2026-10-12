@@ -5,10 +5,15 @@ import { fontSizesSchema, type FontSizes } from "./font-sizes.js";
 import { fontWeightsSchema, type FontWeights } from "./font-weights.js";
 import { lineHeightsSchema, type LineHeights } from "./line-heights.js";
 
+/** Detailed typography information. */
 export type Typography = {
+  /** Font families by role. */
   fontFamilies?: FontFamilies;
+  /** Font sizes for different text levels. */
   fontSizes?: FontSizes;
+  /** Font weight definitions. */
   fontWeights?: FontWeights;
+  /** Line height values for different text types. */
   lineHeights?: LineHeights;
 };
 

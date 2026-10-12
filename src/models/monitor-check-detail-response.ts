@@ -4,6 +4,7 @@ import { dataSchema, type Data } from "./data.js";
 
 export type MonitorCheckDetailResponse = {
   success?: boolean;
+  /** URL to fetch the next page of monitor check page results, if any. */
   next?: string | null;
   data?: Data;
 };

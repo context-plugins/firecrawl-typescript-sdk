@@ -1,10 +1,7 @@
 export { FirecrawlApiClient } from "./client.js";
-export { DEFAULT_CLIENT_OPTIONS, type ClientOptions } from "./client-options.js";
+export type { ClientOptions } from "./client-options.js";
 
 export type { TokenProvider } from "./core/auth/credentials.js";
-
-export { ServerEnvironment, DEFAULT_SERVER_OPTIONS } from "./servers.js";
-export type { ServerOptions, DefaultServerOptions } from "./servers.js";
 
 export { Monitoring } from "./resources/monitoring.js";
 export { Scraping } from "./resources/scraping.js";
@@ -594,6 +591,40 @@ export { titleSchema, type Title } from "./models/unions/title.js";
 export { Trigger, triggerSchema } from "./models/trigger.js";
 export { Type, typeSchema } from "./models/type.js";
 export { Type1, type1Schema } from "./models/type1.js";
+export { Type10, type10Schema } from "./models/type10.js";
+export { Type11, type11Schema } from "./models/type11.js";
+export { Type12, type12Schema } from "./models/type12.js";
+export { Type13, type13Schema } from "./models/type13.js";
+export { Type14, type14Schema } from "./models/type14.js";
+export { Type15, type15Schema } from "./models/type15.js";
+export { Type16, type16Schema } from "./models/type16.js";
+export { Type17, type17Schema } from "./models/type17.js";
+export { Type18, type18Schema } from "./models/type18.js";
+export { Type19, type19Schema } from "./models/type19.js";
+export { Type2, type2Schema } from "./models/type2.js";
+export { Type20, type20Schema } from "./models/type20.js";
+export { Type21, type21Schema } from "./models/type21.js";
+export { Type22, type22Schema } from "./models/type22.js";
+export { Type23, type23Schema } from "./models/type23.js";
+export { Type24, type24Schema } from "./models/type24.js";
+export { Type25, type25Schema } from "./models/type25.js";
+export { Type26, type26Schema } from "./models/type26.js";
+export { Type27, type27Schema } from "./models/type27.js";
+export { Type28, type28Schema } from "./models/type28.js";
+export { Type29, type29Schema } from "./models/type29.js";
+export { Type3, type3Schema } from "./models/type3.js";
+export { Type30, type30Schema } from "./models/type30.js";
+export { Type39, type39Schema } from "./models/type39.js";
+export { Type4, type4Schema } from "./models/type4.js";
+export { Type40, type40Schema } from "./models/type40.js";
+export { Type42, type42Schema } from "./models/type42.js";
+export { Type43, type43Schema } from "./models/type43.js";
+export { Type44, type44Schema } from "./models/type44.js";
+export { Type5, type5Schema } from "./models/type5.js";
+export { Type6, type6Schema } from "./models/type6.js";
+export { Type7, type7Schema } from "./models/type7.js";
+export { Type8, type8Schema } from "./models/type8.js";
+export { Type9, type9Schema } from "./models/type9.js";
 export { typesSchema, type Types } from "./models/types.js";
 export { typographySchema, type Typography } from "./models/typography.js";
 export { usageSchema, type Usage } from "./models/usage.js";
@@ -618,16 +649,35 @@ export { Types1, types1Schema } from "./models/types1.js";
 
 export {
   CoreError as FirecrawlApiError,
+  ResponseError,
+  DecodeError,
+  EncodeError,
   ConnectionError,
   TimeoutError,
-  AbortError,
-  SdkError,
   AuthError,
+  ConfigurationError,
 } from "./core/errors.js";
-export { ResponseError } from "./core/response-error.js";
+export { ApiError } from "./core/api-error.js";
 export { SchemaError } from "./core/validation/schema-error.js";
+export {
+  defaultLoggingOptions,
+  type LoggingOptions,
+  type RequestLoggingOptions,
+  type Logger,
+  type LogDetails,
+  type HttpRequestDetails,
+  type RequestHeadersDetails,
+  type RequestBodyDetails,
+  type HttpResponseDetails,
+  type ResponseHeadersDetails,
+  type HttpRetryingDetails,
+  type HttpFailedDetails,
+  type LogLevel,
+} from "./core/logging.js";
 export type { ApiPromise, ApiResult } from "./core/api-promise.js";
-export type { RequestOptions } from "./core/api-request.js";
+export type { HttpMethod, RequestOptions } from "./core/api-request.js";
+export type { RetryOptions, RequestRetryOptions, RetryAttempt, RetryReason } from "./core/retry.js";
+export type { BinaryContent, BinaryData, BinaryErrorContent, FileData, FileInput } from "./core/binary.js";
 export type { ErrorKind } from "./core/errors.js";
-export type { ErrorPayload, Declared } from "./core/response-error.js";
+export type { ErrorPayload, Declared, Undeclared } from "./core/api-error.js";
 export type { Schema, EnumSchema, Encoded } from "./core/validation/schema.js";

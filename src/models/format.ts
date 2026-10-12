@@ -1,6 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { EnumSchema } from "../core/validation/schema.js";
 
+/** The page size of the resulting PDF */
 export const Format = {
   A0: "A0",
   A1: "A1",

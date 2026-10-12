@@ -5,6 +5,7 @@ import { typesSchema, type Types } from "./types.js";
 export type Repo = {
   repo?: string;
   indexed?: boolean;
+  /** Which result types are indexed for this repository: `issue`, `pullRequest`, and `readme`. */
   types?: Types;
 };
 

@@ -4,9 +4,13 @@ import { metadata1Schema, type Metadata1 } from "./metadata1.js";
 
 export type Data2 = {
   markdown?: string;
+  /** HTML version of the content on page if `includeHtml` is true */
   html?: string | null;
+  /** Raw HTML content of the page if `includeRawHtml` is true */
   rawHtml?: string | null;
+  /** List of links on the page if `includeLinks` is true */
   links?: string[];
+  /** Screenshot of the page if `includeScreenshot` is true */
   screenshot?: string | null;
   metadata?: Metadata1;
 };

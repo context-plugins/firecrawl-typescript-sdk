@@ -5,6 +5,13 @@ import { issueSchema, type Issue } from "./issue.js";
 import { pullRequestSchema, type PullRequest } from "./pull-request.js";
 import { readmeSchema, type Readme } from "./readme.js";
 
+/**
+ * Outcome for each result type. Check this when an expected result type is missing: `skipped` means
+ * your `types` value did not ask for that type, while `degraded` or `unavailable` means the gap
+ * came from the index or from a filter, not from the query. A repository filter is one such cause —
+ * see [how the repository filters scope a
+ * search](/api-reference/endpoint/developer-search#how-the-repository-filters-scope-a-search).
+ */
 export type Coverage = {
   doc?: Doc;
   issue?: Issue;

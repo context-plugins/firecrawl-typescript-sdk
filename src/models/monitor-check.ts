@@ -12,8 +12,16 @@ export type MonitorCheck = {
   scheduledFor?: Date | null;
   startedAt?: Date | null;
   finishedAt?: Date | null;
+  /**
+   * Upper-bound credits reserved for this check before Firecrawl knows how many pages changed and
+   * require judging.
+   */
   estimatedCredits?: number | null;
   reservedCredits?: number | null;
+  /**
+   * Final credits charged for this check after scrapes, crawls, and any changed-page judge calls
+   * complete.
+   */
   actualCredits?: number | null;
   billingStatus?: string;
   summary?: MonitorSummary;
@@ -32,9 +40,9 @@ export const monitorCheckSchema: Schema<MonitorCheck> = s.object<MonitorCheck>({
   scheduledFor: s.optionalNullable(s.dateTime()),
   startedAt: s.optionalNullable(s.dateTime()),
   finishedAt: s.optionalNullable(s.dateTime()),
-  estimatedCredits: s.optionalNullable(s.number()),
-  reservedCredits: s.optionalNullable(s.number()),
-  actualCredits: s.optionalNullable(s.number()),
+  estimatedCredits: s.optionalNullable(s.int()),
+  reservedCredits: s.optionalNullable(s.int()),
+  actualCredits: s.optionalNullable(s.int()),
   billingStatus: s.optional(s.string()),
   summary: s.optional(s.lazy(() => monitorSummarySchema)),
   targetResults: s.optionalNullable(s.string()),

@@ -1,6 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { EnumSchema } from "../core/validation/schema.js";
 
+/** Public PII entity buckets supported by Firecrawl redaction. */
 export const RedactPiiEntity = {
   Person: "PERSON",
   Email: "EMAIL",

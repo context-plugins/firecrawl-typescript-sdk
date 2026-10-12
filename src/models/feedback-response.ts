@@ -15,10 +15,10 @@ export type FeedbackResponse = {
 export const feedbackResponseSchema: Schema<FeedbackResponse> = s.object<FeedbackResponse>({
   success: s.boolean(),
   feedbackId: s.string(),
-  creditsRefunded: s.number(),
+  creditsRefunded: s.float64(),
   alreadySubmitted: s.optional(s.boolean()),
   dailyCapReached: s.optional(s.boolean()),
-  creditsRefundedToday: s.optional(s.number()),
-  dailyRefundCap: s.optional(s.number()),
+  creditsRefundedToday: s.optional(s.float64()),
+  dailyRefundCap: s.optional(s.float64()),
   warning: s.optional(s.string()),
 });

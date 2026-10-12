@@ -16,9 +16,14 @@ export type Monitor = {
   lastRunAt?: Date | null;
   currentCheckId?: string | null;
   targets?: MonitorTarget[];
+  /** Webhook destination for monitor page and check completion events. */
   webhook?: MonitorWebhook;
   notification?: MonitorNotification;
   retentionDays?: number;
+  /**
+   * Upper-bound monthly credit estimate. When judging is enabled, actual usage may be lower because
+   * judge credits are only charged for changed pages that are judged.
+   */
   estimatedCreditsPerMonth?: number | null;
   lastCheckSummary?: MonitorSummary;
   goal?: string | null;
@@ -38,8 +43,8 @@ export const monitorSchema: Schema<Monitor> = s.object<Monitor>({
   targets: s.optional(s.array(s.lazy(() => monitorTargetSchema))),
   webhook: s.optional(s.lazy(() => monitorWebhookSchema)),
   notification: s.optional(s.lazy(() => monitorNotificationSchema)),
-  retentionDays: s.optional(s.number()),
-  estimatedCreditsPerMonth: s.optionalNullable(s.number()),
+  retentionDays: s.optional(s.int()),
+  estimatedCreditsPerMonth: s.optionalNullable(s.int()),
   lastCheckSummary: s.optional(s.lazy(() => monitorSummarySchema)),
   goal: s.optionalNullable(s.string()),
   judgeEnabled: s.optional(s.boolean()),

@@ -4,9 +4,11 @@ import { confidenceSchema, type Confidence } from "./confidence.js";
 import { meaningfulChangeSchema, type MeaningfulChange } from "./meaningful-change.js";
 
 export type MonitorPageJudgment = {
+  /** Whether the changed page is meaningful for the monitor goal. */
   meaningful?: boolean;
   confidence?: Confidence;
   reason?: string;
+  /** Goal-relevant changes selected by the judge from the page diff. */
   meaningfulChanges?: MeaningfulChange[];
 };
 

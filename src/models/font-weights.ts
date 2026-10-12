@@ -1,6 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
 
+/** Font weight definitions. */
 export type FontWeights = {
   light?: number;
   regular?: number;
@@ -9,8 +10,8 @@ export type FontWeights = {
 };
 
 export const fontWeightsSchema: Schema<FontWeights> = s.object<FontWeights>({
-  light: s.optional(s.number()),
-  regular: s.optional(s.number()),
-  medium: s.optional(s.number()),
-  bold: s.optional(s.number()),
+  light: s.optional(s.int()),
+  regular: s.optional(s.int()),
+  medium: s.optional(s.int()),
+  bold: s.optional(s.int()),
 });

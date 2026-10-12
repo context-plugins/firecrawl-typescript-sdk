@@ -1,8 +1,8 @@
 import type { AuthSchemes } from "../auth-schemes.js";
+import { ApiError } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
-import { ResponseError } from "../core/response-error.js";
 import * as s from "../core/validation/index.js";
 import { endpoint1Schema, type Endpoint1 } from "../models/endpoint1.js";
 import { teamActivityResponseSchema, type TeamActivityResponse } from "../models/team-activity-response.js";
@@ -19,25 +19,44 @@ export class Account {
     this.#auth = auth;
   }
 
+  /**
+   * List recent API activity
+   *
+   * @remarks
+   * Lists your team's recent API activity from the last 24 hours. Returns metadata about each job
+   * including the job ID, which can be used with the corresponding GET endpoint (e.g. GET
+   * /crawl/{id}) to retrieve full results. Supports cursor-based pagination and filtering by
+   * endpoint.
+   *
+   * @returns Successful response
+   *
+   * @throws {@link ApiError} when the API answers with an error status
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   getActivity(
     request: Account.GetActivityRequest,
     options?: RequestOptions,
-  ): ApiPromise<TeamActivityResponse, ResponseError> {
-    return this.#rawClient.execute<TeamActivityResponse, ResponseError>(
+  ): ApiPromise<TeamActivityResponse, ApiError> {
+    return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/team/activity"),
+        urlTemplate: this.#servers.default("/team/activity"),
         auth: this.#auth.bearerAuth,
+        pathParams: [],
         query: [
           { name: "endpoint", value: request.endpoint, schema: s.optional(s.lazy(() => endpoint1Schema)) },
-          { name: "limit", value: request.limit, schema: s.defaulted(s.number(), 50) },
+          { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 50) },
           { name: "cursor", value: request.cursor, schema: s.optional(s.string()) },
         ],
+        headers: [],
         body: { kind: "empty" },
       },
       {
         success: { kind: "json", schema: teamActivityResponseSchema },
-        errorFactory: ResponseError,
+        errorFactory: ApiError,
       },
       options,
     );
@@ -46,8 +65,11 @@ export class Account {
 
 export namespace Account {
   export type GetActivityRequest = {
+    /** Filter by endpoint */
     endpoint?: Endpoint1;
+    /** Maximum number of results per page @default 50 */
     limit?: number;
+    /** Cursor for pagination. Use the cursor value from the previous response. */
     cursor?: string;
   };
 }

@@ -1,8 +1,10 @@
 import type { AuthSchemes } from "../auth-schemes.js";
+import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
+import type { FileInput } from "../core/binary.js";
 import type { RawClient } from "../core/raw-client.js";
-import { ResponseError, type Declared, type ErrorDecoders } from "../core/response-error.js";
+import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import {
   batchScrapeErrors402Error1Schema,
@@ -34,6 +36,7 @@ import {
   crawlErrorsResponseObjSchema,
   type CrawlErrorsResponseObj,
 } from "../models/crawl-errors-response-obj.js";
+import { parseOptionsSchema, type ParseOptions } from "../models/parse-options.js";
 import { parse400Error1Schema, type Parse400Error1 } from "../models/parse400-error1.js";
 import { parse402Error1Schema, type Parse402Error1 } from "../models/parse402-error1.js";
 import { parse429Error1Schema, type Parse429Error1 } from "../models/parse429-error1.js";
@@ -100,6 +103,18 @@ export class Scraping {
     this.#auth = auth;
   }
 
+  /**
+   * Cancel a batch scrape job
+   *
+   * @returns Successful cancellation
+   *
+   * @throws {@link Scraping.CancelBatchScrapeError} when the API answers with an error status —
+   * narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   cancelBatchScrape(
     request: Scraping.CancelBatchScrapeRequest,
     options?: RequestOptions,
@@ -107,9 +122,11 @@ export class Scraping {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        url: this.#servers.default("/batch/scrape/{id}"),
+        urlTemplate: this.#servers.default("/batch/scrape/{id}"),
         auth: this.#auth.bearerAuth,
         pathParams: [{ name: "id", value: request.id, schema: s.string() }],
+        query: [],
+        headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: { kind: "empty" },
       },
       {
@@ -120,6 +137,18 @@ export class Scraping {
     );
   }
 
+  /**
+   * Get the errors of a batch scrape job
+   *
+   * @returns Successful response
+   *
+   * @throws {@link Scraping.GetBatchScrapeErrorsError} when the API answers with an error status —
+   * narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   getBatchScrapeErrors(
     request: Scraping.GetBatchScrapeErrorsRequest,
     options?: RequestOptions,
@@ -127,9 +156,11 @@ export class Scraping {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/batch/scrape/{id}/errors"),
+        urlTemplate: this.#servers.default("/batch/scrape/{id}/errors"),
         auth: this.#auth.bearerAuth,
         pathParams: [{ name: "id", value: request.id, schema: s.string() }],
+        query: [],
+        headers: [],
         body: { kind: "empty" },
       },
       {
@@ -140,6 +171,18 @@ export class Scraping {
     );
   }
 
+  /**
+   * Get the status of a batch scrape job
+   *
+   * @returns Successful response
+   *
+   * @throws {@link Scraping.GetBatchScrapeStatusError} when the API answers with an error status —
+   * narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   getBatchScrapeStatus(
     request: Scraping.GetBatchScrapeStatusRequest,
     options?: RequestOptions,
@@ -147,9 +190,11 @@ export class Scraping {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/batch/scrape/{id}"),
+        urlTemplate: this.#servers.default("/batch/scrape/{id}"),
         auth: this.#auth.bearerAuth,
         pathParams: [{ name: "id", value: request.id, schema: s.string() }],
+        query: [],
+        headers: [],
         body: { kind: "empty" },
       },
       {
@@ -160,6 +205,18 @@ export class Scraping {
     );
   }
 
+  /**
+   * Get the status of a scrape job
+   *
+   * @returns Scrape job status
+   *
+   * @throws {@link Scraping.GetScrapeStatusError} when the API answers with an error status —
+   * narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   getScrapeStatus(
     request: Scraping.GetScrapeStatusRequest,
     options?: RequestOptions,
@@ -167,9 +224,11 @@ export class Scraping {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/scrape/{jobId}"),
+        urlTemplate: this.#servers.default("/scrape/{jobId}"),
         auth: this.#auth.bearerAuth,
         pathParams: [{ name: "jobId", value: request.jobId, schema: s.string() }],
+        query: [],
+        headers: [],
         body: { kind: "empty" },
       },
       {
@@ -180,6 +239,18 @@ export class Scraping {
     );
   }
 
+  /**
+   * Interact with the browser session associated with a scrape job
+   *
+   * @returns Code executed successfully
+   *
+   * @throws {@link Scraping.InteractWithScrapeBrowserSessionError} when the API answers with an
+   * error status — narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   interactWithScrapeBrowserSession(
     request: Scraping.InteractWithScrapeBrowserSessionRequest,
     options?: RequestOptions,
@@ -187,9 +258,11 @@ export class Scraping {
     return this.#rawClient.execute(
       {
         method: "POST",
-        url: this.#servers.default("/scrape/{jobId}/interact"),
+        urlTemplate: this.#servers.default("/scrape/{jobId}/interact"),
         auth: this.#auth.bearerAuth,
         pathParams: [{ name: "jobId", value: request.jobId, schema: s.string() }],
+        query: [],
+        headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: { kind: "json", value: request.body, schema: scrapeInteractRequestSchema },
       },
       {
@@ -200,13 +273,43 @@ export class Scraping {
     );
   }
 
-  parseFile(options?: RequestOptions): ApiPromise<ScrapeResponse, Scraping.ParseFileError> {
+  /**
+   * Upload and parse a file
+   *
+   * @returns Successful response
+   *
+   * @throws {@link Scraping.ParseFileError} when the API answers with an error status — narrow on
+   * `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
+  parseFile(
+    request: Scraping.ParseFileRequest,
+    options?: RequestOptions,
+  ): ApiPromise<ScrapeResponse, Scraping.ParseFileError> {
     return this.#rawClient.execute(
       {
         method: "POST",
-        url: this.#servers.default("/parse"),
+        urlTemplate: this.#servers.default("/parse"),
         auth: this.#auth.bearerAuth,
-        body: { kind: "empty" },
+        pathParams: [],
+        query: [],
+        headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
+        body: {
+          kind: "multipart",
+          value: [
+            { kind: "file", name: "file", value: request.file },
+            {
+              kind: "json",
+              name: "options",
+              value: request.options,
+              schema: s.optional(s.lazy(() => parseOptionsSchema)),
+              contentType: "application/json",
+            },
+          ],
+        },
       },
       {
         success: { kind: "json", schema: scrapeResponseSchema },
@@ -216,6 +319,18 @@ export class Scraping {
     );
   }
 
+  /**
+   * Scrape a single URL and optionally extract information using an LLM
+   *
+   * @returns Successful response
+   *
+   * @throws {@link Scraping.ScrapeAndExtractFromUrlError} when the API answers with an error status
+   * — narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   scrapeAndExtractFromUrl(
     request: Scraping.ScrapeAndExtractFromUrlRequest,
     options?: RequestOptions,
@@ -223,8 +338,11 @@ export class Scraping {
     return this.#rawClient.execute(
       {
         method: "POST",
-        url: this.#servers.default("/scrape"),
+        urlTemplate: this.#servers.default("/scrape"),
         auth: this.#auth.bearerAuth,
+        pathParams: [],
+        query: [],
+        headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: { kind: "json", value: request.body, schema: scrapeRequestSchema },
       },
       {
@@ -235,6 +353,18 @@ export class Scraping {
     );
   }
 
+  /**
+   * Scrape multiple URLs and optionally extract information using an LLM
+   *
+   * @returns Successful response
+   *
+   * @throws {@link Scraping.ScrapeAndExtractFromUrlsError} when the API answers with an error
+   * status — narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   scrapeAndExtractFromUrls(
     request: Scraping.ScrapeAndExtractFromUrlsRequest,
     options?: RequestOptions,
@@ -242,8 +372,11 @@ export class Scraping {
     return this.#rawClient.execute(
       {
         method: "POST",
-        url: this.#servers.default("/batch/scrape"),
+        urlTemplate: this.#servers.default("/batch/scrape"),
         auth: this.#auth.bearerAuth,
+        pathParams: [],
+        query: [],
+        headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: { kind: "json", value: request.body, schema: batchScrapeRequestSchema },
       },
       {
@@ -254,6 +387,18 @@ export class Scraping {
     );
   }
 
+  /**
+   * Stop the interactive browser session associated with a scrape job
+   *
+   * @returns Interactive scrape browser session stopped successfully
+   *
+   * @throws {@link Scraping.StopInteractiveScrapeBrowserSessionError} when the API answers with an
+   * error status — narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   stopInteractiveScrapeBrowserSession(
     request: Scraping.StopInteractiveScrapeBrowserSessionRequest,
     options?: RequestOptions,
@@ -261,9 +406,11 @@ export class Scraping {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        url: this.#servers.default("/scrape/{jobId}/interact"),
+        urlTemplate: this.#servers.default("/scrape/{jobId}/interact"),
         auth: this.#auth.bearerAuth,
         pathParams: [{ name: "jobId", value: request.jobId, schema: s.string() }],
+        query: [],
+        headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: { kind: "empty" },
       },
       {
@@ -277,13 +424,16 @@ export class Scraping {
 
 export namespace Scraping {
   export type CancelBatchScrapeRequest = {
+    /** The ID of the batch scrape job */
     id: string;
   };
 
-  export class CancelBatchScrapeError extends ResponseError<
-    | Declared<"batchScrape404Error1", BatchScrape404Error1>
-    | Declared<"batchScrape500Error1", BatchScrape500Error1>
-  > {
+  export class CancelBatchScrapeError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"batchScrape404Error1", BatchScrape404Error1>
+      | Declared<"batchScrape500Error1", BatchScrape500Error1>
+    >;
+
     static readonly errors: ErrorDecoders<CancelBatchScrapeError> = [
       { on: 404, kind: "batchScrape404Error1", decode: { kind: "json", schema: batchScrape404Error1Schema } },
       { on: 500, kind: "batchScrape500Error1", decode: { kind: "json", schema: batchScrape500Error1Schema } },
@@ -291,14 +441,17 @@ export namespace Scraping {
   }
 
   export type GetBatchScrapeErrorsRequest = {
+    /** The ID of the batch scrape job */
     id: string;
   };
 
-  export class GetBatchScrapeErrorsError extends ResponseError<
-    | Declared<"batchScrapeErrors402Error1", BatchScrapeErrors402Error1>
-    | Declared<"batchScrapeErrors429Error1", BatchScrapeErrors429Error1>
-    | Declared<"batchScrapeErrors500Error1", BatchScrapeErrors500Error1>
-  > {
+  export class GetBatchScrapeErrorsError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"batchScrapeErrors402Error1", BatchScrapeErrors402Error1>
+      | Declared<"batchScrapeErrors429Error1", BatchScrapeErrors429Error1>
+      | Declared<"batchScrapeErrors500Error1", BatchScrapeErrors500Error1>
+    >;
+
     static readonly errors: ErrorDecoders<GetBatchScrapeErrorsError> = [
       {
         on: 402,
@@ -319,14 +472,17 @@ export namespace Scraping {
   }
 
   export type GetBatchScrapeStatusRequest = {
+    /** The ID of the batch scrape job */
     id: string;
   };
 
-  export class GetBatchScrapeStatusError extends ResponseError<
-    | Declared<"batchScrape402Error1", BatchScrape402Error1>
-    | Declared<"batchScrape429Error1", BatchScrape429Error1>
-    | Declared<"batchScrape500Error1", BatchScrape500Error1>
-  > {
+  export class GetBatchScrapeStatusError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"batchScrape402Error1", BatchScrape402Error1>
+      | Declared<"batchScrape429Error1", BatchScrape429Error1>
+      | Declared<"batchScrape500Error1", BatchScrape500Error1>
+    >;
+
     static readonly errors: ErrorDecoders<GetBatchScrapeStatusError> = [
       { on: 402, kind: "batchScrape402Error1", decode: { kind: "json", schema: batchScrape402Error1Schema } },
       { on: 429, kind: "batchScrape429Error1", decode: { kind: "json", schema: batchScrape429Error1Schema } },
@@ -335,14 +491,17 @@ export namespace Scraping {
   }
 
   export type GetScrapeStatusRequest = {
+    /** The ID of the job */
     jobId: string;
   };
 
-  export class GetScrapeStatusError extends ResponseError<
-    | Declared<"scrape402Error21", Scrape402Error21>
-    | Declared<"scrape429Error21", Scrape429Error21>
-    | Declared<"scrape500Error21", Scrape500Error21>
-  > {
+  export class GetScrapeStatusError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"scrape402Error21", Scrape402Error21>
+      | Declared<"scrape429Error21", Scrape429Error21>
+      | Declared<"scrape500Error21", Scrape500Error21>
+    >;
+
     static readonly errors: ErrorDecoders<GetScrapeStatusError> = [
       { on: 402, kind: "scrape402Error21", decode: { kind: "json", schema: scrape402Error21Schema } },
       { on: 429, kind: "scrape429Error21", decode: { kind: "json", schema: scrape429Error21Schema } },
@@ -351,20 +510,23 @@ export namespace Scraping {
   }
 
   export type InteractWithScrapeBrowserSessionRequest = {
+    /** The scrape job ID */
     jobId: string;
     body: ScrapeInteractRequest;
   };
 
-  export class InteractWithScrapeBrowserSessionError extends ResponseError<
-    | Declared<"scrapeInteract400Error1", ScrapeInteract400Error1>
-    | Declared<"scrapeInteract402Error1", ScrapeInteract402Error1>
-    | Declared<"scrapeInteract403Error1", ScrapeInteract403Error1>
-    | Declared<"scrapeInteract404Error1", ScrapeInteract404Error1>
-    | Declared<"scrapeInteract409Error1", ScrapeInteract409Error1>
-    | Declared<"scrapeInteract410Error1", ScrapeInteract410Error1>
-    | Declared<"scrapeInteract429Error1", ScrapeInteract429Error1>
-    | Declared<"scrapeInteract502Error1", ScrapeInteract502Error1>
-  > {
+  export class InteractWithScrapeBrowserSessionError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"scrapeInteract400Error1", ScrapeInteract400Error1>
+      | Declared<"scrapeInteract402Error1", ScrapeInteract402Error1>
+      | Declared<"scrapeInteract403Error1", ScrapeInteract403Error1>
+      | Declared<"scrapeInteract404Error1", ScrapeInteract404Error1>
+      | Declared<"scrapeInteract409Error1", ScrapeInteract409Error1>
+      | Declared<"scrapeInteract410Error1", ScrapeInteract410Error1>
+      | Declared<"scrapeInteract429Error1", ScrapeInteract429Error1>
+      | Declared<"scrapeInteract502Error1", ScrapeInteract502Error1>
+    >;
+
     static readonly errors: ErrorDecoders<InteractWithScrapeBrowserSessionError> = [
       {
         on: 400,
@@ -409,12 +571,24 @@ export namespace Scraping {
     ];
   }
 
-  export class ParseFileError extends ResponseError<
-    | Declared<"parse400Error1", Parse400Error1>
-    | Declared<"parse402Error1", Parse402Error1>
-    | Declared<"parse429Error1", Parse429Error1>
-    | Declared<"parse500Error1", Parse500Error1>
-  > {
+  export type ParseFileRequest = {
+    /**
+     * The file bytes to parse. Supported extensions: .html, .htm, .xhtml, .pdf, .docx, .doc, .docm,
+     * .odt, .ods, .odp, .rtf, .xlsx, .xls, .xlsm, .xlsb, .pptx, .ppt, .pptm, .epub, .csv.
+     */
+    file: FileInput;
+    /** Optional parse options sent as JSON in the multipart `options` field. */
+    options?: ParseOptions;
+  };
+
+  export class ParseFileError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"parse400Error1", Parse400Error1>
+      | Declared<"parse402Error1", Parse402Error1>
+      | Declared<"parse429Error1", Parse429Error1>
+      | Declared<"parse500Error1", Parse500Error1>
+    >;
+
     static readonly errors: ErrorDecoders<ParseFileError> = [
       { on: 400, kind: "parse400Error1", decode: { kind: "json", schema: parse400Error1Schema } },
       { on: 402, kind: "parse402Error1", decode: { kind: "json", schema: parse402Error1Schema } },
@@ -427,11 +601,13 @@ export namespace Scraping {
     body: ScrapeRequest;
   };
 
-  export class ScrapeAndExtractFromUrlError extends ResponseError<
-    | Declared<"scrape402Error1", Scrape402Error1>
-    | Declared<"scrape429Error1", Scrape429Error1>
-    | Declared<"scrape500Error1", Scrape500Error1>
-  > {
+  export class ScrapeAndExtractFromUrlError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"scrape402Error1", Scrape402Error1>
+      | Declared<"scrape429Error1", Scrape429Error1>
+      | Declared<"scrape500Error1", Scrape500Error1>
+    >;
+
     static readonly errors: ErrorDecoders<ScrapeAndExtractFromUrlError> = [
       { on: 402, kind: "scrape402Error1", decode: { kind: "json", schema: scrape402Error1Schema } },
       { on: 429, kind: "scrape429Error1", decode: { kind: "json", schema: scrape429Error1Schema } },
@@ -443,11 +619,13 @@ export namespace Scraping {
     body: BatchScrapeRequest;
   };
 
-  export class ScrapeAndExtractFromUrlsError extends ResponseError<
-    | Declared<"batchScrape402Error1", BatchScrape402Error1>
-    | Declared<"batchScrape429Error1", BatchScrape429Error1>
-    | Declared<"batchScrape500Error1", BatchScrape500Error1>
-  > {
+  export class ScrapeAndExtractFromUrlsError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"batchScrape402Error1", BatchScrape402Error1>
+      | Declared<"batchScrape429Error1", BatchScrape429Error1>
+      | Declared<"batchScrape500Error1", BatchScrape500Error1>
+    >;
+
     static readonly errors: ErrorDecoders<ScrapeAndExtractFromUrlsError> = [
       { on: 402, kind: "batchScrape402Error1", decode: { kind: "json", schema: batchScrape402Error1Schema } },
       { on: 429, kind: "batchScrape429Error1", decode: { kind: "json", schema: batchScrape429Error1Schema } },
@@ -456,13 +634,16 @@ export namespace Scraping {
   }
 
   export type StopInteractiveScrapeBrowserSessionRequest = {
+    /** The scrape job ID */
     jobId: string;
   };
 
-  export class StopInteractiveScrapeBrowserSessionError extends ResponseError<
-    | Declared<"scrapeInteract403Error1", ScrapeInteract403Error1>
-    | Declared<"scrapeInteract404Error1", ScrapeInteract404Error1>
-  > {
+  export class StopInteractiveScrapeBrowserSessionError extends ApiError {
+    declare readonly payload: ErrorPayload<
+      | Declared<"scrapeInteract403Error1", ScrapeInteract403Error1>
+      | Declared<"scrapeInteract404Error1", ScrapeInteract404Error1>
+    >;
+
     static readonly errors: ErrorDecoders<StopInteractiveScrapeBrowserSessionError> = [
       {
         on: 403,

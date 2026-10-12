@@ -7,6 +7,7 @@ export type Session = {
   status?: Status10;
   cdpUrl?: string;
   liveViewUrl?: string;
+  /** URL to interact with the interact session in real time (click, type, scroll) */
   interactiveLiveViewUrl?: string;
   streamWebView?: boolean;
   createdAt?: Date;

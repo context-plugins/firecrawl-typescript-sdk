@@ -1,8 +1,10 @@
 import type { AuthSchemes } from "../auth-schemes.js";
+import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
-import { ResponseError, type Declared, type ErrorDecoders } from "../core/response-error.js";
+import { uuid } from "../core/uuid.js";
+import * as s from "../core/validation/index.js";
 import {
   teamThreatProtectionRequestSchema,
   type TeamThreatProtectionRequest,
@@ -24,14 +26,29 @@ export class ThreatProtection {
     this.#auth = auth;
   }
 
+  /**
+   * Get the team's threat protection policy
+   *
+   * @returns Effective threat protection policy for the team's organization.
+   *
+   * @throws {@link ThreatProtection.GetThreatProtectionError} when the API answers with an error
+   * status — narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   getThreatProtection(
     options?: RequestOptions,
   ): ApiPromise<TeamThreatProtectionResponse, ThreatProtection.GetThreatProtectionError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/team/threat-protection"),
+        urlTemplate: this.#servers.default("/team/threat-protection"),
         auth: this.#auth.bearerAuth,
+        pathParams: [],
+        query: [],
+        headers: [],
         body: { kind: "empty" },
       },
       {
@@ -42,6 +59,22 @@ export class ThreatProtection {
     );
   }
 
+  /**
+   * Update the team's threat protection policy
+   *
+   * @remarks
+   * Full-document update. Unspecified fields reset to defaults. Enterprise feature, team admins
+   * only.
+   *
+   * @returns Effective threat protection policy for the team's organization.
+   *
+   * @throws {@link ThreatProtection.UpdateThreatProtectionError} when the API answers with an error
+   * status — narrow on `err.payload.kind`
+   *
+   * @throws {@link FirecrawlApiError} when no usable response was produced: a connection failure, a
+   * timeout, a body that would not decode, a value that would not encode, or a credential that
+   * could not be obtained
+   */
   updateThreatProtection(
     request: ThreatProtection.UpdateThreatProtectionRequest,
     options?: RequestOptions,
@@ -49,8 +82,11 @@ export class ThreatProtection {
     return this.#rawClient.execute(
       {
         method: "PUT",
-        url: this.#servers.default("/team/threat-protection"),
+        urlTemplate: this.#servers.default("/team/threat-protection"),
         auth: this.#auth.bearerAuth,
+        pathParams: [],
+        query: [],
+        headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: { kind: "json", value: request.body, schema: teamThreatProtectionRequestSchema },
       },
       {
@@ -63,7 +99,9 @@ export class ThreatProtection {
 }
 
 export namespace ThreatProtection {
-  export class GetThreatProtectionError extends ResponseError<Declared<"error403", undefined>> {
+  export class GetThreatProtectionError extends ApiError {
+    declare readonly payload: ErrorPayload<Declared<"error403", undefined>>;
+
     static readonly errors: ErrorDecoders<GetThreatProtectionError> = [
       { on: 403, kind: "error403", decode: { kind: "empty" } },
     ];
@@ -73,9 +111,9 @@ export namespace ThreatProtection {
     body: TeamThreatProtectionRequest;
   };
 
-  export class UpdateThreatProtectionError extends ResponseError<
-    Declared<"error400", undefined> | Declared<"error403", undefined>
-  > {
+  export class UpdateThreatProtectionError extends ApiError {
+    declare readonly payload: ErrorPayload<Declared<"error400", undefined> | Declared<"error403", undefined>>;
+
     static readonly errors: ErrorDecoders<UpdateThreatProtectionError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },
       { on: 403, kind: "error403", decode: { kind: "empty" } },

@@ -4,19 +4,34 @@ import { failurePolicy1Schema, type FailurePolicy1 } from "./failure-policy1.js"
 import { mode6Schema, type Mode6 } from "./mode6.js";
 
 export type TeamThreatProtectionRequest = {
+  /**
+   * Threat protection mode. `off` disables checks; `normal` checks URLs against Google Web Risk (+2
+   * credits per URL scanned).
+   */
   mode: Mode6;
+  /**
+   * Normalized score (0-100) at or above which a classifier verdict is blocked. Lower is stricter.
+   */
   riskScoreThreshold?: number;
+  /** Exact domains or globs (e.g. `*.example.com`) always blocked, without a classifier call. */
   blacklist?: string[];
+  /** Exact domains or globs always allowed. Wins over every other rule. */
   whitelist?: string[];
+  /** Top-level domains to block outright, lowercase without a leading dot. */
   blockedTlds?: string[];
+  /** Behavior when the classifier is unreachable: `closed` blocks (default), `open` allows. */
   failurePolicy?: FailurePolicy1;
+  /**
+   * Whether individual requests may pass a `threatProtection` object. When false, such requests are
+   * rejected with 403.
+   */
   allowRequestOverrides?: boolean;
 };
 
 export const teamThreatProtectionRequestSchema: Schema<TeamThreatProtectionRequest> =
   s.object<TeamThreatProtectionRequest>({
     mode: mode6Schema,
-    riskScoreThreshold: s.optional(s.number()),
+    riskScoreThreshold: s.optional(s.int()),
     blacklist: s.optional(s.array(s.string())),
     whitelist: s.optional(s.array(s.string())),
     blockedTlds: s.optional(s.array(s.string())),
