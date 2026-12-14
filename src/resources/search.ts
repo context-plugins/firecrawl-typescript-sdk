@@ -1,8 +1,9 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import {
@@ -11,13 +12,19 @@ import {
 } from "../models/feedback-error-response.js";
 import { feedbackResponseSchema, type FeedbackResponse } from "../models/feedback-response.js";
 import {
-  searchFeedbackRequestSchema,
+  searchFeedbackRequestInternalSchema,
   type SearchFeedbackRequest,
 } from "../models/search-feedback-request.js";
-import { searchRequestSchema, type SearchRequest } from "../models/search-request.js";
+import { searchRequestInternalSchema, type SearchRequest } from "../models/search-request.js";
 import { searchResponseSchema, type SearchResponse } from "../models/search-response.js";
-import { search408Error1Schema, type Search408Error1 } from "../models/search408-error1.js";
-import { search500Error1Schema, type Search500Error1 } from "../models/search500-error1.js";
+import {
+  search408ErrorSearchAndScrapeSchema,
+  type Search408ErrorSearchAndScrape,
+} from "../models/search408-error-search-and-scrape.js";
+import {
+  search500ErrorSearchAndScrapeSchema,
+  type Search500ErrorSearchAndScrape,
+} from "../models/search500-error-search-and-scrape.js";
 import type { Servers } from "../servers.js";
 
 export class Search {
@@ -55,7 +62,7 @@ export class Search {
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: searchRequestSchema },
+        body: { kind: "json", value: request.body, schema: searchRequestInternalSchema },
       },
       {
         success: { kind: "json", schema: searchResponseSchema },
@@ -89,7 +96,7 @@ export class Search {
         pathParams: [{ name: "jobId", value: request.jobId, schema: s.string() }],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: searchFeedbackRequestSchema },
+        body: { kind: "json", value: request.body, schema: searchFeedbackRequestInternalSchema },
       },
       {
         success: { kind: "json", schema: feedbackResponseSchema },
@@ -106,13 +113,22 @@ export namespace Search {
   };
 
   export class SearchAndScrapeError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"search408Error1", Search408Error1> | Declared<"search500Error1", Search500Error1>
-    >;
+    declare readonly payload:
+      | Declared<"search408ErrorSearchAndScrape", Search408ErrorSearchAndScrape>
+      | Declared<"search500ErrorSearchAndScrape", Search500ErrorSearchAndScrape>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<SearchAndScrapeError> = [
-      { on: 408, kind: "search408Error1", decode: { kind: "json", schema: search408Error1Schema } },
-      { on: 500, kind: "search500Error1", decode: { kind: "json", schema: search500Error1Schema } },
+      {
+        on: 408,
+        kind: "search408ErrorSearchAndScrape",
+        decode: { kind: "json", schema: search408ErrorSearchAndScrapeSchema },
+      },
+      {
+        on: 500,
+        kind: "search500ErrorSearchAndScrape",
+        decode: { kind: "json", schema: search500ErrorSearchAndScrapeSchema },
+      },
     ];
   }
 
@@ -123,13 +139,13 @@ export namespace Search {
   };
 
   export class SubmitSearchFeedbackError extends ApiError {
-    declare readonly payload: ErrorPayload<
+    declare readonly payload:
       | Declared<"feedbackErrorResponse", FeedbackErrorResponse>
       | Declared<"feedbackErrorResponse2", FeedbackErrorResponse>
       | Declared<"feedbackErrorResponse3", FeedbackErrorResponse>
       | Declared<"feedbackErrorResponse4", FeedbackErrorResponse>
       | Declared<"feedbackErrorResponse5", FeedbackErrorResponse>
-    >;
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<SubmitSearchFeedbackError> = [
       {

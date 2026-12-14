@@ -22,7 +22,7 @@ Accessor: `client.developer` · Source: `src/resources/developer.ts` · 2 operat
 | --- | --- | --- | --- | --- | --- |
 | `query` | `query` | — | `string` | yes | — |
 | `k` | `query` | — | `number` | no | `10` |
-| `types` | `query` | — | `Types1[]` | no | — |
+| `types` | `query` | — | `TypesDoc[]` | no | — |
 | `repos` | `query` | — | `string[]` | no | — |
 | `sources` | `query` | — | `string[]` | no | — |
 | `skills` | `query` | — | `Skills` | no | — |
@@ -37,7 +37,7 @@ Accessor: `client.developer` · Source: `src/resources/developer.ts` · 2 operat
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Types1` | `types1Schema` | `src/models/types1.ts` |
+| `TypesDoc` | `typesDocSchema` | `src/models/types-doc.ts` |
 | `Skills` | `skillsSchema` | `src/models/skills.ts` |
 | `DeveloperSearchResponse` | `developerSearchResponseSchema` | `src/models/developer-search-response.ts` |
 

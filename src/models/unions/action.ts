@@ -5,32 +5,48 @@ import { executeJavaScriptSchema, type ExecuteJavaScript } from "../execute-java
 import { generatePdfSchema, type GeneratePdf } from "../generate-pdf.js";
 import { pressAKeySchema, type PressAKey } from "../press-akey.js";
 import { scrapeSchema, type Scrape } from "../scrape.js";
-import { screenshot1Schema, type Screenshot1 } from "../screenshot1.js";
+import { screenshotScrapeOptionsSchema, type ScreenshotScrapeOptions } from "../screenshot-scrape-options.js";
 import { scrollSchema, type Scroll } from "../scroll.js";
 import { writeTextSchema, type WriteText } from "../write-text.js";
-import { waitSchema, type Wait } from "./wait.js";
+import { waitInternalSchema, waitSchema, type Wait } from "./wait.js";
 
 export type Action =
   | Wait
-  | Screenshot1
   | Click
   | WriteText
   | PressAKey
+  | ExecuteJavaScript
+  | ScreenshotScrapeOptions
   | Scroll
   | Scrape
-  | ExecuteJavaScript
   | GeneratePdf;
 
-export const actionSchema: Schema<Action> = s.of<Action>(
+export const actionInternalSchema: Schema<Action> = s.of<Action>(
   s.union([
-    s.lazy(() => waitSchema),
-    s.lazy(() => screenshot1Schema),
+    s.lazy(() => waitInternalSchema),
     s.lazy(() => clickSchema),
     s.lazy(() => writeTextSchema),
     s.lazy(() => pressAKeySchema),
+    s.lazy(() => executeJavaScriptSchema),
+    s.lazy(() => screenshotScrapeOptionsSchema),
     s.lazy(() => scrollSchema),
     s.lazy(() => scrapeSchema),
-    s.lazy(() => executeJavaScriptSchema),
     s.lazy(() => generatePdfSchema),
   ]),
+);
+
+export const actionSchema: Schema<Action> = s.lazySchema(() =>
+  s.of<Action>(
+    s.union([
+      s.lazy(() => waitSchema),
+      s.lazy(() => clickSchema),
+      s.lazy(() => writeTextSchema),
+      s.lazy(() => pressAKeySchema),
+      s.lazy(() => executeJavaScriptSchema),
+      s.lazy(() => screenshotScrapeOptionsSchema),
+      s.lazy(() => scrollSchema),
+      s.lazy(() => scrapeSchema),
+      s.lazy(() => generatePdfSchema),
+    ]),
+  ),
 );

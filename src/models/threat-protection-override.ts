@@ -1,7 +1,10 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { failurePolicySchema, type FailurePolicy } from "./failure-policy.js";
-import { mode3Schema, type Mode3 } from "./mode3.js";
+import {
+  modeThreatProtectionOverrideSchema,
+  type ModeThreatProtectionOverride,
+} from "./mode-threat-protection-override.js";
 
 /**
  * Per-request [Threat Protection](https://docs.firecrawl.dev/features/threat-protection) override.
@@ -17,7 +20,7 @@ export type ThreatProtectionOverride = {
    * URL scanning mode for this request. `normal` checks URLs against Google Web Risk (+2 credits
    * per URL scanned).
    */
-  mode?: Mode3;
+  mode?: ModeThreatProtectionOverride;
   /**
    * Normalized risk score (0–100) at or above which a classifier verdict blocks the URL. Lower is
    * stricter.
@@ -36,14 +39,31 @@ export type ThreatProtectionOverride = {
    * What to do when the classifier can't be reached: `closed` blocks the request, `open` allows it.
    */
   failurePolicy?: FailurePolicy;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const threatProtectionOverrideSchema: Schema<ThreatProtectionOverride> =
-  s.object<ThreatProtectionOverride>({
-    mode: s.optional(s.lazy(() => mode3Schema)),
-    riskScoreThreshold: s.optional(s.int()),
-    blacklist: s.optional(s.array(s.string())),
-    whitelist: s.optional(s.array(s.string())),
-    blockedTlds: s.optional(s.array(s.string())),
-    failurePolicy: s.optional(s.lazy(() => failurePolicySchema)),
-  });
+const threatProtectionOverrideProperties: s.Shape<ThreatProtectionOverride> = {
+  mode: s.optional(s.lazy(() => modeThreatProtectionOverrideSchema)),
+  riskScoreThreshold: s.optional(s.int()),
+  blacklist: s.optional(s.array(s.string())),
+  whitelist: s.optional(s.array(s.string())),
+  blockedTlds: s.optional(s.array(s.string())),
+  failurePolicy: s.optional(s.lazy(() => failurePolicySchema)),
+};
+
+export const threatProtectionOverrideInternalSchema: Schema<ThreatProtectionOverride> =
+  s.object<ThreatProtectionOverride>(threatProtectionOverrideProperties, { additionalProperties: s.json() });
+
+export const threatProtectionOverrideSchema: Schema<ThreatProtectionOverride> = s.lazySchema(() =>
+  s.object<ThreatProtectionOverride>(
+    {
+      ...threatProtectionOverrideProperties,
+      riskScoreThreshold: s.optional(s.int().check(s.gte(0), s.lte(100))),
+      blacklist: s.optional(s.array(s.string()).check(s.maxLength(1000))),
+      whitelist: s.optional(s.array(s.string()).check(s.maxLength(1000))),
+      blockedTlds: s.optional(s.array(s.string()).check(s.maxLength(1000))),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

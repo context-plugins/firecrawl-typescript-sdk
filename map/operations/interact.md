@@ -15,7 +15,7 @@ Accessor: `client.interact` · Source: `src/resources/interact.ts` · 4 operatio
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `InteractResponse`
 - **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Interact.CreateBrowserSessionError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"interact402Error1"` [402] `Interact402Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"interact402ErrorModel"` [402] `Interact402ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Interact.CreateBrowserSessionRequest` (1):
 
@@ -27,18 +27,18 @@ Accessor: `client.interact` · Source: `src/resources/interact.ts` · 4 operatio
 | --- | --- | --- |
 | `InteractRequest` | `interactRequestSchema` | `src/models/interact-request.ts` |
 | `InteractResponse` | `interactResponseSchema` | `src/models/interact-response.ts` |
-| `Interact402Error1` | `interact402Error1Schema` | `src/models/interact402-error1.ts` |
+| `Interact402ErrorModel` | `interact402ErrorModelSchema` | `src/models/interact402-error-model.ts` |
 
 ### deleteBrowserSession
 
-- **Signature**: `deleteBrowserSession(request: Interact.DeleteBrowserSessionRequest, options?: RequestOptions): ApiPromise<InteractResponse2, Interact.DeleteBrowserSessionError>`
+- **Signature**: `deleteBrowserSession(request: Interact.DeleteBrowserSessionRequest, options?: RequestOptions): ApiPromise<InteractResponseDeleteBrowserSession, Interact.DeleteBrowserSessionError>`
 - **Wire**: `DELETE /interact/{sessionId}`
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `InteractResponse2`
+- **Returns**: `InteractResponseDeleteBrowserSession`
 - **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Interact.DeleteBrowserSessionError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"interact402Error1"` [402] `Interact402Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"interact402ErrorModel"` [402] `Interact402ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Interact.DeleteBrowserSessionRequest` (1):
 
@@ -48,8 +48,8 @@ Accessor: `client.interact` · Source: `src/resources/interact.ts` · 4 operatio
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `InteractResponse2` | `interactResponse2Schema` | `src/models/interact-response2.ts` |
-| `Interact402Error1` | `interact402Error1Schema` | `src/models/interact402-error1.ts` |
+| `InteractResponseDeleteBrowserSession` | `interactResponseDeleteBrowserSessionSchema` | `src/models/interact-response-delete-browser-session.ts` |
+| `Interact402ErrorModel` | `interact402ErrorModelSchema` | `src/models/interact402-error-model.ts` |
 
 ### executeBrowserCode
 
@@ -60,7 +60,7 @@ Accessor: `client.interact` · Source: `src/resources/interact.ts` · 4 operatio
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `InteractExecuteResponse`
 - **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Interact.ExecuteBrowserCodeError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"interactExecute402Error1"` [402] `InteractExecute402Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"interactExecute402ErrorExecuteBrowserCode"` [402] `InteractExecute402ErrorExecuteBrowserCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Interact.ExecuteBrowserCodeRequest` (2):
 
@@ -73,27 +73,27 @@ Accessor: `client.interact` · Source: `src/resources/interact.ts` · 4 operatio
 | --- | --- | --- |
 | `InteractExecuteRequest` | `interactExecuteRequestSchema` | `src/models/interact-execute-request.ts` |
 | `InteractExecuteResponse` | `interactExecuteResponseSchema` | `src/models/interact-execute-response.ts` |
-| `InteractExecute402Error1` | `interactExecute402Error1Schema` | `src/models/interact-execute402-error1.ts` |
+| `InteractExecute402ErrorExecuteBrowserCode` | `interactExecute402ErrorExecuteBrowserCodeSchema` | `src/models/interact-execute402-error-execute-browser-code.ts` |
 
 ### listBrowserSessions
 
-- **Signature**: `listBrowserSessions(request: Interact.ListBrowserSessionsRequest, options?: RequestOptions): ApiPromise<InteractResponse1, Interact.ListBrowserSessionsError>`
+- **Signature**: `listBrowserSessions(request?: Interact.ListBrowserSessionsRequest, options?: RequestOptions): ApiPromise<InteractResponseListBrowserSessions, Interact.ListBrowserSessionsError>`
 - **Wire**: `GET /interact`
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `InteractResponse1`
+- **Returns**: `InteractResponseListBrowserSessions`
 - **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Interact.ListBrowserSessionsError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"interact402Error1"` [402] `Interact402Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"interact402ErrorModel"` [402] `Interact402ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Interact.ListBrowserSessionsRequest` (1):
 
 | Field | Channel | Type | Req |
 | --- | --- | --- | --- |
-| `status` | `query` | `Status10` | no |
+| `status` | `query` | `StatusDestroyed` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Status10` | `status10Schema` | `src/models/status10.ts` |
-| `InteractResponse1` | `interactResponse1Schema` | `src/models/interact-response1.ts` |
-| `Interact402Error1` | `interact402Error1Schema` | `src/models/interact402-error1.ts` |
+| `StatusDestroyed` | `statusDestroyedSchema` | `src/models/status-destroyed.ts` |
+| `InteractResponseListBrowserSessions` | `interactResponseListBrowserSessionsSchema` | `src/models/interact-response-list-browser-sessions.ts` |
+| `Interact402ErrorModel` | `interact402ErrorModelSchema` | `src/models/interact402-error-model.ts` |
 

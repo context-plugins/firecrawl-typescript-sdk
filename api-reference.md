@@ -43,15 +43,17 @@ try {
 <dd>
 
 ```ts
-const result = await client.monitoring.createMonitor({
-  body: {
-    name: "Blog monitor",
-    schedule: { text: "every 30 minutes", timezone: "UTC" },
-    notification: { email: { enabled: true, recipients: ["alerts@example.com"], includeDiffs: true } },
-    targets: [{ type: Type.Scrape, urls: ["https://example.com/blog"] }],
-    goal: "Notify me when a new blog post is published or the headline changes",
-  },
-}).asApiResult();
+const result = await client.monitoring
+  .createMonitor({
+    body: {
+      name: "Blog monitor",
+      schedule: { text: "every 30 minutes", timezone: "UTC" },
+      notification: { email: { enabled: true, recipients: ["alerts@example.com"], includeDiffs: true } },
+      targets: [{ type: Type.Scrape, urls: ["https://example.com/blog"] }],
+      goal: "Notify me when a new blog post is published or the headline changes",
+    },
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MonitorResponse
@@ -131,9 +133,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.monitoring.deleteMonitor({
-  monitorId: "00000000-0000-0000-0000-000000000000",
-}).asApiResult();
+const result = await client.monitoring
+  .deleteMonitor({ monitorId: "00000000-0000-0000-0000-000000000000" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SuccessResponse
@@ -211,9 +213,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.monitoring.getMonitor({
-  monitorId: "00000000-0000-0000-0000-000000000000",
-}).asApiResult();
+const result = await client.monitoring
+  .getMonitor({ monitorId: "00000000-0000-0000-0000-000000000000" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MonitorResponse
@@ -294,10 +296,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.monitoring.getMonitorCheck({
-  monitorId: "00000000-0000-0000-0000-000000000000",
-  checkId: "00000000-0000-0000-0000-000000000000",
-}).asApiResult();
+const result = await client.monitoring
+  .getMonitorCheck({
+    monitorId: "00000000-0000-0000-0000-000000000000",
+    checkId: "00000000-0000-0000-0000-000000000000",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MonitorCheckDetailResponse
@@ -320,7 +324,7 @@ if (result.ok) {
 | <code>checkId</code> | <code>string</code> | The monitor check ID |
 | <code>limit?</code> | <code>number</code> | -<br>**Default**: 25 |
 | <code>skip?</code> | <code>number</code> | Number of page results to skip. Use the `next` URL from the previous response for pagination.<br>**Default**: 0 |
-| <code>status?</code> | <code>[Status3](src/models/status3.ts)</code> | - |
+| <code>status?</code> | <code>[StatusSame](src/models/status-same.ts)</code> | - |
 
 </dd>
 </dl>
@@ -381,9 +385,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.monitoring.listMonitorChecks({
-  monitorId: "00000000-0000-0000-0000-000000000000",
-}).asApiResult();
+const result = await client.monitoring
+  .listMonitorChecks({ monitorId: "00000000-0000-0000-0000-000000000000" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MonitorCheckListResponse
@@ -405,7 +409,7 @@ if (result.ok) {
 | <code>monitorId</code> | <code>string</code> | The monitor ID |
 | <code>limit?</code> | <code>number</code> | -<br>**Default**: 25 |
 | <code>offset?</code> | <code>number</code> | -<br>**Default**: 0 |
-| <code>status?</code> | <code>[Status2](src/models/status2.ts)</code> | Filter checks by status. |
+| <code>status?</code> | <code>[StatusQueued](src/models/status-queued.ts)</code> | Filter checks by status. |
 
 </dd>
 </dl>
@@ -436,7 +440,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listMonitors(request: Monitoring.ListMonitorsRequest, options?: RequestOptions): ApiPromise&lt;MonitorListResponse, ApiError&gt;</code></summary>
+<summary><code>listMonitors(request?: Monitoring.ListMonitorsRequest, options?: RequestOptions): ApiPromise&lt;MonitorListResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -543,9 +547,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.monitoring.runMonitor({
-  monitorId: "00000000-0000-0000-0000-000000000000",
-}).asApiResult();
+const result = await client.monitoring
+  .runMonitor({ monitorId: "00000000-0000-0000-0000-000000000000" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MonitorRunResponse
@@ -626,10 +630,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.monitoring.updateMonitor({
-  monitorId: "00000000-0000-0000-0000-000000000000",
-  body: { schedule: { text: "every 15 minutes starting at :07" }, status: Status.Active },
-}).asApiResult();
+const result = await client.monitoring
+  .updateMonitor({
+    monitorId: "00000000-0000-0000-0000-000000000000",
+    body: { schedule: { text: "every 15 minutes starting at :07" }, status: Status.Active },
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MonitorResponse
@@ -712,9 +718,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.scraping.cancelBatchScrape({
-  id: "00000000-0000-0000-0000-000000000000",
-}).asApiResult();
+const result = await client.scraping
+  .cancelBatchScrape({ id: "00000000-0000-0000-0000-000000000000" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type BatchScrapeResponse
@@ -792,9 +798,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.scraping.getBatchScrapeErrors({
-  id: "00000000-0000-0000-0000-000000000000",
-}).asApiResult();
+const result = await client.scraping
+  .getBatchScrapeErrors({ id: "00000000-0000-0000-0000-000000000000" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type CrawlErrorsResponseObj
@@ -872,9 +878,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.scraping.getBatchScrapeStatus({
-  id: "00000000-0000-0000-0000-000000000000",
-}).asApiResult();
+const result = await client.scraping
+  .getBatchScrapeStatus({ id: "00000000-0000-0000-0000-000000000000" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type BatchScrapeStatusResponseObj
@@ -952,9 +958,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.scraping.getScrapeStatus({
-  jobId: "00000000-0000-0000-0000-000000000000",
-}).asApiResult();
+const result = await client.scraping
+  .getScrapeStatus({ jobId: "00000000-0000-0000-0000-000000000000" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ScrapeResponse
@@ -1035,10 +1041,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.scraping.interactWithScrapeBrowserSession({
-  jobId: "00000000-0000-0000-0000-000000000000",
-  body: { code: "some example string" },
-}).asApiResult();
+const result = await client.scraping
+  .interactWithScrapeBrowserSession({
+    jobId: "00000000-0000-0000-0000-000000000000",
+    body: { code: "some example string" },
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ScrapeInteractResponse
@@ -1196,9 +1204,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.scraping.scrapeAndExtractFromUrl({
-  body: { url: "https://example.com" },
-}).asApiResult();
+const result = await client.scraping
+  .scrapeAndExtractFromUrl({ body: { url: "https://example.com" } })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ScrapeResponse
@@ -1278,9 +1286,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.scraping.scrapeAndExtractFromUrls({
-  body: { urls: ["https://example.com"] },
-}).asApiResult();
+const result = await client.scraping
+  .scrapeAndExtractFromUrls({ body: { urls: ["https://example.com"] } })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type BatchScrapeResponseObj
@@ -1360,9 +1368,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.scraping.stopInteractiveScrapeBrowserSession({
-  jobId: "00000000-0000-0000-0000-000000000000",
-}).asApiResult();
+const result = await client.scraping
+  .stopInteractiveScrapeBrowserSession({ jobId: "00000000-0000-0000-0000-000000000000" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SuccessResponse
@@ -1416,7 +1424,7 @@ if (result.ok) {
 > Source: [Crawling](src/resources/crawling.ts)
 
 <details>
-<summary><code>cancelCrawl(request: Crawling.CancelCrawlRequest, options?: RequestOptions): ApiPromise&lt;CrawlResponse1, Crawling.CancelCrawlError&gt;</code></summary>
+<summary><code>cancelCrawl(request: Crawling.CancelCrawlRequest, options?: RequestOptions): ApiPromise&lt;CrawlResponseCancelCrawl, Crawling.CancelCrawlError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1429,7 +1437,7 @@ if (result.ok) {
 ```ts
 try {
   const response = await client.crawling.cancelCrawl({ id: "00000000-0000-0000-0000-000000000000" });
-  // TODO: Handle 'response' of type CrawlResponse1
+  // TODO: Handle 'response' of type CrawlResponseCancelCrawl
 } catch (err) {
   // TODO: Handle 'err' of type Crawling.CancelCrawlError, discriminated with 'err.payload.kind'
 }
@@ -1444,12 +1452,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.crawling.cancelCrawl({
-  id: "00000000-0000-0000-0000-000000000000",
-}).asApiResult();
+const result = await client.crawling
+  .cancelCrawl({ id: "00000000-0000-0000-0000-000000000000" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type CrawlResponse1
+  // TODO: Use 'result.value' of type CrawlResponseCancelCrawl
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -1477,12 +1485,12 @@ if (result.ok) {
 
 **Direct**: `await client.crawling.cancelCrawl(request)`
 
-- **OnSuccess**: <code>[CrawlResponse1](src/models/crawl-response1.ts)</code>
+- **OnSuccess**: <code>[CrawlResponseCancelCrawl](src/models/crawl-response-cancel-crawl.ts)</code>
 - **OnError**: throws <code>[Crawling.CancelCrawlError](src/resources/crawling.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.crawling.cancelCrawl(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;CrawlResponse1, Crawling.CancelCrawlError&gt;</code>, with `result.value` of type <code>[CrawlResponse1](src/models/crawl-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;CrawlResponseCancelCrawl, Crawling.CancelCrawlError&gt;</code>, with `result.value` of type <code>[CrawlResponseCancelCrawl](src/models/crawl-response-cancel-crawl.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[FirecrawlApiError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -1526,9 +1534,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.crawling.crawlParamsPreview({
-  body: { url: "https://example.com", prompt: "some example string" },
-}).asApiResult();
+const result = await client.crawling
+  .crawlParamsPreview({ body: { url: "https://example.com", prompt: "some example string" } })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type CrawlParamsPreviewResponse
@@ -1750,9 +1758,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.crawling.getCrawlErrors({
-  id: "00000000-0000-0000-0000-000000000000",
-}).asApiResult();
+const result = await client.crawling
+  .getCrawlErrors({ id: "00000000-0000-0000-0000-000000000000" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type CrawlErrorsResponseObj
@@ -1830,9 +1838,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.crawling.getCrawlStatus({
-  id: "00000000-0000-0000-0000-000000000000",
-}).asApiResult();
+const result = await client.crawling
+  .getCrawlStatus({ id: "00000000-0000-0000-0000-000000000000" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type CrawlStatusResponseObj
@@ -2074,9 +2082,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.extraction.getExtractStatus({
-  id: "00000000-0000-0000-0000-000000000000",
-}).asApiResult();
+const result = await client.extraction
+  .getExtractStatus({ id: "00000000-0000-0000-0000-000000000000" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ExtractStatusResponse
@@ -2158,9 +2166,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.agent.cancelAgent({
-  jobId: "00000000-0000-0000-0000-000000000000",
-}).asApiResult();
+const result = await client.agent
+  .cancelAgent({ jobId: "00000000-0000-0000-0000-000000000000" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SuccessResponse
@@ -2210,7 +2218,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>getAgentStatus(request: Agent.GetAgentStatusRequest, options?: RequestOptions): ApiPromise&lt;AgentResponse1, ApiError&gt;</code></summary>
+<summary><code>getAgentStatus(request: Agent.GetAgentStatusRequest, options?: RequestOptions): ApiPromise&lt;AgentResponseGetAgentStatus, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2223,7 +2231,7 @@ if (result.ok) {
 ```ts
 try {
   const response = await client.agent.getAgentStatus({ jobId: "00000000-0000-0000-0000-000000000000" });
-  // TODO: Handle 'response' of type AgentResponse1
+  // TODO: Handle 'response' of type AgentResponseGetAgentStatus
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -2238,12 +2246,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.agent.getAgentStatus({
-  jobId: "00000000-0000-0000-0000-000000000000",
-}).asApiResult();
+const result = await client.agent
+  .getAgentStatus({ jobId: "00000000-0000-0000-0000-000000000000" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type AgentResponse1
+  // TODO: Use 'result.value' of type AgentResponseGetAgentStatus
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -2271,12 +2279,12 @@ if (result.ok) {
 
 **Direct**: `await client.agent.getAgentStatus(request)`
 
-- **OnSuccess**: <code>[AgentResponse1](src/models/agent-response1.ts)</code>
+- **OnSuccess**: <code>[AgentResponseGetAgentStatus](src/models/agent-response-get-agent-status.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.agent.getAgentStatus(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;AgentResponse1, ApiError&gt;</code>, with `result.value` of type <code>[AgentResponse1](src/models/agent-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;AgentResponseGetAgentStatus, ApiError&gt;</code>, with `result.value` of type <code>[AgentResponseGetAgentStatus](src/models/agent-response-get-agent-status.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[FirecrawlApiError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -2438,7 +2446,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>getHistoricalCreditUsage(request: Billing.GetHistoricalCreditUsageRequest, options?: RequestOptions): ApiPromise&lt;TeamCreditUsageHistoricalResponse, Billing.GetHistoricalCreditUsageError&gt;</code></summary>
+<summary><code>getHistoricalCreditUsage(request?: Billing.GetHistoricalCreditUsageRequest, options?: RequestOptions): ApiPromise&lt;TeamCreditUsageHistoricalResponse, Billing.GetHistoricalCreditUsageError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2516,7 +2524,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>getHistoricalTokenUsage(request: Billing.GetHistoricalTokenUsageRequest, options?: RequestOptions): ApiPromise&lt;TeamTokenUsageHistoricalResponse, Billing.GetHistoricalTokenUsageError&gt;</code></summary>
+<summary><code>getHistoricalTokenUsage(request?: Billing.GetHistoricalTokenUsageRequest, options?: RequestOptions): ApiPromise&lt;TeamTokenUsageHistoricalResponse, Billing.GetHistoricalTokenUsageError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2734,7 +2742,7 @@ if (result.ok) {
 > Source: [Account](src/resources/account.ts)
 
 <details>
-<summary><code>getActivity(request: Account.GetActivityRequest, options?: RequestOptions): ApiPromise&lt;TeamActivityResponse, ApiError&gt;</code></summary>
+<summary><code>getActivity(request?: Account.GetActivityRequest, options?: RequestOptions): ApiPromise&lt;TeamActivityResponse, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2791,7 +2799,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>endpoint?</code> | <code>[Endpoint1](src/models/endpoint1.ts)</code> | Filter by endpoint |
+| <code>endpoint?</code> | <code>[EndpointGetActivity](src/models/endpoint-get-activity.ts)</code> | Filter by endpoint |
 | <code>limit?</code> | <code>number</code> | Maximum number of results per page<br>**Default**: 50 |
 | <code>cursor?</code> | <code>string</code> | Cursor for pagination. Use the cursor value from the previous response. |
 
@@ -2937,10 +2945,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.search.submitSearchFeedback({
-  jobId: "00000000-0000-0000-0000-000000000000",
-  body: { rating: Rating.Good },
-}).asApiResult();
+const result = await client.search
+  .submitSearchFeedback({ jobId: "00000000-0000-0000-0000-000000000000", body: { rating: Rating.Good } })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FeedbackResponse
@@ -3073,7 +3080,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>deleteBrowserSession(request: Interact.DeleteBrowserSessionRequest, options?: RequestOptions): ApiPromise&lt;InteractResponse2, Interact.DeleteBrowserSessionError&gt;</code></summary>
+<summary><code>deleteBrowserSession(request: Interact.DeleteBrowserSessionRequest, options?: RequestOptions): ApiPromise&lt;InteractResponseDeleteBrowserSession, Interact.DeleteBrowserSessionError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3086,7 +3093,7 @@ if (result.ok) {
 ```ts
 try {
   const response = await client.interact.deleteBrowserSession({ sessionId: "some example string" });
-  // TODO: Handle 'response' of type InteractResponse2
+  // TODO: Handle 'response' of type InteractResponseDeleteBrowserSession
 } catch (err) {
   // TODO: Handle 'err' of type Interact.DeleteBrowserSessionError, discriminated with 'err.payload.kind'
 }
@@ -3104,7 +3111,7 @@ try {
 const result = await client.interact.deleteBrowserSession({ sessionId: "some example string" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type InteractResponse2
+  // TODO: Use 'result.value' of type InteractResponseDeleteBrowserSession
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -3132,12 +3139,12 @@ if (result.ok) {
 
 **Direct**: `await client.interact.deleteBrowserSession(request)`
 
-- **OnSuccess**: <code>[InteractResponse2](src/models/interact-response2.ts)</code>
+- **OnSuccess**: <code>[InteractResponseDeleteBrowserSession](src/models/interact-response-delete-browser-session.ts)</code>
 - **OnError**: throws <code>[Interact.DeleteBrowserSessionError](src/resources/interact.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.interact.deleteBrowserSession(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;InteractResponse2, Interact.DeleteBrowserSessionError&gt;</code>, with `result.value` of type <code>[InteractResponse2](src/models/interact-response2.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;InteractResponseDeleteBrowserSession, Interact.DeleteBrowserSessionError&gt;</code>, with `result.value` of type <code>[InteractResponseDeleteBrowserSession](src/models/interact-response-delete-browser-session.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[FirecrawlApiError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -3182,10 +3189,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.interact.executeBrowserCode({
-  sessionId: "some example string",
-  body: { code: "some example string" },
-}).asApiResult();
+const result = await client.interact
+  .executeBrowserCode({ sessionId: "some example string", body: { code: "some example string" } })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type InteractExecuteResponse
@@ -3236,7 +3242,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listBrowserSessions(request: Interact.ListBrowserSessionsRequest, options?: RequestOptions): ApiPromise&lt;InteractResponse1, Interact.ListBrowserSessionsError&gt;</code></summary>
+<summary><code>listBrowserSessions(request?: Interact.ListBrowserSessionsRequest, options?: RequestOptions): ApiPromise&lt;InteractResponseListBrowserSessions, Interact.ListBrowserSessionsError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3249,7 +3255,7 @@ if (result.ok) {
 ```ts
 try {
   const response = await client.interact.listBrowserSessions();
-  // TODO: Handle 'response' of type InteractResponse1
+  // TODO: Handle 'response' of type InteractResponseListBrowserSessions
 } catch (err) {
   // TODO: Handle 'err' of type Interact.ListBrowserSessionsError, discriminated with 'err.payload.kind'
 }
@@ -3267,7 +3273,7 @@ try {
 const result = await client.interact.listBrowserSessions().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type InteractResponse1
+  // TODO: Use 'result.value' of type InteractResponseListBrowserSessions
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -3283,7 +3289,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>status?</code> | <code>[Status10](src/models/status10.ts)</code> | Filter sessions by status |
+| <code>status?</code> | <code>[StatusDestroyed](src/models/status-destroyed.ts)</code> | Filter sessions by status |
 
 </dd>
 </dl>
@@ -3295,12 +3301,12 @@ if (result.ok) {
 
 **Direct**: `await client.interact.listBrowserSessions(request)`
 
-- **OnSuccess**: <code>[InteractResponse1](src/models/interact-response1.ts)</code>
+- **OnSuccess**: <code>[InteractResponseListBrowserSessions](src/models/interact-response-list-browser-sessions.ts)</code>
 - **OnError**: throws <code>[Interact.ListBrowserSessionsError](src/resources/interact.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.interact.listBrowserSessions(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;InteractResponse1, Interact.ListBrowserSessionsError&gt;</code>, with `result.value` of type <code>[InteractResponse1](src/models/interact-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;InteractResponseListBrowserSessions, Interact.ListBrowserSessionsError&gt;</code>, with `result.value` of type <code>[InteractResponseListBrowserSessions](src/models/interact-response-list-browser-sessions.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[FirecrawlApiError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -3348,9 +3354,11 @@ try {
 <dd>
 
 ```ts
-const result = await client.feedback.submitEndpointFeedback({
-  body: { rating: Rating.Good, endpoint: Endpoint.Search, jobId: "00000000-0000-0000-0000-000000000000" },
-}).asApiResult();
+const result = await client.feedback
+  .submitEndpointFeedback({
+    body: { rating: Rating.Good, endpoint: Endpoint.Search, jobId: "00000000-0000-0000-0000-000000000000" },
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FeedbackResponse
@@ -3431,10 +3439,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.feedback.submitSearchFeedback({
-  jobId: "00000000-0000-0000-0000-000000000000",
-  body: { rating: Rating.Good },
-}).asApiResult();
+const result = await client.feedback
+  .submitSearchFeedback({ jobId: "00000000-0000-0000-0000-000000000000", body: { rating: Rating.Good } })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type FeedbackResponse
@@ -3527,9 +3534,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.support.askSupportAgent({
-  body: { question: "some example string" },
-}).asApiResult();
+const result = await client.support
+  .askSupportAgent({ body: { question: "some example string" } })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SupportAskResponse
@@ -3617,9 +3624,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.support.searchSupportDocs({
-  body: { question: "some example string" },
-}).asApiResult();
+const result = await client.support
+  .searchSupportDocs({ body: { question: "some example string" } })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type SupportDocsSearchResponse
@@ -3784,10 +3791,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.researchApi.researchRelatedPapers({
-  id: "2014215642691656232",
-  intent: "some example string",
-}).asApiResult();
+const result = await client.researchApi
+  .researchRelatedPapers({ id: "2014215642691656232", intent: "some example string" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ResearchSimilarPapersResponse
@@ -3808,7 +3814,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | Primary seed paper reference. |
 | <code>intent</code> | <code>string</code> | Natural-language ranking/filtering intent used for semantic ranking. |
-| <code>mode?</code> | <code>[Mode5](src/models/mode5.ts)</code> | Structural expansion mode.<br>**Default**: "similar" |
+| <code>mode?</code> | <code>[ModeResearchRelatedPapers](src/models/mode-research-related-papers.ts)</code> | Structural expansion mode.<br>**Default**: "similar" |
 | <code>k?</code> | <code>number</code> | Maximum number of related papers to return.<br>**Default**: 40 |
 | <code>rerank?</code> | <code>boolean</code> | Apply an additional rerank over fused candidates. |
 | <code>anchor?</code> | <code>string</code> | Additional seed paper reference. Repeat this parameter for multiple anchors. |
@@ -3962,12 +3968,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.developer.developerSearch({
-  query: "some example string",
-  language: "Rust",
-  topic: "async",
-  license: "MIT",
-}).asApiResult();
+const result = await client.developer
+  .developerSearch({ query: "some example string", language: "Rust", topic: "async", license: "MIT" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type DeveloperSearchResponse
@@ -3988,7 +3991,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>query</code> | <code>string</code> | Natural-language question or search phrase. |
 | <code>k?</code> | <code>number</code> | Number of ranked results to return.<br>**Default**: 10 |
-| <code>types?</code> | <code>[Types1](src/models/types1.ts)[]</code> | Result kinds to search. Defaults to all four. Accepts a repeated parameter (`types=issue&types=pull_request`) or one comma-separated value (`types=issue,pull_request`). |
+| <code>types?</code> | <code>[TypesDoc](src/models/types-doc.ts)[]</code> | Result kinds to search. Defaults to all four. Accepts a repeated parameter (`types=issue&types=pull_request`) or one comma-separated value (`types=issue,pull_request`). |
 | <code>repos?</code> | <code>string[]</code> | Repository slugs to scope the repository half of the index to, such as `firecrawl/firecrawl`. Applies to the `issue`, `pull_request`, and `readme` types only. Sent together with `sources`, the two halves are combined rather than intersected, so matching results come back from either. Returns 400 when no repository type is in `types`, reporting that `repos` cannot match any requested type and that you should add repository types or drop `repos`. |
 | <code>sources?</code> | <code>string[]</code> | Documentation source ids to scope the documentation half to, at most 20. Applies to the `doc` type only. Not a fixed enum: ids reflect the documentation sites in the index and the set grows over time, so confirm an id resolves by sending it and reading the `sources` array on the response. Returns 400 with `sources cannot match any requested type; add doc or drop sources` when `doc` is not in `types`. |
 | <code>skills?</code> | <code>[Skills](src/models/skills.ts)</code> | Set to `only` to limit the search to indexed agent-skill files. |
@@ -4043,7 +4046,7 @@ if (result.ok) {
 ```ts
 try {
   const response = await client.developer.developerSearchPost({
-    body: { query: "how do I configure retries", k: 10, types: [Types1.Issue, Types1.PullRequest] },
+    body: { query: "how do I configure retries", k: 10, types: [TypesDoc.Issue, TypesDoc.PullRequest] },
   });
   // TODO: Handle 'response' of type DeveloperSearchResponse
 } catch (err) {
@@ -4060,9 +4063,11 @@ try {
 <dd>
 
 ```ts
-const result = await client.developer.developerSearchPost({
-  body: { query: "how do I configure retries", k: 10, types: [Types1.Issue, Types1.PullRequest] },
-}).asApiResult();
+const result = await client.developer
+  .developerSearchPost({
+    body: { query: "how do I configure retries", k: 10, types: [TypesDoc.Issue, TypesDoc.PullRequest] },
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type DeveloperSearchResponse
@@ -4204,7 +4209,7 @@ Full-document update. Unspecified fields reset to defaults. Enterprise feature, 
 
 ```ts
 try {
-  const response = await client.threatProtection.updateThreatProtection({ body: { mode: Mode6.Off } });
+  const response = await client.threatProtection.updateThreatProtection({ body: { mode: ModeOff.Off } });
   // TODO: Handle 'response' of type TeamThreatProtectionResponse
 } catch (err) {
   // TODO: Handle 'err' of type ThreatProtection.UpdateThreatProtectionError, discriminated with 'err.payload.kind'
@@ -4220,9 +4225,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.threatProtection.updateThreatProtection({
-  body: { mode: Mode6.Off },
-}).asApiResult();
+const result = await client.threatProtection
+  .updateThreatProtection({ body: { mode: ModeOff.Off } })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TeamThreatProtectionResponse

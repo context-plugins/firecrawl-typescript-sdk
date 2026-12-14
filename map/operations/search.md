@@ -15,7 +15,7 @@ Accessor: `client.search` · Source: `src/resources/search.ts` · 2 operations �
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `SearchResponse`
 - **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Search.SearchAndScrapeError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"search408Error1"` [408] `Search408Error1` · `"search500Error1"` [500] `Search500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"search408ErrorSearchAndScrape"` [408] `Search408ErrorSearchAndScrape` · `"search500ErrorSearchAndScrape"` [500] `Search500ErrorSearchAndScrape` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Search.SearchAndScrapeRequest` (1):
 
@@ -27,8 +27,8 @@ Accessor: `client.search` · Source: `src/resources/search.ts` · 2 operations �
 | --- | --- | --- |
 | `SearchRequest` | `searchRequestSchema` | `src/models/search-request.ts` |
 | `SearchResponse` | `searchResponseSchema` | `src/models/search-response.ts` |
-| `Search408Error1` | `search408Error1Schema` | `src/models/search408-error1.ts` |
-| `Search500Error1` | `search500Error1Schema` | `src/models/search500-error1.ts` |
+| `Search408ErrorSearchAndScrape` | `search408ErrorSearchAndScrapeSchema` | `src/models/search408-error-search-and-scrape.ts` |
+| `Search500ErrorSearchAndScrape` | `search500ErrorSearchAndScrapeSchema` | `src/models/search500-error-search-and-scrape.ts` |
 
 ### submitSearchFeedback
 

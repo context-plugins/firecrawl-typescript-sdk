@@ -1,6 +1,10 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { data2Schema, type Data2 } from "./data2.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  dataWithMarkdownInternalSchema,
+  dataWithMarkdownSchema,
+  type DataWithMarkdown,
+} from "./data-with-markdown.js";
 
 export type BatchScrapeStatusResponseObj = {
   /** The current status of the batch scrape. Can be `scraping`, `completed`, or `failed`. */
@@ -32,19 +36,35 @@ export type BatchScrapeStatusResponseObj = {
    */
   next?: string | null;
   /** The data of the batch scrape. */
-  data?: Data2[];
+  data?: DataWithMarkdown[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const batchScrapeStatusResponseObjSchema: Schema<BatchScrapeStatusResponseObj> =
-  s.object<BatchScrapeStatusResponseObj>({
-    status: s.optional(s.string()),
-    total: s.optional(s.int()),
-    completed: s.optional(s.int()),
-    creditsUsed: s.optional(s.int()),
-    expiresAt: s.optional(s.dateTime()),
-    createdAt: s.optional(s.dateTime()),
-    completedAt: s.optional(s.dateTime()),
-    duration: s.optional(s.float64()),
-    next: s.optionalNullable(s.string()),
-    data: s.optional(s.array(s.lazy(() => data2Schema))),
+const batchScrapeStatusResponseObjProperties: s.Shape<BatchScrapeStatusResponseObj> = {
+  status: s.optional(s.string()),
+  total: s.optional(s.int()),
+  completed: s.optional(s.int()),
+  creditsUsed: s.optional(s.int()),
+  expiresAt: s.optional(s.dateTime()),
+  createdAt: s.optional(s.dateTime()),
+  completedAt: s.optional(s.dateTime()),
+  duration: s.optional(s.float64()),
+  next: s.optionalNullable(s.string()),
+  data: s.optional(s.array(s.lazy(() => dataWithMarkdownInternalSchema))),
+};
+
+export const batchScrapeStatusResponseObjInternalSchema: Schema<BatchScrapeStatusResponseObj> =
+  s.object<BatchScrapeStatusResponseObj>(batchScrapeStatusResponseObjProperties, {
+    additionalProperties: s.json(),
   });
+
+export const batchScrapeStatusResponseObjSchema: Schema<BatchScrapeStatusResponseObj> = s.lazySchema(() =>
+  s.object<BatchScrapeStatusResponseObj>(
+    {
+      ...batchScrapeStatusResponseObjProperties,
+      data: s.optional(s.array(s.lazy(() => dataWithMarkdownSchema))),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

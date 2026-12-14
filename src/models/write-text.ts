@@ -1,6 +1,6 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { type22Schema, type Type22 } from "./type22.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { typeWriteTextSchema, type TypeWriteText } from "./type-write-text.js";
 
 export type WriteText = {
   /**
@@ -8,12 +8,17 @@ export type WriteText = {
    * focus the element using a 'click' action before writing. The text will be typed character by
    * character to simulate keyboard input.
    */
-  type: Type22;
+  type: TypeWriteText;
   /** Text to type */
   text: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const writeTextSchema: Schema<WriteText> = s.object<WriteText>({
-  type: type22Schema,
-  text: s.string(),
-});
+export const writeTextSchema: Schema<WriteText> = s.object<WriteText>(
+  {
+    type: typeWriteTextSchema,
+    text: s.string(),
+  },
+  { additionalProperties: s.json() },
+);

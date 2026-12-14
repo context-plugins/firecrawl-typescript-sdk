@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ExtractResponse = {
   success?: boolean;
@@ -10,13 +10,18 @@ export type ExtractResponse = {
    * ignoreInvalidURLs is false, this field will be undefined.
    */
   invalidUrLs?: string[] | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const extractResponseSchema: Schema<ExtractResponse> = s.object<ExtractResponse>({
-  success: s.optional(s.boolean()),
-  id: s.optional(s.string()),
-  invalidUrLs: s.optionalNullable(s.array(s.string())),
-  _keysMap: {
-    invalidUrLs: "invalidURLs",
+export const extractResponseSchema: Schema<ExtractResponse> = s.object<ExtractResponse>(
+  {
+    success: s.optional(s.boolean()),
+    id: s.optional(s.string()),
+    invalidUrLs: s.optionalNullable(s.array(s.string())),
+    _keysMap: {
+      invalidUrLs: "invalidURLs",
+    },
   },
-});
+  { additionalProperties: s.json() },
+);

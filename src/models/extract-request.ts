@@ -1,7 +1,8 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { scrapeOptionsSchema, type ScrapeOptions } from "./scrape-options.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { scrapeOptionsInternalSchema, scrapeOptionsSchema, type ScrapeOptions } from "./scrape-options.js";
 import {
+  threatProtectionOverrideInternalSchema,
   threatProtectionOverrideSchema,
   type ThreatProtectionOverride,
 } from "./threat-protection-override.js";
@@ -47,9 +48,11 @@ export type ExtractRequest = {
    * be set to `off`.
    */
   threatProtection?: ThreatProtectionOverride;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const extractRequestSchema: Schema<ExtractRequest> = s.object<ExtractRequest>({
+const extractRequestProperties: s.Shape<ExtractRequest> = {
   urls: s.array(s.string()),
   prompt: s.optional(s.string()),
   schema: s.optional(s.record(s.string(), s.unknown())),
@@ -57,10 +60,27 @@ export const extractRequestSchema: Schema<ExtractRequest> = s.object<ExtractRequ
   ignoreSitemap: s.defaulted(s.boolean(), false),
   includeSubdomains: s.defaulted(s.boolean(), true),
   showSources: s.defaulted(s.boolean(), false),
-  scrapeOptions: s.optional(s.lazy(() => scrapeOptionsSchema)),
+  scrapeOptions: s.optional(s.lazy(() => scrapeOptionsInternalSchema)),
   ignoreInvalidUrLs: s.defaulted(s.boolean(), true),
-  threatProtection: s.optional(s.lazy(() => threatProtectionOverrideSchema)),
+  threatProtection: s.optional(s.lazy(() => threatProtectionOverrideInternalSchema)),
   _keysMap: {
     ignoreInvalidUrLs: "ignoreInvalidURLs",
   },
-});
+};
+
+export const extractRequestInternalSchema: Schema<ExtractRequest> = s.object<ExtractRequest>(
+  extractRequestProperties,
+  { additionalProperties: s.json() },
+);
+
+export const extractRequestSchema: Schema<ExtractRequest> = s.lazySchema(() =>
+  s.object<ExtractRequest>(
+    {
+      ...extractRequestProperties,
+      urls: s.array(s.string().check(s.url())),
+      scrapeOptions: s.optional(s.lazy(() => scrapeOptionsSchema)),
+      threatProtection: s.optional(s.lazy(() => threatProtectionOverrideSchema)),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

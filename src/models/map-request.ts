@@ -1,9 +1,10 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { auditMetadataSchema, type AuditMetadata } from "./audit-metadata.js";
-import { locationSchema, type Location } from "./location.js";
-import { Sitemap2, sitemap2Schema } from "./sitemap2.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { auditMetadataInternalSchema, auditMetadataSchema, type AuditMetadata } from "./audit-metadata.js";
+import { locationInternalSchema, locationSchema, type Location } from "./location.js";
+import { SitemapMapRequest, sitemapMapRequestSchema } from "./sitemap-map-request.js";
 import {
+  threatProtectionOverrideInternalSchema,
   threatProtectionOverrideSchema,
   type ThreatProtectionOverride,
 } from "./threat-protection-override.js";
@@ -21,9 +22,9 @@ export type MapRequest = {
    * you set it to `only`, only URLs that are in the sitemap will be returned. By default
    * (`include`), the sitemap and other methods will be used together to find URLs.
    *
-   * @default Sitemap2.Include
+   * @default SitemapMapRequest.Include
    */
-  sitemap?: Sitemap2;
+  sitemap?: SitemapMapRequest;
   /** Include subdomains of the website @default true */
   includeSubdomains?: boolean;
   /** Do not return URLs with query parameters @default true */
@@ -60,18 +61,38 @@ export type MapRequest = {
    * be set to `off`.
    */
   threatProtection?: ThreatProtectionOverride;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const mapRequestSchema: Schema<MapRequest> = s.object<MapRequest>({
+const mapRequestProperties: s.Shape<MapRequest> = {
   url: s.string(),
   search: s.optional(s.string()),
-  sitemap: s.defaulted(sitemap2Schema, Sitemap2.Include),
+  sitemap: s.defaulted(sitemapMapRequestSchema, SitemapMapRequest.Include),
   includeSubdomains: s.defaulted(s.boolean(), true),
   ignoreQueryParameters: s.defaulted(s.boolean(), true),
   ignoreCache: s.defaulted(s.boolean(), false),
   limit: s.defaulted(s.int(), 5000),
   timeout: s.optional(s.int()),
-  location: s.optional(s.lazy(() => locationSchema)),
-  auditMetadata: s.optional(s.lazy(() => auditMetadataSchema)),
-  threatProtection: s.optional(s.lazy(() => threatProtectionOverrideSchema)),
+  location: s.optional(s.lazy(() => locationInternalSchema)),
+  auditMetadata: s.optional(s.lazy(() => auditMetadataInternalSchema)),
+  threatProtection: s.optional(s.lazy(() => threatProtectionOverrideInternalSchema)),
+};
+
+export const mapRequestInternalSchema: Schema<MapRequest> = s.object<MapRequest>(mapRequestProperties, {
+  additionalProperties: s.json(),
 });
+
+export const mapRequestSchema: Schema<MapRequest> = s.lazySchema(() =>
+  s.object<MapRequest>(
+    {
+      ...mapRequestProperties,
+      url: s.string().check(s.url()),
+      limit: s.defaulted(s.int().check(s.lte(100000)), 5000),
+      location: s.optional(s.lazy(() => locationSchema)),
+      auditMetadata: s.optional(s.lazy(() => auditMetadataSchema)),
+      threatProtection: s.optional(s.lazy(() => threatProtectionOverrideSchema)),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

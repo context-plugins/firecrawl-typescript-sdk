@@ -8,7 +8,7 @@ Accessor: `client.account` · Source: `src/resources/account.ts` · 1 operation 
 
 ### getActivity
 
-- **Signature**: `getActivity(request: Account.GetActivityRequest, options?: RequestOptions): ApiPromise<TeamActivityResponse, ApiError>`
+- **Signature**: `getActivity(request?: Account.GetActivityRequest, options?: RequestOptions): ApiPromise<TeamActivityResponse, ApiError>`
 - **Wire**: `GET /team/activity`
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
@@ -19,12 +19,12 @@ Accessor: `client.account` · Source: `src/resources/account.ts` · 1 operation 
 
 | Field | Channel | Type | Req | Default |
 | --- | --- | --- | --- | --- |
-| `endpoint` | `query` | `Endpoint1` | no | — |
+| `endpoint` | `query` | `EndpointGetActivity` | no | — |
 | `limit` | `query` | `number` | no | `50` |
 | `cursor` | `query` | `string` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Endpoint1` | `endpoint1Schema` | `src/models/endpoint1.ts` |
+| `EndpointGetActivity` | `endpointGetActivitySchema` | `src/models/endpoint-get-activity.ts` |
 | `TeamActivityResponse` | `teamActivityResponseSchema` | `src/models/team-activity-response.ts` |
 

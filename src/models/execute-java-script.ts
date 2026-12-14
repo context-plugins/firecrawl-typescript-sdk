@@ -1,15 +1,20 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { type26Schema, type Type26 } from "./type26.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { typeExecuteJavaScriptSchema, type TypeExecuteJavaScript } from "./type-execute-java-script.js";
 
 export type ExecuteJavaScript = {
   /** Execute JavaScript code on the page */
-  type: Type26;
+  type: TypeExecuteJavaScript;
   /** JavaScript code to execute */
   script: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const executeJavaScriptSchema: Schema<ExecuteJavaScript> = s.object<ExecuteJavaScript>({
-  type: type26Schema,
-  script: s.string(),
-});
+export const executeJavaScriptSchema: Schema<ExecuteJavaScript> = s.object<ExecuteJavaScript>(
+  {
+    type: typeExecuteJavaScriptSchema,
+    script: s.string(),
+  },
+  { additionalProperties: s.json() },
+);

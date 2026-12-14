@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type TeamQueueStatusResponse = {
   success?: boolean;
@@ -13,14 +13,19 @@ export type TeamQueueStatusResponse = {
   maxConcurrency?: number;
   /** Timestamp of the most recent successful job */
   mostRecentSuccess?: Date | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
 export const teamQueueStatusResponseSchema: Schema<TeamQueueStatusResponse> =
-  s.object<TeamQueueStatusResponse>({
-    success: s.optional(s.boolean()),
-    jobsInQueue: s.optional(s.float64()),
-    activeJobsInQueue: s.optional(s.float64()),
-    waitingJobsInQueue: s.optional(s.float64()),
-    maxConcurrency: s.optional(s.float64()),
-    mostRecentSuccess: s.optionalNullable(s.dateTime()),
-  });
+  s.object<TeamQueueStatusResponse>(
+    {
+      success: s.optional(s.boolean()),
+      jobsInQueue: s.optional(s.float64()),
+      activeJobsInQueue: s.optional(s.float64()),
+      waitingJobsInQueue: s.optional(s.float64()),
+      maxConcurrency: s.optional(s.float64()),
+      mostRecentSuccess: s.optionalNullable(s.dateTime()),
+    },
+    { additionalProperties: s.json() },
+  );

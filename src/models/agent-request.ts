@@ -1,8 +1,9 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { auditMetadataSchema, type AuditMetadata } from "./audit-metadata.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { auditMetadataInternalSchema, auditMetadataSchema, type AuditMetadata } from "./audit-metadata.js";
 import { Model, modelSchema } from "./model.js";
 import {
+  threatProtectionOverrideInternalSchema,
   threatProtectionOverrideSchema,
   type ThreatProtectionOverride,
 } from "./threat-protection-override.js";
@@ -43,18 +44,38 @@ export type AgentRequest = {
    * be set to `off`.
    */
   threatProtection?: ThreatProtectionOverride;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const agentRequestSchema: Schema<AgentRequest> = s.object<AgentRequest>({
+const agentRequestProperties: s.Shape<AgentRequest> = {
   urls: s.optional(s.array(s.string())),
   prompt: s.string(),
   schema: s.optional(s.record(s.string(), s.unknown())),
   maxCredits: s.optional(s.float64()),
   strictConstrainToUrLs: s.optional(s.boolean()),
   model: s.defaulted(modelSchema, Model.Spark1Mini),
-  auditMetadata: s.optional(s.lazy(() => auditMetadataSchema)),
-  threatProtection: s.optional(s.lazy(() => threatProtectionOverrideSchema)),
+  auditMetadata: s.optional(s.lazy(() => auditMetadataInternalSchema)),
+  threatProtection: s.optional(s.lazy(() => threatProtectionOverrideInternalSchema)),
   _keysMap: {
     strictConstrainToUrLs: "strictConstrainToURLs",
   },
-});
+};
+
+export const agentRequestInternalSchema: Schema<AgentRequest> = s.object<AgentRequest>(
+  agentRequestProperties,
+  { additionalProperties: s.json() },
+);
+
+export const agentRequestSchema: Schema<AgentRequest> = s.lazySchema(() =>
+  s.object<AgentRequest>(
+    {
+      ...agentRequestProperties,
+      urls: s.optional(s.array(s.string().check(s.url()))),
+      prompt: s.string().check(s.maxLength(10000)),
+      auditMetadata: s.optional(s.lazy(() => auditMetadataSchema)),
+      threatProtection: s.optional(s.lazy(() => threatProtectionOverrideSchema)),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

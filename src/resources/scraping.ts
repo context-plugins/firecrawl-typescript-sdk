@@ -1,48 +1,73 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { FileInput } from "../core/binary.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import {
-  batchScrapeErrors402Error1Schema,
-  type BatchScrapeErrors402Error1,
-} from "../models/batch-scrape-errors402-error1.js";
+  batchScrapeErrors402ErrorGetBatchScrapeErrorsSchema,
+  type BatchScrapeErrors402ErrorGetBatchScrapeErrors,
+} from "../models/batch-scrape-errors402-error-get-batch-scrape-errors.js";
 import {
-  batchScrapeErrors429Error1Schema,
-  type BatchScrapeErrors429Error1,
-} from "../models/batch-scrape-errors429-error1.js";
+  batchScrapeErrors429ErrorGetBatchScrapeErrorsSchema,
+  type BatchScrapeErrors429ErrorGetBatchScrapeErrors,
+} from "../models/batch-scrape-errors429-error-get-batch-scrape-errors.js";
 import {
-  batchScrapeErrors500Error1Schema,
-  type BatchScrapeErrors500Error1,
-} from "../models/batch-scrape-errors500-error1.js";
-import { batchScrapeRequestSchema, type BatchScrapeRequest } from "../models/batch-scrape-request.js";
+  batchScrapeErrors500ErrorGetBatchScrapeErrorsSchema,
+  type BatchScrapeErrors500ErrorGetBatchScrapeErrors,
+} from "../models/batch-scrape-errors500-error-get-batch-scrape-errors.js";
+import { batchScrapeRequestInternalSchema, type BatchScrapeRequest } from "../models/batch-scrape-request.js";
 import {
-  batchScrapeResponseObjSchema,
+  batchScrapeResponseObjInternalSchema,
   type BatchScrapeResponseObj,
 } from "../models/batch-scrape-response-obj.js";
 import { batchScrapeResponseSchema, type BatchScrapeResponse } from "../models/batch-scrape-response.js";
 import {
-  batchScrapeStatusResponseObjSchema,
+  batchScrapeStatusResponseObjInternalSchema,
   type BatchScrapeStatusResponseObj,
 } from "../models/batch-scrape-status-response-obj.js";
-import { batchScrape402Error1Schema, type BatchScrape402Error1 } from "../models/batch-scrape402-error1.js";
-import { batchScrape404Error1Schema, type BatchScrape404Error1 } from "../models/batch-scrape404-error1.js";
-import { batchScrape429Error1Schema, type BatchScrape429Error1 } from "../models/batch-scrape429-error1.js";
-import { batchScrape500Error1Schema, type BatchScrape500Error1 } from "../models/batch-scrape500-error1.js";
+import {
+  batchScrape402ErrorModelSchema,
+  type BatchScrape402ErrorModel,
+} from "../models/batch-scrape402-error-model.js";
+import {
+  batchScrape404ErrorCancelBatchScrapeSchema,
+  type BatchScrape404ErrorCancelBatchScrape,
+} from "../models/batch-scrape404-error-cancel-batch-scrape.js";
+import {
+  batchScrape429ErrorModelSchema,
+  type BatchScrape429ErrorModel,
+} from "../models/batch-scrape429-error-model.js";
+import {
+  batchScrape500ErrorModelSchema,
+  type BatchScrape500ErrorModel,
+} from "../models/batch-scrape500-error-model.js";
 import {
   crawlErrorsResponseObjSchema,
   type CrawlErrorsResponseObj,
 } from "../models/crawl-errors-response-obj.js";
-import { parseOptionsSchema, type ParseOptions } from "../models/parse-options.js";
-import { parse400Error1Schema, type Parse400Error1 } from "../models/parse400-error1.js";
-import { parse402Error1Schema, type Parse402Error1 } from "../models/parse402-error1.js";
-import { parse429Error1Schema, type Parse429Error1 } from "../models/parse429-error1.js";
-import { parse500Error1Schema, type Parse500Error1 } from "../models/parse500-error1.js";
+import { parseOptionsInternalSchema, type ParseOptions } from "../models/parse-options.js";
 import {
-  scrapeInteractRequestSchema,
+  parse400ErrorParseFileSchema,
+  type Parse400ErrorParseFile,
+} from "../models/parse400-error-parse-file.js";
+import {
+  parse402ErrorParseFileSchema,
+  type Parse402ErrorParseFile,
+} from "../models/parse402-error-parse-file.js";
+import {
+  parse429ErrorParseFileSchema,
+  type Parse429ErrorParseFile,
+} from "../models/parse429-error-parse-file.js";
+import {
+  parse500ErrorParseFileSchema,
+  type Parse500ErrorParseFile,
+} from "../models/parse500-error-parse-file.js";
+import {
+  scrapeInteractRequestInternalSchema,
   type ScrapeInteractRequest,
 } from "../models/scrape-interact-request.js";
 import {
@@ -50,45 +75,63 @@ import {
   type ScrapeInteractResponse,
 } from "../models/scrape-interact-response.js";
 import {
-  scrapeInteract400Error1Schema,
-  type ScrapeInteract400Error1,
-} from "../models/scrape-interact400-error1.js";
+  scrapeInteract400ErrorInteractWithScrapeBrowserSessionSchema,
+  type ScrapeInteract400ErrorInteractWithScrapeBrowserSession,
+} from "../models/scrape-interact400-error-interact-with-scrape-browser-session.js";
 import {
-  scrapeInteract402Error1Schema,
-  type ScrapeInteract402Error1,
-} from "../models/scrape-interact402-error1.js";
+  scrapeInteract402ErrorInteractWithScrapeBrowserSessionSchema,
+  type ScrapeInteract402ErrorInteractWithScrapeBrowserSession,
+} from "../models/scrape-interact402-error-interact-with-scrape-browser-session.js";
 import {
-  scrapeInteract403Error1Schema,
-  type ScrapeInteract403Error1,
-} from "../models/scrape-interact403-error1.js";
+  scrapeInteract403ErrorModelSchema,
+  type ScrapeInteract403ErrorModel,
+} from "../models/scrape-interact403-error-model.js";
 import {
-  scrapeInteract404Error1Schema,
-  type ScrapeInteract404Error1,
-} from "../models/scrape-interact404-error1.js";
+  scrapeInteract404ErrorModelSchema,
+  type ScrapeInteract404ErrorModel,
+} from "../models/scrape-interact404-error-model.js";
 import {
-  scrapeInteract409Error1Schema,
-  type ScrapeInteract409Error1,
-} from "../models/scrape-interact409-error1.js";
+  scrapeInteract409ErrorInteractWithScrapeBrowserSessionSchema,
+  type ScrapeInteract409ErrorInteractWithScrapeBrowserSession,
+} from "../models/scrape-interact409-error-interact-with-scrape-browser-session.js";
 import {
-  scrapeInteract410Error1Schema,
-  type ScrapeInteract410Error1,
-} from "../models/scrape-interact410-error1.js";
+  scrapeInteract410ErrorInteractWithScrapeBrowserSessionSchema,
+  type ScrapeInteract410ErrorInteractWithScrapeBrowserSession,
+} from "../models/scrape-interact410-error-interact-with-scrape-browser-session.js";
 import {
-  scrapeInteract429Error1Schema,
-  type ScrapeInteract429Error1,
-} from "../models/scrape-interact429-error1.js";
+  scrapeInteract429ErrorInteractWithScrapeBrowserSessionSchema,
+  type ScrapeInteract429ErrorInteractWithScrapeBrowserSession,
+} from "../models/scrape-interact429-error-interact-with-scrape-browser-session.js";
 import {
-  scrapeInteract502Error1Schema,
-  type ScrapeInteract502Error1,
-} from "../models/scrape-interact502-error1.js";
-import { scrapeRequestSchema, type ScrapeRequest } from "../models/scrape-request.js";
-import { scrapeResponseSchema, type ScrapeResponse } from "../models/scrape-response.js";
-import { scrape402Error1Schema, type Scrape402Error1 } from "../models/scrape402-error1.js";
-import { scrape402Error21Schema, type Scrape402Error21 } from "../models/scrape402-error21.js";
-import { scrape429Error1Schema, type Scrape429Error1 } from "../models/scrape429-error1.js";
-import { scrape429Error21Schema, type Scrape429Error21 } from "../models/scrape429-error21.js";
-import { scrape500Error1Schema, type Scrape500Error1 } from "../models/scrape500-error1.js";
-import { scrape500Error21Schema, type Scrape500Error21 } from "../models/scrape500-error21.js";
+  scrapeInteract502ErrorInteractWithScrapeBrowserSessionSchema,
+  type ScrapeInteract502ErrorInteractWithScrapeBrowserSession,
+} from "../models/scrape-interact502-error-interact-with-scrape-browser-session.js";
+import { scrapeRequestInternalSchema, type ScrapeRequest } from "../models/scrape-request.js";
+import { scrapeResponseInternalSchema, type ScrapeResponse } from "../models/scrape-response.js";
+import {
+  scrape402ErrorGetScrapeStatusModelSchema,
+  type Scrape402ErrorGetScrapeStatusModel,
+} from "../models/scrape402-error-get-scrape-status-model.js";
+import {
+  scrape402ErrorScrapeAndExtractFromUrlSchema,
+  type Scrape402ErrorScrapeAndExtractFromUrl,
+} from "../models/scrape402-error-scrape-and-extract-from-url.js";
+import {
+  scrape429ErrorGetScrapeStatusModelSchema,
+  type Scrape429ErrorGetScrapeStatusModel,
+} from "../models/scrape429-error-get-scrape-status-model.js";
+import {
+  scrape429ErrorScrapeAndExtractFromUrlSchema,
+  type Scrape429ErrorScrapeAndExtractFromUrl,
+} from "../models/scrape429-error-scrape-and-extract-from-url.js";
+import {
+  scrape500ErrorGetScrapeStatusModelSchema,
+  type Scrape500ErrorGetScrapeStatusModel,
+} from "../models/scrape500-error-get-scrape-status-model.js";
+import {
+  scrape500ErrorScrapeAndExtractFromUrlSchema,
+  type Scrape500ErrorScrapeAndExtractFromUrl,
+} from "../models/scrape500-error-scrape-and-extract-from-url.js";
 import { successResponseSchema, type SuccessResponse } from "../models/success-response.js";
 import type { Servers } from "../servers.js";
 
@@ -198,7 +241,7 @@ export class Scraping {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: batchScrapeStatusResponseObjSchema },
+        success: { kind: "json", schema: batchScrapeStatusResponseObjInternalSchema },
         errorFactory: Scraping.GetBatchScrapeStatusError,
       },
       options,
@@ -232,7 +275,7 @@ export class Scraping {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: scrapeResponseSchema },
+        success: { kind: "json", schema: scrapeResponseInternalSchema },
         errorFactory: Scraping.GetScrapeStatusError,
       },
       options,
@@ -263,7 +306,7 @@ export class Scraping {
         pathParams: [{ name: "jobId", value: request.jobId, schema: s.string() }],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: scrapeInteractRequestSchema },
+        body: { kind: "json", value: request.body, schema: scrapeInteractRequestInternalSchema },
       },
       {
         success: { kind: "json", schema: scrapeInteractResponseSchema },
@@ -305,14 +348,14 @@ export class Scraping {
               kind: "json",
               name: "options",
               value: request.options,
-              schema: s.optional(s.lazy(() => parseOptionsSchema)),
+              schema: s.optional(s.lazy(() => parseOptionsInternalSchema)),
               contentType: "application/json",
             },
           ],
         },
       },
       {
-        success: { kind: "json", schema: scrapeResponseSchema },
+        success: { kind: "json", schema: scrapeResponseInternalSchema },
         errorFactory: Scraping.ParseFileError,
       },
       options,
@@ -343,10 +386,10 @@ export class Scraping {
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: scrapeRequestSchema },
+        body: { kind: "json", value: request.body, schema: scrapeRequestInternalSchema },
       },
       {
-        success: { kind: "json", schema: scrapeResponseSchema },
+        success: { kind: "json", schema: scrapeResponseInternalSchema },
         errorFactory: Scraping.ScrapeAndExtractFromUrlError,
       },
       options,
@@ -377,10 +420,10 @@ export class Scraping {
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: batchScrapeRequestSchema },
+        body: { kind: "json", value: request.body, schema: batchScrapeRequestInternalSchema },
       },
       {
-        success: { kind: "json", schema: batchScrapeResponseObjSchema },
+        success: { kind: "json", schema: batchScrapeResponseObjInternalSchema },
         errorFactory: Scraping.ScrapeAndExtractFromUrlsError,
       },
       options,
@@ -429,14 +472,22 @@ export namespace Scraping {
   };
 
   export class CancelBatchScrapeError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<"batchScrape404Error1", BatchScrape404Error1>
-      | Declared<"batchScrape500Error1", BatchScrape500Error1>
-    >;
+    declare readonly payload:
+      | Declared<"batchScrape404ErrorCancelBatchScrape", BatchScrape404ErrorCancelBatchScrape>
+      | Declared<"batchScrape500ErrorModel", BatchScrape500ErrorModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<CancelBatchScrapeError> = [
-      { on: 404, kind: "batchScrape404Error1", decode: { kind: "json", schema: batchScrape404Error1Schema } },
-      { on: 500, kind: "batchScrape500Error1", decode: { kind: "json", schema: batchScrape500Error1Schema } },
+      {
+        on: 404,
+        kind: "batchScrape404ErrorCancelBatchScrape",
+        decode: { kind: "json", schema: batchScrape404ErrorCancelBatchScrapeSchema },
+      },
+      {
+        on: 500,
+        kind: "batchScrape500ErrorModel",
+        decode: { kind: "json", schema: batchScrape500ErrorModelSchema },
+      },
     ];
   }
 
@@ -446,27 +497,36 @@ export namespace Scraping {
   };
 
   export class GetBatchScrapeErrorsError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<"batchScrapeErrors402Error1", BatchScrapeErrors402Error1>
-      | Declared<"batchScrapeErrors429Error1", BatchScrapeErrors429Error1>
-      | Declared<"batchScrapeErrors500Error1", BatchScrapeErrors500Error1>
-    >;
+    declare readonly payload:
+      | Declared<
+          "batchScrapeErrors402ErrorGetBatchScrapeErrors",
+          BatchScrapeErrors402ErrorGetBatchScrapeErrors
+        >
+      | Declared<
+          "batchScrapeErrors429ErrorGetBatchScrapeErrors",
+          BatchScrapeErrors429ErrorGetBatchScrapeErrors
+        >
+      | Declared<
+          "batchScrapeErrors500ErrorGetBatchScrapeErrors",
+          BatchScrapeErrors500ErrorGetBatchScrapeErrors
+        >
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<GetBatchScrapeErrorsError> = [
       {
         on: 402,
-        kind: "batchScrapeErrors402Error1",
-        decode: { kind: "json", schema: batchScrapeErrors402Error1Schema },
+        kind: "batchScrapeErrors402ErrorGetBatchScrapeErrors",
+        decode: { kind: "json", schema: batchScrapeErrors402ErrorGetBatchScrapeErrorsSchema },
       },
       {
         on: 429,
-        kind: "batchScrapeErrors429Error1",
-        decode: { kind: "json", schema: batchScrapeErrors429Error1Schema },
+        kind: "batchScrapeErrors429ErrorGetBatchScrapeErrors",
+        decode: { kind: "json", schema: batchScrapeErrors429ErrorGetBatchScrapeErrorsSchema },
       },
       {
         on: 500,
-        kind: "batchScrapeErrors500Error1",
-        decode: { kind: "json", schema: batchScrapeErrors500Error1Schema },
+        kind: "batchScrapeErrors500ErrorGetBatchScrapeErrors",
+        decode: { kind: "json", schema: batchScrapeErrors500ErrorGetBatchScrapeErrorsSchema },
       },
     ];
   }
@@ -477,16 +537,28 @@ export namespace Scraping {
   };
 
   export class GetBatchScrapeStatusError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<"batchScrape402Error1", BatchScrape402Error1>
-      | Declared<"batchScrape429Error1", BatchScrape429Error1>
-      | Declared<"batchScrape500Error1", BatchScrape500Error1>
-    >;
+    declare readonly payload:
+      | Declared<"batchScrape402ErrorModel", BatchScrape402ErrorModel>
+      | Declared<"batchScrape429ErrorModel", BatchScrape429ErrorModel>
+      | Declared<"batchScrape500ErrorModel", BatchScrape500ErrorModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<GetBatchScrapeStatusError> = [
-      { on: 402, kind: "batchScrape402Error1", decode: { kind: "json", schema: batchScrape402Error1Schema } },
-      { on: 429, kind: "batchScrape429Error1", decode: { kind: "json", schema: batchScrape429Error1Schema } },
-      { on: 500, kind: "batchScrape500Error1", decode: { kind: "json", schema: batchScrape500Error1Schema } },
+      {
+        on: 402,
+        kind: "batchScrape402ErrorModel",
+        decode: { kind: "json", schema: batchScrape402ErrorModelSchema },
+      },
+      {
+        on: 429,
+        kind: "batchScrape429ErrorModel",
+        decode: { kind: "json", schema: batchScrape429ErrorModelSchema },
+      },
+      {
+        on: 500,
+        kind: "batchScrape500ErrorModel",
+        decode: { kind: "json", schema: batchScrape500ErrorModelSchema },
+      },
     ];
   }
 
@@ -496,16 +568,28 @@ export namespace Scraping {
   };
 
   export class GetScrapeStatusError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<"scrape402Error21", Scrape402Error21>
-      | Declared<"scrape429Error21", Scrape429Error21>
-      | Declared<"scrape500Error21", Scrape500Error21>
-    >;
+    declare readonly payload:
+      | Declared<"scrape402ErrorGetScrapeStatusModel", Scrape402ErrorGetScrapeStatusModel>
+      | Declared<"scrape429ErrorGetScrapeStatusModel", Scrape429ErrorGetScrapeStatusModel>
+      | Declared<"scrape500ErrorGetScrapeStatusModel", Scrape500ErrorGetScrapeStatusModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<GetScrapeStatusError> = [
-      { on: 402, kind: "scrape402Error21", decode: { kind: "json", schema: scrape402Error21Schema } },
-      { on: 429, kind: "scrape429Error21", decode: { kind: "json", schema: scrape429Error21Schema } },
-      { on: 500, kind: "scrape500Error21", decode: { kind: "json", schema: scrape500Error21Schema } },
+      {
+        on: 402,
+        kind: "scrape402ErrorGetScrapeStatusModel",
+        decode: { kind: "json", schema: scrape402ErrorGetScrapeStatusModelSchema },
+      },
+      {
+        on: 429,
+        kind: "scrape429ErrorGetScrapeStatusModel",
+        decode: { kind: "json", schema: scrape429ErrorGetScrapeStatusModelSchema },
+      },
+      {
+        on: 500,
+        kind: "scrape500ErrorGetScrapeStatusModel",
+        decode: { kind: "json", schema: scrape500ErrorGetScrapeStatusModelSchema },
+      },
     ];
   }
 
@@ -516,57 +600,75 @@ export namespace Scraping {
   };
 
   export class InteractWithScrapeBrowserSessionError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<"scrapeInteract400Error1", ScrapeInteract400Error1>
-      | Declared<"scrapeInteract402Error1", ScrapeInteract402Error1>
-      | Declared<"scrapeInteract403Error1", ScrapeInteract403Error1>
-      | Declared<"scrapeInteract404Error1", ScrapeInteract404Error1>
-      | Declared<"scrapeInteract409Error1", ScrapeInteract409Error1>
-      | Declared<"scrapeInteract410Error1", ScrapeInteract410Error1>
-      | Declared<"scrapeInteract429Error1", ScrapeInteract429Error1>
-      | Declared<"scrapeInteract502Error1", ScrapeInteract502Error1>
-    >;
+    declare readonly payload:
+      | Declared<
+          "scrapeInteract400ErrorInteractWithScrapeBrowserSession",
+          ScrapeInteract400ErrorInteractWithScrapeBrowserSession
+        >
+      | Declared<
+          "scrapeInteract402ErrorInteractWithScrapeBrowserSession",
+          ScrapeInteract402ErrorInteractWithScrapeBrowserSession
+        >
+      | Declared<"scrapeInteract403ErrorModel", ScrapeInteract403ErrorModel>
+      | Declared<"scrapeInteract404ErrorModel", ScrapeInteract404ErrorModel>
+      | Declared<
+          "scrapeInteract409ErrorInteractWithScrapeBrowserSession",
+          ScrapeInteract409ErrorInteractWithScrapeBrowserSession
+        >
+      | Declared<
+          "scrapeInteract410ErrorInteractWithScrapeBrowserSession",
+          ScrapeInteract410ErrorInteractWithScrapeBrowserSession
+        >
+      | Declared<
+          "scrapeInteract429ErrorInteractWithScrapeBrowserSession",
+          ScrapeInteract429ErrorInteractWithScrapeBrowserSession
+        >
+      | Declared<
+          "scrapeInteract502ErrorInteractWithScrapeBrowserSession",
+          ScrapeInteract502ErrorInteractWithScrapeBrowserSession
+        >
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<InteractWithScrapeBrowserSessionError> = [
       {
         on: 400,
-        kind: "scrapeInteract400Error1",
-        decode: { kind: "json", schema: scrapeInteract400Error1Schema },
+        kind: "scrapeInteract400ErrorInteractWithScrapeBrowserSession",
+        decode: { kind: "json", schema: scrapeInteract400ErrorInteractWithScrapeBrowserSessionSchema },
       },
       {
         on: 402,
-        kind: "scrapeInteract402Error1",
-        decode: { kind: "json", schema: scrapeInteract402Error1Schema },
+        kind: "scrapeInteract402ErrorInteractWithScrapeBrowserSession",
+        decode: { kind: "json", schema: scrapeInteract402ErrorInteractWithScrapeBrowserSessionSchema },
       },
       {
         on: 403,
-        kind: "scrapeInteract403Error1",
-        decode: { kind: "json", schema: scrapeInteract403Error1Schema },
+        kind: "scrapeInteract403ErrorModel",
+        decode: { kind: "json", schema: scrapeInteract403ErrorModelSchema },
       },
       {
         on: 404,
-        kind: "scrapeInteract404Error1",
-        decode: { kind: "json", schema: scrapeInteract404Error1Schema },
+        kind: "scrapeInteract404ErrorModel",
+        decode: { kind: "json", schema: scrapeInteract404ErrorModelSchema },
       },
       {
         on: 409,
-        kind: "scrapeInteract409Error1",
-        decode: { kind: "json", schema: scrapeInteract409Error1Schema },
+        kind: "scrapeInteract409ErrorInteractWithScrapeBrowserSession",
+        decode: { kind: "json", schema: scrapeInteract409ErrorInteractWithScrapeBrowserSessionSchema },
       },
       {
         on: 410,
-        kind: "scrapeInteract410Error1",
-        decode: { kind: "json", schema: scrapeInteract410Error1Schema },
+        kind: "scrapeInteract410ErrorInteractWithScrapeBrowserSession",
+        decode: { kind: "json", schema: scrapeInteract410ErrorInteractWithScrapeBrowserSessionSchema },
       },
       {
         on: 429,
-        kind: "scrapeInteract429Error1",
-        decode: { kind: "json", schema: scrapeInteract429Error1Schema },
+        kind: "scrapeInteract429ErrorInteractWithScrapeBrowserSession",
+        decode: { kind: "json", schema: scrapeInteract429ErrorInteractWithScrapeBrowserSessionSchema },
       },
       {
         on: 502,
-        kind: "scrapeInteract502Error1",
-        decode: { kind: "json", schema: scrapeInteract502Error1Schema },
+        kind: "scrapeInteract502ErrorInteractWithScrapeBrowserSession",
+        decode: { kind: "json", schema: scrapeInteract502ErrorInteractWithScrapeBrowserSessionSchema },
       },
     ];
   }
@@ -582,18 +684,34 @@ export namespace Scraping {
   };
 
   export class ParseFileError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<"parse400Error1", Parse400Error1>
-      | Declared<"parse402Error1", Parse402Error1>
-      | Declared<"parse429Error1", Parse429Error1>
-      | Declared<"parse500Error1", Parse500Error1>
-    >;
+    declare readonly payload:
+      | Declared<"parse400ErrorParseFile", Parse400ErrorParseFile>
+      | Declared<"parse402ErrorParseFile", Parse402ErrorParseFile>
+      | Declared<"parse429ErrorParseFile", Parse429ErrorParseFile>
+      | Declared<"parse500ErrorParseFile", Parse500ErrorParseFile>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<ParseFileError> = [
-      { on: 400, kind: "parse400Error1", decode: { kind: "json", schema: parse400Error1Schema } },
-      { on: 402, kind: "parse402Error1", decode: { kind: "json", schema: parse402Error1Schema } },
-      { on: 429, kind: "parse429Error1", decode: { kind: "json", schema: parse429Error1Schema } },
-      { on: 500, kind: "parse500Error1", decode: { kind: "json", schema: parse500Error1Schema } },
+      {
+        on: 400,
+        kind: "parse400ErrorParseFile",
+        decode: { kind: "json", schema: parse400ErrorParseFileSchema },
+      },
+      {
+        on: 402,
+        kind: "parse402ErrorParseFile",
+        decode: { kind: "json", schema: parse402ErrorParseFileSchema },
+      },
+      {
+        on: 429,
+        kind: "parse429ErrorParseFile",
+        decode: { kind: "json", schema: parse429ErrorParseFileSchema },
+      },
+      {
+        on: 500,
+        kind: "parse500ErrorParseFile",
+        decode: { kind: "json", schema: parse500ErrorParseFileSchema },
+      },
     ];
   }
 
@@ -602,16 +720,28 @@ export namespace Scraping {
   };
 
   export class ScrapeAndExtractFromUrlError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<"scrape402Error1", Scrape402Error1>
-      | Declared<"scrape429Error1", Scrape429Error1>
-      | Declared<"scrape500Error1", Scrape500Error1>
-    >;
+    declare readonly payload:
+      | Declared<"scrape402ErrorScrapeAndExtractFromUrl", Scrape402ErrorScrapeAndExtractFromUrl>
+      | Declared<"scrape429ErrorScrapeAndExtractFromUrl", Scrape429ErrorScrapeAndExtractFromUrl>
+      | Declared<"scrape500ErrorScrapeAndExtractFromUrl", Scrape500ErrorScrapeAndExtractFromUrl>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<ScrapeAndExtractFromUrlError> = [
-      { on: 402, kind: "scrape402Error1", decode: { kind: "json", schema: scrape402Error1Schema } },
-      { on: 429, kind: "scrape429Error1", decode: { kind: "json", schema: scrape429Error1Schema } },
-      { on: 500, kind: "scrape500Error1", decode: { kind: "json", schema: scrape500Error1Schema } },
+      {
+        on: 402,
+        kind: "scrape402ErrorScrapeAndExtractFromUrl",
+        decode: { kind: "json", schema: scrape402ErrorScrapeAndExtractFromUrlSchema },
+      },
+      {
+        on: 429,
+        kind: "scrape429ErrorScrapeAndExtractFromUrl",
+        decode: { kind: "json", schema: scrape429ErrorScrapeAndExtractFromUrlSchema },
+      },
+      {
+        on: 500,
+        kind: "scrape500ErrorScrapeAndExtractFromUrl",
+        decode: { kind: "json", schema: scrape500ErrorScrapeAndExtractFromUrlSchema },
+      },
     ];
   }
 
@@ -620,16 +750,28 @@ export namespace Scraping {
   };
 
   export class ScrapeAndExtractFromUrlsError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<"batchScrape402Error1", BatchScrape402Error1>
-      | Declared<"batchScrape429Error1", BatchScrape429Error1>
-      | Declared<"batchScrape500Error1", BatchScrape500Error1>
-    >;
+    declare readonly payload:
+      | Declared<"batchScrape402ErrorModel", BatchScrape402ErrorModel>
+      | Declared<"batchScrape429ErrorModel", BatchScrape429ErrorModel>
+      | Declared<"batchScrape500ErrorModel", BatchScrape500ErrorModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<ScrapeAndExtractFromUrlsError> = [
-      { on: 402, kind: "batchScrape402Error1", decode: { kind: "json", schema: batchScrape402Error1Schema } },
-      { on: 429, kind: "batchScrape429Error1", decode: { kind: "json", schema: batchScrape429Error1Schema } },
-      { on: 500, kind: "batchScrape500Error1", decode: { kind: "json", schema: batchScrape500Error1Schema } },
+      {
+        on: 402,
+        kind: "batchScrape402ErrorModel",
+        decode: { kind: "json", schema: batchScrape402ErrorModelSchema },
+      },
+      {
+        on: 429,
+        kind: "batchScrape429ErrorModel",
+        decode: { kind: "json", schema: batchScrape429ErrorModelSchema },
+      },
+      {
+        on: 500,
+        kind: "batchScrape500ErrorModel",
+        decode: { kind: "json", schema: batchScrape500ErrorModelSchema },
+      },
     ];
   }
 
@@ -639,21 +781,21 @@ export namespace Scraping {
   };
 
   export class StopInteractiveScrapeBrowserSessionError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<"scrapeInteract403Error1", ScrapeInteract403Error1>
-      | Declared<"scrapeInteract404Error1", ScrapeInteract404Error1>
-    >;
+    declare readonly payload:
+      | Declared<"scrapeInteract403ErrorModel", ScrapeInteract403ErrorModel>
+      | Declared<"scrapeInteract404ErrorModel", ScrapeInteract404ErrorModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<StopInteractiveScrapeBrowserSessionError> = [
       {
         on: 403,
-        kind: "scrapeInteract403Error1",
-        decode: { kind: "json", schema: scrapeInteract403Error1Schema },
+        kind: "scrapeInteract403ErrorModel",
+        decode: { kind: "json", schema: scrapeInteract403ErrorModelSchema },
       },
       {
         on: 404,
-        kind: "scrapeInteract404Error1",
-        decode: { kind: "json", schema: scrapeInteract404Error1Schema },
+        kind: "scrapeInteract404ErrorModel",
+        decode: { kind: "json", schema: scrapeInteract404ErrorModelSchema },
       },
     ];
   }

@@ -15,7 +15,7 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `BatchScrapeResponse`
 - **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Scraping.CancelBatchScrapeError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"batchScrape404Error1"` [404] `BatchScrape404Error1` · `"batchScrape500Error1"` [500] `BatchScrape500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"batchScrape404ErrorCancelBatchScrape"` [404] `BatchScrape404ErrorCancelBatchScrape` · `"batchScrape500ErrorModel"` [500] `BatchScrape500ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Scraping.CancelBatchScrapeRequest` (1):
 
@@ -26,8 +26,8 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `BatchScrapeResponse` | `batchScrapeResponseSchema` | `src/models/batch-scrape-response.ts` |
-| `BatchScrape404Error1` | `batchScrape404Error1Schema` | `src/models/batch-scrape404-error1.ts` |
-| `BatchScrape500Error1` | `batchScrape500Error1Schema` | `src/models/batch-scrape500-error1.ts` |
+| `BatchScrape404ErrorCancelBatchScrape` | `batchScrape404ErrorCancelBatchScrapeSchema` | `src/models/batch-scrape404-error-cancel-batch-scrape.ts` |
+| `BatchScrape500ErrorModel` | `batchScrape500ErrorModelSchema` | `src/models/batch-scrape500-error-model.ts` |
 
 ### getBatchScrapeErrors
 
@@ -37,7 +37,7 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `CrawlErrorsResponseObj`
 - **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Scraping.GetBatchScrapeErrorsError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"batchScrapeErrors402Error1"` [402] `BatchScrapeErrors402Error1` · `"batchScrapeErrors429Error1"` [429] `BatchScrapeErrors429Error1` · `"batchScrapeErrors500Error1"` [500] `BatchScrapeErrors500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"batchScrapeErrors402ErrorGetBatchScrapeErrors"` [402] `BatchScrapeErrors402ErrorGetBatchScrapeErrors` · `"batchScrapeErrors429ErrorGetBatchScrapeErrors"` [429] `BatchScrapeErrors429ErrorGetBatchScrapeErrors` · `"batchScrapeErrors500ErrorGetBatchScrapeErrors"` [500] `BatchScrapeErrors500ErrorGetBatchScrapeErrors` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Scraping.GetBatchScrapeErrorsRequest` (1):
 
@@ -48,9 +48,9 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `CrawlErrorsResponseObj` | `crawlErrorsResponseObjSchema` | `src/models/crawl-errors-response-obj.ts` |
-| `BatchScrapeErrors402Error1` | `batchScrapeErrors402Error1Schema` | `src/models/batch-scrape-errors402-error1.ts` |
-| `BatchScrapeErrors429Error1` | `batchScrapeErrors429Error1Schema` | `src/models/batch-scrape-errors429-error1.ts` |
-| `BatchScrapeErrors500Error1` | `batchScrapeErrors500Error1Schema` | `src/models/batch-scrape-errors500-error1.ts` |
+| `BatchScrapeErrors402ErrorGetBatchScrapeErrors` | `batchScrapeErrors402ErrorGetBatchScrapeErrorsSchema` | `src/models/batch-scrape-errors402-error-get-batch-scrape-errors.ts` |
+| `BatchScrapeErrors429ErrorGetBatchScrapeErrors` | `batchScrapeErrors429ErrorGetBatchScrapeErrorsSchema` | `src/models/batch-scrape-errors429-error-get-batch-scrape-errors.ts` |
+| `BatchScrapeErrors500ErrorGetBatchScrapeErrors` | `batchScrapeErrors500ErrorGetBatchScrapeErrorsSchema` | `src/models/batch-scrape-errors500-error-get-batch-scrape-errors.ts` |
 
 ### getBatchScrapeStatus
 
@@ -60,7 +60,7 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `BatchScrapeStatusResponseObj`
 - **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Scraping.GetBatchScrapeStatusError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"batchScrape402Error1"` [402] `BatchScrape402Error1` · `"batchScrape429Error1"` [429] `BatchScrape429Error1` · `"batchScrape500Error1"` [500] `BatchScrape500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"batchScrape402ErrorModel"` [402] `BatchScrape402ErrorModel` · `"batchScrape429ErrorModel"` [429] `BatchScrape429ErrorModel` · `"batchScrape500ErrorModel"` [500] `BatchScrape500ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Scraping.GetBatchScrapeStatusRequest` (1):
 
@@ -71,9 +71,9 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `BatchScrapeStatusResponseObj` | `batchScrapeStatusResponseObjSchema` | `src/models/batch-scrape-status-response-obj.ts` |
-| `BatchScrape402Error1` | `batchScrape402Error1Schema` | `src/models/batch-scrape402-error1.ts` |
-| `BatchScrape429Error1` | `batchScrape429Error1Schema` | `src/models/batch-scrape429-error1.ts` |
-| `BatchScrape500Error1` | `batchScrape500Error1Schema` | `src/models/batch-scrape500-error1.ts` |
+| `BatchScrape402ErrorModel` | `batchScrape402ErrorModelSchema` | `src/models/batch-scrape402-error-model.ts` |
+| `BatchScrape429ErrorModel` | `batchScrape429ErrorModelSchema` | `src/models/batch-scrape429-error-model.ts` |
+| `BatchScrape500ErrorModel` | `batchScrape500ErrorModelSchema` | `src/models/batch-scrape500-error-model.ts` |
 
 ### getScrapeStatus
 
@@ -83,7 +83,7 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `ScrapeResponse`
 - **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Scraping.GetScrapeStatusError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"scrape402Error21"` [402] `Scrape402Error21` · `"scrape429Error21"` [429] `Scrape429Error21` · `"scrape500Error21"` [500] `Scrape500Error21` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"scrape402ErrorGetScrapeStatusModel"` [402] `Scrape402ErrorGetScrapeStatusModel` · `"scrape429ErrorGetScrapeStatusModel"` [429] `Scrape429ErrorGetScrapeStatusModel` · `"scrape500ErrorGetScrapeStatusModel"` [500] `Scrape500ErrorGetScrapeStatusModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Scraping.GetScrapeStatusRequest` (1):
 
@@ -94,9 +94,9 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `ScrapeResponse` | `scrapeResponseSchema` | `src/models/scrape-response.ts` |
-| `Scrape402Error21` | `scrape402Error21Schema` | `src/models/scrape402-error21.ts` |
-| `Scrape429Error21` | `scrape429Error21Schema` | `src/models/scrape429-error21.ts` |
-| `Scrape500Error21` | `scrape500Error21Schema` | `src/models/scrape500-error21.ts` |
+| `Scrape402ErrorGetScrapeStatusModel` | `scrape402ErrorGetScrapeStatusModelSchema` | `src/models/scrape402-error-get-scrape-status-model.ts` |
+| `Scrape429ErrorGetScrapeStatusModel` | `scrape429ErrorGetScrapeStatusModelSchema` | `src/models/scrape429-error-get-scrape-status-model.ts` |
+| `Scrape500ErrorGetScrapeStatusModel` | `scrape500ErrorGetScrapeStatusModelSchema` | `src/models/scrape500-error-get-scrape-status-model.ts` |
 
 ### interactWithScrapeBrowserSession
 
@@ -107,7 +107,7 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ScrapeInteractResponse`
 - **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Scraping.InteractWithScrapeBrowserSessionError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"scrapeInteract400Error1"` [400] `ScrapeInteract400Error1` · `"scrapeInteract402Error1"` [402] `ScrapeInteract402Error1` · `"scrapeInteract403Error1"` [403] `ScrapeInteract403Error1` · `"scrapeInteract404Error1"` [404] `ScrapeInteract404Error1` · `"scrapeInteract409Error1"` [409] `ScrapeInteract409Error1` · `"scrapeInteract410Error1"` [410] `ScrapeInteract410Error1` · `"scrapeInteract429Error1"` [429] `ScrapeInteract429Error1` · `"scrapeInteract502Error1"` [502] `ScrapeInteract502Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"scrapeInteract400ErrorInteractWithScrapeBrowserSession"` [400] `ScrapeInteract400ErrorInteractWithScrapeBrowserSession` · `"scrapeInteract402ErrorInteractWithScrapeBrowserSession"` [402] `ScrapeInteract402ErrorInteractWithScrapeBrowserSession` · `"scrapeInteract403ErrorModel"` [403] `ScrapeInteract403ErrorModel` · `"scrapeInteract404ErrorModel"` [404] `ScrapeInteract404ErrorModel` · `"scrapeInteract409ErrorInteractWithScrapeBrowserSession"` [409] `ScrapeInteract409ErrorInteractWithScrapeBrowserSession` · `"scrapeInteract410ErrorInteractWithScrapeBrowserSession"` [410] `ScrapeInteract410ErrorInteractWithScrapeBrowserSession` · `"scrapeInteract429ErrorInteractWithScrapeBrowserSession"` [429] `ScrapeInteract429ErrorInteractWithScrapeBrowserSession` · `"scrapeInteract502ErrorInteractWithScrapeBrowserSession"` [502] `ScrapeInteract502ErrorInteractWithScrapeBrowserSession` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Scraping.InteractWithScrapeBrowserSessionRequest` (2):
 
@@ -120,14 +120,14 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 | --- | --- | --- |
 | `ScrapeInteractRequest` | `scrapeInteractRequestSchema` | `src/models/scrape-interact-request.ts` |
 | `ScrapeInteractResponse` | `scrapeInteractResponseSchema` | `src/models/scrape-interact-response.ts` |
-| `ScrapeInteract400Error1` | `scrapeInteract400Error1Schema` | `src/models/scrape-interact400-error1.ts` |
-| `ScrapeInteract402Error1` | `scrapeInteract402Error1Schema` | `src/models/scrape-interact402-error1.ts` |
-| `ScrapeInteract403Error1` | `scrapeInteract403Error1Schema` | `src/models/scrape-interact403-error1.ts` |
-| `ScrapeInteract404Error1` | `scrapeInteract404Error1Schema` | `src/models/scrape-interact404-error1.ts` |
-| `ScrapeInteract409Error1` | `scrapeInteract409Error1Schema` | `src/models/scrape-interact409-error1.ts` |
-| `ScrapeInteract410Error1` | `scrapeInteract410Error1Schema` | `src/models/scrape-interact410-error1.ts` |
-| `ScrapeInteract429Error1` | `scrapeInteract429Error1Schema` | `src/models/scrape-interact429-error1.ts` |
-| `ScrapeInteract502Error1` | `scrapeInteract502Error1Schema` | `src/models/scrape-interact502-error1.ts` |
+| `ScrapeInteract400ErrorInteractWithScrapeBrowserSession` | `scrapeInteract400ErrorInteractWithScrapeBrowserSessionSchema` | `src/models/scrape-interact400-error-interact-with-scrape-browser-session.ts` |
+| `ScrapeInteract402ErrorInteractWithScrapeBrowserSession` | `scrapeInteract402ErrorInteractWithScrapeBrowserSessionSchema` | `src/models/scrape-interact402-error-interact-with-scrape-browser-session.ts` |
+| `ScrapeInteract403ErrorModel` | `scrapeInteract403ErrorModelSchema` | `src/models/scrape-interact403-error-model.ts` |
+| `ScrapeInteract404ErrorModel` | `scrapeInteract404ErrorModelSchema` | `src/models/scrape-interact404-error-model.ts` |
+| `ScrapeInteract409ErrorInteractWithScrapeBrowserSession` | `scrapeInteract409ErrorInteractWithScrapeBrowserSessionSchema` | `src/models/scrape-interact409-error-interact-with-scrape-browser-session.ts` |
+| `ScrapeInteract410ErrorInteractWithScrapeBrowserSession` | `scrapeInteract410ErrorInteractWithScrapeBrowserSessionSchema` | `src/models/scrape-interact410-error-interact-with-scrape-browser-session.ts` |
+| `ScrapeInteract429ErrorInteractWithScrapeBrowserSession` | `scrapeInteract429ErrorInteractWithScrapeBrowserSessionSchema` | `src/models/scrape-interact429-error-interact-with-scrape-browser-session.ts` |
+| `ScrapeInteract502ErrorInteractWithScrapeBrowserSession` | `scrapeInteract502ErrorInteractWithScrapeBrowserSessionSchema` | `src/models/scrape-interact502-error-interact-with-scrape-browser-session.ts` |
 
 ### parseFile
 
@@ -138,7 +138,7 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ScrapeResponse`
 - **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Scraping.ParseFileError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"parse400Error1"` [400] `Parse400Error1` · `"parse402Error1"` [402] `Parse402Error1` · `"parse429Error1"` [429] `Parse429Error1` · `"parse500Error1"` [500] `Parse500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"parse400ErrorParseFile"` [400] `Parse400ErrorParseFile` · `"parse402ErrorParseFile"` [402] `Parse402ErrorParseFile` · `"parse429ErrorParseFile"` [429] `Parse429ErrorParseFile` · `"parse500ErrorParseFile"` [500] `Parse500ErrorParseFile` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Scraping.ParseFileRequest` (2):
 
@@ -151,10 +151,10 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 | --- | --- | --- |
 | `ParseOptions` | `parseOptionsSchema` | `src/models/parse-options.ts` |
 | `ScrapeResponse` | `scrapeResponseSchema` | `src/models/scrape-response.ts` |
-| `Parse400Error1` | `parse400Error1Schema` | `src/models/parse400-error1.ts` |
-| `Parse402Error1` | `parse402Error1Schema` | `src/models/parse402-error1.ts` |
-| `Parse429Error1` | `parse429Error1Schema` | `src/models/parse429-error1.ts` |
-| `Parse500Error1` | `parse500Error1Schema` | `src/models/parse500-error1.ts` |
+| `Parse400ErrorParseFile` | `parse400ErrorParseFileSchema` | `src/models/parse400-error-parse-file.ts` |
+| `Parse402ErrorParseFile` | `parse402ErrorParseFileSchema` | `src/models/parse402-error-parse-file.ts` |
+| `Parse429ErrorParseFile` | `parse429ErrorParseFileSchema` | `src/models/parse429-error-parse-file.ts` |
+| `Parse500ErrorParseFile` | `parse500ErrorParseFileSchema` | `src/models/parse500-error-parse-file.ts` |
 
 ### scrapeAndExtractFromUrl
 
@@ -165,7 +165,7 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ScrapeResponse`
 - **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Scraping.ScrapeAndExtractFromUrlError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"scrape402Error1"` [402] `Scrape402Error1` · `"scrape429Error1"` [429] `Scrape429Error1` · `"scrape500Error1"` [500] `Scrape500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"scrape402ErrorScrapeAndExtractFromUrl"` [402] `Scrape402ErrorScrapeAndExtractFromUrl` · `"scrape429ErrorScrapeAndExtractFromUrl"` [429] `Scrape429ErrorScrapeAndExtractFromUrl` · `"scrape500ErrorScrapeAndExtractFromUrl"` [500] `Scrape500ErrorScrapeAndExtractFromUrl` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Scraping.ScrapeAndExtractFromUrlRequest` (1):
 
@@ -177,9 +177,9 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 | --- | --- | --- |
 | `ScrapeRequest` | `scrapeRequestSchema` | `src/models/scrape-request.ts` |
 | `ScrapeResponse` | `scrapeResponseSchema` | `src/models/scrape-response.ts` |
-| `Scrape402Error1` | `scrape402Error1Schema` | `src/models/scrape402-error1.ts` |
-| `Scrape429Error1` | `scrape429Error1Schema` | `src/models/scrape429-error1.ts` |
-| `Scrape500Error1` | `scrape500Error1Schema` | `src/models/scrape500-error1.ts` |
+| `Scrape402ErrorScrapeAndExtractFromUrl` | `scrape402ErrorScrapeAndExtractFromUrlSchema` | `src/models/scrape402-error-scrape-and-extract-from-url.ts` |
+| `Scrape429ErrorScrapeAndExtractFromUrl` | `scrape429ErrorScrapeAndExtractFromUrlSchema` | `src/models/scrape429-error-scrape-and-extract-from-url.ts` |
+| `Scrape500ErrorScrapeAndExtractFromUrl` | `scrape500ErrorScrapeAndExtractFromUrlSchema` | `src/models/scrape500-error-scrape-and-extract-from-url.ts` |
 
 ### scrapeAndExtractFromUrls
 
@@ -190,7 +190,7 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `BatchScrapeResponseObj`
 - **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Scraping.ScrapeAndExtractFromUrlsError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"batchScrape402Error1"` [402] `BatchScrape402Error1` · `"batchScrape429Error1"` [429] `BatchScrape429Error1` · `"batchScrape500Error1"` [500] `BatchScrape500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"batchScrape402ErrorModel"` [402] `BatchScrape402ErrorModel` · `"batchScrape429ErrorModel"` [429] `BatchScrape429ErrorModel` · `"batchScrape500ErrorModel"` [500] `BatchScrape500ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Scraping.ScrapeAndExtractFromUrlsRequest` (1):
 
@@ -202,9 +202,9 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 | --- | --- | --- |
 | `BatchScrapeRequest` | `batchScrapeRequestSchema` | `src/models/batch-scrape-request.ts` |
 | `BatchScrapeResponseObj` | `batchScrapeResponseObjSchema` | `src/models/batch-scrape-response-obj.ts` |
-| `BatchScrape402Error1` | `batchScrape402Error1Schema` | `src/models/batch-scrape402-error1.ts` |
-| `BatchScrape429Error1` | `batchScrape429Error1Schema` | `src/models/batch-scrape429-error1.ts` |
-| `BatchScrape500Error1` | `batchScrape500Error1Schema` | `src/models/batch-scrape500-error1.ts` |
+| `BatchScrape402ErrorModel` | `batchScrape402ErrorModelSchema` | `src/models/batch-scrape402-error-model.ts` |
+| `BatchScrape429ErrorModel` | `batchScrape429ErrorModelSchema` | `src/models/batch-scrape429-error-model.ts` |
+| `BatchScrape500ErrorModel` | `batchScrape500ErrorModelSchema` | `src/models/batch-scrape500-error-model.ts` |
 
 ### stopInteractiveScrapeBrowserSession
 
@@ -215,7 +215,7 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `SuccessResponse`
 - **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Scraping.StopInteractiveScrapeBrowserSessionError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"scrapeInteract403Error1"` [403] `ScrapeInteract403Error1` · `"scrapeInteract404Error1"` [404] `ScrapeInteract404Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"scrapeInteract403ErrorModel"` [403] `ScrapeInteract403ErrorModel` · `"scrapeInteract404ErrorModel"` [404] `ScrapeInteract404ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Scraping.StopInteractiveScrapeBrowserSessionRequest` (1):
 
@@ -226,6 +226,6 @@ Accessor: `client.scraping` · Source: `src/resources/scraping.ts` · 9 operatio
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `SuccessResponse` | `successResponseSchema` | `src/models/success-response.ts` |
-| `ScrapeInteract403Error1` | `scrapeInteract403Error1Schema` | `src/models/scrape-interact403-error1.ts` |
-| `ScrapeInteract404Error1` | `scrapeInteract404Error1Schema` | `src/models/scrape-interact404-error1.ts` |
+| `ScrapeInteract403ErrorModel` | `scrapeInteract403ErrorModelSchema` | `src/models/scrape-interact403-error-model.ts` |
+| `ScrapeInteract404ErrorModel` | `scrapeInteract404ErrorModelSchema` | `src/models/scrape-interact404-error-model.ts` |
 

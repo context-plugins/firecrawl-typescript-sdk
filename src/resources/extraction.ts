@@ -1,18 +1,25 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { extractRequestSchema, type ExtractRequest } from "../models/extract-request.js";
+import { extractRequestInternalSchema, type ExtractRequest } from "../models/extract-request.js";
 import { extractResponseSchema, type ExtractResponse } from "../models/extract-response.js";
 import {
   extractStatusResponseSchema,
   type ExtractStatusResponse,
 } from "../models/extract-status-response.js";
-import { extract400Error1Schema, type Extract400Error1 } from "../models/extract400-error1.js";
-import { extract500Error1Schema, type Extract500Error1 } from "../models/extract500-error1.js";
+import {
+  extract400ErrorExtractDataSchema,
+  type Extract400ErrorExtractData,
+} from "../models/extract400-error-extract-data.js";
+import {
+  extract500ErrorExtractDataSchema,
+  type Extract500ErrorExtractData,
+} from "../models/extract500-error-extract-data.js";
 import type { Servers } from "../servers.js";
 
 export class Extraction {
@@ -50,7 +57,7 @@ export class Extraction {
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: extractRequestSchema },
+        body: { kind: "json", value: request.body, schema: extractRequestInternalSchema },
       },
       {
         success: { kind: "json", schema: extractResponseSchema },
@@ -100,13 +107,22 @@ export namespace Extraction {
   };
 
   export class ExtractDataError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"extract400Error1", Extract400Error1> | Declared<"extract500Error1", Extract500Error1>
-    >;
+    declare readonly payload:
+      | Declared<"extract400ErrorExtractData", Extract400ErrorExtractData>
+      | Declared<"extract500ErrorExtractData", Extract500ErrorExtractData>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<ExtractDataError> = [
-      { on: 400, kind: "extract400Error1", decode: { kind: "json", schema: extract400Error1Schema } },
-      { on: 500, kind: "extract500Error1", decode: { kind: "json", schema: extract500Error1Schema } },
+      {
+        on: 400,
+        kind: "extract400ErrorExtractData",
+        decode: { kind: "json", schema: extract400ErrorExtractDataSchema },
+      },
+      {
+        on: 500,
+        kind: "extract500ErrorExtractData",
+        decode: { kind: "json", schema: extract500ErrorExtractDataSchema },
+      },
     ];
   }
 

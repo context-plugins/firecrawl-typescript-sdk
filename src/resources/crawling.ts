@@ -1,52 +1,80 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { crawlActiveResponseSchema, type CrawlActiveResponse } from "../models/crawl-active-response.js";
-import { crawlActive402Error1Schema, type CrawlActive402Error1 } from "../models/crawl-active402-error1.js";
-import { crawlActive429Error1Schema, type CrawlActive429Error1 } from "../models/crawl-active429-error1.js";
-import { crawlActive500Error1Schema, type CrawlActive500Error1 } from "../models/crawl-active500-error1.js";
+import {
+  crawlActiveResponseInternalSchema,
+  type CrawlActiveResponse,
+} from "../models/crawl-active-response.js";
+import {
+  crawlActive402ErrorGetActiveCrawlsSchema,
+  type CrawlActive402ErrorGetActiveCrawls,
+} from "../models/crawl-active402-error-get-active-crawls.js";
+import {
+  crawlActive429ErrorGetActiveCrawlsSchema,
+  type CrawlActive429ErrorGetActiveCrawls,
+} from "../models/crawl-active429-error-get-active-crawls.js";
+import {
+  crawlActive500ErrorGetActiveCrawlsSchema,
+  type CrawlActive500ErrorGetActiveCrawls,
+} from "../models/crawl-active500-error-get-active-crawls.js";
 import {
   crawlErrorsResponseObjSchema,
   type CrawlErrorsResponseObj,
 } from "../models/crawl-errors-response-obj.js";
-import { crawlErrors402Error1Schema, type CrawlErrors402Error1 } from "../models/crawl-errors402-error1.js";
-import { crawlErrors429Error1Schema, type CrawlErrors429Error1 } from "../models/crawl-errors429-error1.js";
-import { crawlErrors500Error1Schema, type CrawlErrors500Error1 } from "../models/crawl-errors500-error1.js";
 import {
-  crawlParamsPreviewRequestSchema,
+  crawlErrors402ErrorGetCrawlErrorsSchema,
+  type CrawlErrors402ErrorGetCrawlErrors,
+} from "../models/crawl-errors402-error-get-crawl-errors.js";
+import {
+  crawlErrors429ErrorGetCrawlErrorsSchema,
+  type CrawlErrors429ErrorGetCrawlErrors,
+} from "../models/crawl-errors429-error-get-crawl-errors.js";
+import {
+  crawlErrors500ErrorGetCrawlErrorsSchema,
+  type CrawlErrors500ErrorGetCrawlErrors,
+} from "../models/crawl-errors500-error-get-crawl-errors.js";
+import {
+  crawlParamsPreviewRequestInternalSchema,
   type CrawlParamsPreviewRequest,
 } from "../models/crawl-params-preview-request.js";
 import {
-  crawlParamsPreviewResponseSchema,
+  crawlParamsPreviewResponseInternalSchema,
   type CrawlParamsPreviewResponse,
 } from "../models/crawl-params-preview-response.js";
 import {
-  crawlParamsPreview400Error1Schema,
-  type CrawlParamsPreview400Error1,
-} from "../models/crawl-params-preview400-error1.js";
+  crawlParamsPreview400ErrorCrawlParamsPreviewSchema,
+  type CrawlParamsPreview400ErrorCrawlParamsPreview,
+} from "../models/crawl-params-preview400-error-crawl-params-preview.js";
 import {
-  crawlParamsPreview401Error1Schema,
-  type CrawlParamsPreview401Error1,
-} from "../models/crawl-params-preview401-error1.js";
+  crawlParamsPreview401ErrorCrawlParamsPreviewSchema,
+  type CrawlParamsPreview401ErrorCrawlParamsPreview,
+} from "../models/crawl-params-preview401-error-crawl-params-preview.js";
 import {
-  crawlParamsPreview500Error1Schema,
-  type CrawlParamsPreview500Error1,
-} from "../models/crawl-params-preview500-error1.js";
-import { crawlRequestSchema, type CrawlRequest } from "../models/crawl-request.js";
-import { crawlResponseSchema, type CrawlResponse } from "../models/crawl-response.js";
-import { crawlResponse1Schema, type CrawlResponse1 } from "../models/crawl-response1.js";
+  crawlParamsPreview500ErrorCrawlParamsPreviewSchema,
+  type CrawlParamsPreview500ErrorCrawlParamsPreview,
+} from "../models/crawl-params-preview500-error-crawl-params-preview.js";
+import { crawlRequestInternalSchema, type CrawlRequest } from "../models/crawl-request.js";
 import {
-  crawlStatusResponseObjSchema,
+  crawlResponseCancelCrawlSchema,
+  type CrawlResponseCancelCrawl,
+} from "../models/crawl-response-cancel-crawl.js";
+import { crawlResponseInternalSchema, type CrawlResponse } from "../models/crawl-response.js";
+import {
+  crawlStatusResponseObjInternalSchema,
   type CrawlStatusResponseObj,
 } from "../models/crawl-status-response-obj.js";
-import { crawl402Error1Schema, type Crawl402Error1 } from "../models/crawl402-error1.js";
-import { crawl404Error1Schema, type Crawl404Error1 } from "../models/crawl404-error1.js";
-import { crawl429Error1Schema, type Crawl429Error1 } from "../models/crawl429-error1.js";
-import { crawl500Error1Schema, type Crawl500Error1 } from "../models/crawl500-error1.js";
+import { crawl402ErrorModelSchema, type Crawl402ErrorModel } from "../models/crawl402-error-model.js";
+import {
+  crawl404ErrorCancelCrawlSchema,
+  type Crawl404ErrorCancelCrawl,
+} from "../models/crawl404-error-cancel-crawl.js";
+import { crawl429ErrorModelSchema, type Crawl429ErrorModel } from "../models/crawl429-error-model.js";
+import { crawl500ErrorModelSchema, type Crawl500ErrorModel } from "../models/crawl500-error-model.js";
 import type { Servers } from "../servers.js";
 
 export class Crawling {
@@ -75,7 +103,7 @@ export class Crawling {
   cancelCrawl(
     request: Crawling.CancelCrawlRequest,
     options?: RequestOptions,
-  ): ApiPromise<CrawlResponse1, Crawling.CancelCrawlError> {
+  ): ApiPromise<CrawlResponseCancelCrawl, Crawling.CancelCrawlError> {
     return this.#rawClient.execute(
       {
         method: "DELETE",
@@ -87,7 +115,7 @@ export class Crawling {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: crawlResponse1Schema },
+        success: { kind: "json", schema: crawlResponseCancelCrawlSchema },
         errorFactory: Crawling.CancelCrawlError,
       },
       options,
@@ -118,10 +146,10 @@ export class Crawling {
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: crawlParamsPreviewRequestSchema },
+        body: { kind: "json", value: request.body, schema: crawlParamsPreviewRequestInternalSchema },
       },
       {
-        success: { kind: "json", schema: crawlParamsPreviewResponseSchema },
+        success: { kind: "json", schema: crawlParamsPreviewResponseInternalSchema },
         errorFactory: Crawling.CrawlParamsPreviewError,
       },
       options,
@@ -152,10 +180,10 @@ export class Crawling {
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: crawlRequestSchema },
+        body: { kind: "json", value: request.body, schema: crawlRequestInternalSchema },
       },
       {
-        success: { kind: "json", schema: crawlResponseSchema },
+        success: { kind: "json", schema: crawlResponseInternalSchema },
         errorFactory: Crawling.CrawlUrlsError,
       },
       options,
@@ -186,7 +214,7 @@ export class Crawling {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: crawlActiveResponseSchema },
+        success: { kind: "json", schema: crawlActiveResponseInternalSchema },
         errorFactory: Crawling.GetActiveCrawlsError,
       },
       options,
@@ -254,7 +282,7 @@ export class Crawling {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: crawlStatusResponseObjSchema },
+        success: { kind: "json", schema: crawlStatusResponseObjInternalSchema },
         errorFactory: Crawling.GetCrawlStatusError,
       },
       options,
@@ -269,13 +297,18 @@ export namespace Crawling {
   };
 
   export class CancelCrawlError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"crawl404Error1", Crawl404Error1> | Declared<"crawl500Error1", Crawl500Error1>
-    >;
+    declare readonly payload:
+      | Declared<"crawl404ErrorCancelCrawl", Crawl404ErrorCancelCrawl>
+      | Declared<"crawl500ErrorModel", Crawl500ErrorModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<CancelCrawlError> = [
-      { on: 404, kind: "crawl404Error1", decode: { kind: "json", schema: crawl404Error1Schema } },
-      { on: 500, kind: "crawl500Error1", decode: { kind: "json", schema: crawl500Error1Schema } },
+      {
+        on: 404,
+        kind: "crawl404ErrorCancelCrawl",
+        decode: { kind: "json", schema: crawl404ErrorCancelCrawlSchema },
+      },
+      { on: 500, kind: "crawl500ErrorModel", decode: { kind: "json", schema: crawl500ErrorModelSchema } },
     ];
   }
 
@@ -284,27 +317,27 @@ export namespace Crawling {
   };
 
   export class CrawlParamsPreviewError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<"crawlParamsPreview400Error1", CrawlParamsPreview400Error1>
-      | Declared<"crawlParamsPreview401Error1", CrawlParamsPreview401Error1>
-      | Declared<"crawlParamsPreview500Error1", CrawlParamsPreview500Error1>
-    >;
+    declare readonly payload:
+      | Declared<"crawlParamsPreview400ErrorCrawlParamsPreview", CrawlParamsPreview400ErrorCrawlParamsPreview>
+      | Declared<"crawlParamsPreview401ErrorCrawlParamsPreview", CrawlParamsPreview401ErrorCrawlParamsPreview>
+      | Declared<"crawlParamsPreview500ErrorCrawlParamsPreview", CrawlParamsPreview500ErrorCrawlParamsPreview>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<CrawlParamsPreviewError> = [
       {
         on: 400,
-        kind: "crawlParamsPreview400Error1",
-        decode: { kind: "json", schema: crawlParamsPreview400Error1Schema },
+        kind: "crawlParamsPreview400ErrorCrawlParamsPreview",
+        decode: { kind: "json", schema: crawlParamsPreview400ErrorCrawlParamsPreviewSchema },
       },
       {
         on: 401,
-        kind: "crawlParamsPreview401Error1",
-        decode: { kind: "json", schema: crawlParamsPreview401Error1Schema },
+        kind: "crawlParamsPreview401ErrorCrawlParamsPreview",
+        decode: { kind: "json", schema: crawlParamsPreview401ErrorCrawlParamsPreviewSchema },
       },
       {
         on: 500,
-        kind: "crawlParamsPreview500Error1",
-        decode: { kind: "json", schema: crawlParamsPreview500Error1Schema },
+        kind: "crawlParamsPreview500ErrorCrawlParamsPreview",
+        decode: { kind: "json", schema: crawlParamsPreview500ErrorCrawlParamsPreviewSchema },
       },
     ];
   }
@@ -314,30 +347,42 @@ export namespace Crawling {
   };
 
   export class CrawlUrlsError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<"crawl402Error1", Crawl402Error1>
-      | Declared<"crawl429Error1", Crawl429Error1>
-      | Declared<"crawl500Error1", Crawl500Error1>
-    >;
+    declare readonly payload:
+      | Declared<"crawl402ErrorModel", Crawl402ErrorModel>
+      | Declared<"crawl429ErrorModel", Crawl429ErrorModel>
+      | Declared<"crawl500ErrorModel", Crawl500ErrorModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<CrawlUrlsError> = [
-      { on: 402, kind: "crawl402Error1", decode: { kind: "json", schema: crawl402Error1Schema } },
-      { on: 429, kind: "crawl429Error1", decode: { kind: "json", schema: crawl429Error1Schema } },
-      { on: 500, kind: "crawl500Error1", decode: { kind: "json", schema: crawl500Error1Schema } },
+      { on: 402, kind: "crawl402ErrorModel", decode: { kind: "json", schema: crawl402ErrorModelSchema } },
+      { on: 429, kind: "crawl429ErrorModel", decode: { kind: "json", schema: crawl429ErrorModelSchema } },
+      { on: 500, kind: "crawl500ErrorModel", decode: { kind: "json", schema: crawl500ErrorModelSchema } },
     ];
   }
 
   export class GetActiveCrawlsError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<"crawlActive402Error1", CrawlActive402Error1>
-      | Declared<"crawlActive429Error1", CrawlActive429Error1>
-      | Declared<"crawlActive500Error1", CrawlActive500Error1>
-    >;
+    declare readonly payload:
+      | Declared<"crawlActive402ErrorGetActiveCrawls", CrawlActive402ErrorGetActiveCrawls>
+      | Declared<"crawlActive429ErrorGetActiveCrawls", CrawlActive429ErrorGetActiveCrawls>
+      | Declared<"crawlActive500ErrorGetActiveCrawls", CrawlActive500ErrorGetActiveCrawls>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<GetActiveCrawlsError> = [
-      { on: 402, kind: "crawlActive402Error1", decode: { kind: "json", schema: crawlActive402Error1Schema } },
-      { on: 429, kind: "crawlActive429Error1", decode: { kind: "json", schema: crawlActive429Error1Schema } },
-      { on: 500, kind: "crawlActive500Error1", decode: { kind: "json", schema: crawlActive500Error1Schema } },
+      {
+        on: 402,
+        kind: "crawlActive402ErrorGetActiveCrawls",
+        decode: { kind: "json", schema: crawlActive402ErrorGetActiveCrawlsSchema },
+      },
+      {
+        on: 429,
+        kind: "crawlActive429ErrorGetActiveCrawls",
+        decode: { kind: "json", schema: crawlActive429ErrorGetActiveCrawlsSchema },
+      },
+      {
+        on: 500,
+        kind: "crawlActive500ErrorGetActiveCrawls",
+        decode: { kind: "json", schema: crawlActive500ErrorGetActiveCrawlsSchema },
+      },
     ];
   }
 
@@ -347,16 +392,28 @@ export namespace Crawling {
   };
 
   export class GetCrawlErrorsError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<"crawlErrors402Error1", CrawlErrors402Error1>
-      | Declared<"crawlErrors429Error1", CrawlErrors429Error1>
-      | Declared<"crawlErrors500Error1", CrawlErrors500Error1>
-    >;
+    declare readonly payload:
+      | Declared<"crawlErrors402ErrorGetCrawlErrors", CrawlErrors402ErrorGetCrawlErrors>
+      | Declared<"crawlErrors429ErrorGetCrawlErrors", CrawlErrors429ErrorGetCrawlErrors>
+      | Declared<"crawlErrors500ErrorGetCrawlErrors", CrawlErrors500ErrorGetCrawlErrors>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<GetCrawlErrorsError> = [
-      { on: 402, kind: "crawlErrors402Error1", decode: { kind: "json", schema: crawlErrors402Error1Schema } },
-      { on: 429, kind: "crawlErrors429Error1", decode: { kind: "json", schema: crawlErrors429Error1Schema } },
-      { on: 500, kind: "crawlErrors500Error1", decode: { kind: "json", schema: crawlErrors500Error1Schema } },
+      {
+        on: 402,
+        kind: "crawlErrors402ErrorGetCrawlErrors",
+        decode: { kind: "json", schema: crawlErrors402ErrorGetCrawlErrorsSchema },
+      },
+      {
+        on: 429,
+        kind: "crawlErrors429ErrorGetCrawlErrors",
+        decode: { kind: "json", schema: crawlErrors429ErrorGetCrawlErrorsSchema },
+      },
+      {
+        on: 500,
+        kind: "crawlErrors500ErrorGetCrawlErrors",
+        decode: { kind: "json", schema: crawlErrors500ErrorGetCrawlErrorsSchema },
+      },
     ];
   }
 
@@ -366,16 +423,16 @@ export namespace Crawling {
   };
 
   export class GetCrawlStatusError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<"crawl402Error1", Crawl402Error1>
-      | Declared<"crawl429Error1", Crawl429Error1>
-      | Declared<"crawl500Error1", Crawl500Error1>
-    >;
+    declare readonly payload:
+      | Declared<"crawl402ErrorModel", Crawl402ErrorModel>
+      | Declared<"crawl429ErrorModel", Crawl429ErrorModel>
+      | Declared<"crawl500ErrorModel", Crawl500ErrorModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<GetCrawlStatusError> = [
-      { on: 402, kind: "crawl402Error1", decode: { kind: "json", schema: crawl402Error1Schema } },
-      { on: 429, kind: "crawl429Error1", decode: { kind: "json", schema: crawl429Error1Schema } },
-      { on: 500, kind: "crawl500Error1", decode: { kind: "json", schema: crawl500Error1Schema } },
+      { on: 402, kind: "crawl402ErrorModel", decode: { kind: "json", schema: crawl402ErrorModelSchema } },
+      { on: 429, kind: "crawl429ErrorModel", decode: { kind: "json", schema: crawl429ErrorModelSchema } },
+      { on: 500, kind: "crawl500ErrorModel", decode: { kind: "json", schema: crawl500ErrorModelSchema } },
     ];
   }
 }

@@ -1,13 +1,16 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { skills1Schema, type Skills1 } from "./skills1.js";
-import { types1Schema, type Types1 } from "./types1.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  skillsSearchDeveloperRequestSchema,
+  type SkillsSearchDeveloperRequest,
+} from "./skills-search-developer-request.js";
+import { typesDocSchema, type TypesDoc } from "./types-doc.js";
 
 export type SearchDeveloperRequest = {
   query: string;
   /** @default 10 */
   k?: number;
-  types?: Types1[];
+  types?: TypesDoc[];
   /**
    * Repository slugs to scope the repository half of the index to. Applies to the `issue`,
    * `pull_request`, and `readme` types only. Sent together with `sources`, the two halves are
@@ -24,7 +27,7 @@ export type SearchDeveloperRequest = {
    */
   sources?: string[];
   /** Set to `only` to limit the search to indexed agent-skill files. */
-  skills?: Skills1;
+  skills?: SkillsSearchDeveloperRequest;
   /** @default 1 */
   passages?: number;
   /**
@@ -63,15 +66,17 @@ export type SearchDeveloperRequest = {
    * scope returns no `doc` results.
    */
   fork?: boolean;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const searchDeveloperRequestSchema: Schema<SearchDeveloperRequest> = s.object<SearchDeveloperRequest>({
+const searchDeveloperRequestProperties: s.Shape<SearchDeveloperRequest> = {
   query: s.string(),
   k: s.defaulted(s.int(), 10),
-  types: s.optional(s.array(s.lazy(() => types1Schema))),
+  types: s.optional(s.array(s.lazy(() => typesDocSchema))),
   repos: s.optional(s.array(s.string())),
   sources: s.optional(s.array(s.string())),
-  skills: s.optional(s.lazy(() => skills1Schema)),
+  skills: s.optional(s.lazy(() => skillsSearchDeveloperRequestSchema)),
   passages: s.defaulted(s.int(), 1),
   language: s.optional(s.string()),
   topic: s.optional(s.string()),
@@ -84,4 +89,22 @@ export const searchDeveloperRequestSchema: Schema<SearchDeveloperRequest> = s.ob
     minStars: "min_stars",
     maxStars: "max_stars",
   },
-});
+};
+
+export const searchDeveloperRequestInternalSchema: Schema<SearchDeveloperRequest> =
+  s.object<SearchDeveloperRequest>(searchDeveloperRequestProperties, { additionalProperties: s.json() });
+
+export const searchDeveloperRequestSchema: Schema<SearchDeveloperRequest> = s.lazySchema(() =>
+  s.object<SearchDeveloperRequest>(
+    {
+      ...searchDeveloperRequestProperties,
+      query: s.string().check(s.minLength(1)),
+      k: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 10),
+      sources: s.optional(s.array(s.string().check(s.minLength(1), s.maxLength(512))).check(s.maxLength(20))),
+      passages: s.defaulted(s.int().check(s.gte(1), s.lte(5)), 1),
+      minStars: s.optional(s.int().check(s.gte(0))),
+      maxStars: s.optional(s.int().check(s.gte(0))),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

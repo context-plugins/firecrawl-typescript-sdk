@@ -87,11 +87,11 @@ Accessor: `client.monitoring` · Source: `src/resources/monitoring.ts` · 8 oper
 | `checkId` | `path` | `string` | yes | — |
 | `limit` | `query` | `number` | no | `25` |
 | `skip` | `query` | `number` | no | `0` |
-| `status` | `query` | `Status3` | no | — |
+| `status` | `query` | `StatusSame` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Status3` | `status3Schema` | `src/models/status3.ts` |
+| `StatusSame` | `statusSameSchema` | `src/models/status-same.ts` |
 | `MonitorCheckDetailResponse` | `monitorCheckDetailResponseSchema` | `src/models/monitor-check-detail-response.ts` |
 
 ### listMonitorChecks
@@ -110,16 +110,16 @@ Accessor: `client.monitoring` · Source: `src/resources/monitoring.ts` · 8 oper
 | `monitorId` | `path` | `string` | yes | — |
 | `limit` | `query` | `number` | no | `25` |
 | `offset` | `query` | `number` | no | `0` |
-| `status` | `query` | `Status2` | no | — |
+| `status` | `query` | `StatusQueued` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Status2` | `status2Schema` | `src/models/status2.ts` |
+| `StatusQueued` | `statusQueuedSchema` | `src/models/status-queued.ts` |
 | `MonitorCheckListResponse` | `monitorCheckListResponseSchema` | `src/models/monitor-check-list-response.ts` |
 
 ### listMonitors
 
-- **Signature**: `listMonitors(request: Monitoring.ListMonitorsRequest, options?: RequestOptions): ApiPromise<MonitorListResponse, ApiError>`
+- **Signature**: `listMonitors(request?: Monitoring.ListMonitorsRequest, options?: RequestOptions): ApiPromise<MonitorListResponse, ApiError>`
 - **Wire**: `GET /monitor`
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent

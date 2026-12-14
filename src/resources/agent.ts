@@ -1,15 +1,25 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { agentRequestSchema, type AgentRequest } from "../models/agent-request.js";
+import { agentRequestInternalSchema, type AgentRequest } from "../models/agent-request.js";
+import {
+  agentResponseGetAgentStatusSchema,
+  type AgentResponseGetAgentStatus,
+} from "../models/agent-response-get-agent-status.js";
 import { agentResponseSchema, type AgentResponse } from "../models/agent-response.js";
-import { agentResponse1Schema, type AgentResponse1 } from "../models/agent-response1.js";
-import { agent402Error1Schema, type Agent402Error1 } from "../models/agent402-error1.js";
-import { agent429Error1Schema, type Agent429Error1 } from "../models/agent429-error1.js";
+import {
+  agent402ErrorStartAgentSchema,
+  type Agent402ErrorStartAgent,
+} from "../models/agent402-error-start-agent.js";
+import {
+  agent429ErrorStartAgentSchema,
+  type Agent429ErrorStartAgent,
+} from "../models/agent429-error-start-agent.js";
 import { successResponseSchema, type SuccessResponse } from "../models/success-response.js";
 import type { Servers } from "../servers.js";
 
@@ -71,7 +81,7 @@ export class Agent {
   getAgentStatus(
     request: Agent.GetAgentStatusRequest,
     options?: RequestOptions,
-  ): ApiPromise<AgentResponse1, ApiError> {
+  ): ApiPromise<AgentResponseGetAgentStatus, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -83,7 +93,7 @@ export class Agent {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: agentResponse1Schema },
+        success: { kind: "json", schema: agentResponseGetAgentStatusSchema },
         errorFactory: ApiError,
       },
       options,
@@ -114,7 +124,7 @@ export class Agent {
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: agentRequestSchema },
+        body: { kind: "json", value: request.body, schema: agentRequestInternalSchema },
       },
       {
         success: { kind: "json", schema: agentResponseSchema },
@@ -141,13 +151,22 @@ export namespace Agent {
   };
 
   export class StartAgentError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"agent402Error1", Agent402Error1> | Declared<"agent429Error1", Agent429Error1>
-    >;
+    declare readonly payload:
+      | Declared<"agent402ErrorStartAgent", Agent402ErrorStartAgent>
+      | Declared<"agent429ErrorStartAgent", Agent429ErrorStartAgent>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<StartAgentError> = [
-      { on: 402, kind: "agent402Error1", decode: { kind: "json", schema: agent402Error1Schema } },
-      { on: 429, kind: "agent429Error1", decode: { kind: "json", schema: agent429Error1Schema } },
+      {
+        on: 402,
+        kind: "agent402ErrorStartAgent",
+        decode: { kind: "json", schema: agent402ErrorStartAgentSchema },
+      },
+      {
+        on: 429,
+        kind: "agent429ErrorStartAgent",
+        decode: { kind: "json", schema: agent429ErrorStartAgentSchema },
+      },
     ];
   }
 }

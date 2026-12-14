@@ -1,12 +1,13 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import {
-  interactExecuteRequestSchema,
+  interactExecuteRequestInternalSchema,
   type InteractExecuteRequest,
 } from "../models/interact-execute-request.js";
 import {
@@ -14,15 +15,24 @@ import {
   type InteractExecuteResponse,
 } from "../models/interact-execute-response.js";
 import {
-  interactExecute402Error1Schema,
-  type InteractExecute402Error1,
-} from "../models/interact-execute402-error1.js";
-import { interactRequestSchema, type InteractRequest } from "../models/interact-request.js";
+  interactExecute402ErrorExecuteBrowserCodeSchema,
+  type InteractExecute402ErrorExecuteBrowserCode,
+} from "../models/interact-execute402-error-execute-browser-code.js";
+import { interactRequestInternalSchema, type InteractRequest } from "../models/interact-request.js";
+import {
+  interactResponseDeleteBrowserSessionSchema,
+  type InteractResponseDeleteBrowserSession,
+} from "../models/interact-response-delete-browser-session.js";
+import {
+  interactResponseListBrowserSessionsSchema,
+  type InteractResponseListBrowserSessions,
+} from "../models/interact-response-list-browser-sessions.js";
 import { interactResponseSchema, type InteractResponse } from "../models/interact-response.js";
-import { interactResponse1Schema, type InteractResponse1 } from "../models/interact-response1.js";
-import { interactResponse2Schema, type InteractResponse2 } from "../models/interact-response2.js";
-import { interact402Error1Schema, type Interact402Error1 } from "../models/interact402-error1.js";
-import { status10Schema, type Status10 } from "../models/status10.js";
+import {
+  interact402ErrorModelSchema,
+  type Interact402ErrorModel,
+} from "../models/interact402-error-model.js";
+import { statusDestroyedSchema, type StatusDestroyed } from "../models/status-destroyed.js";
 import type { Servers } from "../servers.js";
 
 export class Interact {
@@ -60,7 +70,7 @@ export class Interact {
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: interactRequestSchema },
+        body: { kind: "json", value: request.body, schema: interactRequestInternalSchema },
       },
       {
         success: { kind: "json", schema: interactResponseSchema },
@@ -85,7 +95,7 @@ export class Interact {
   deleteBrowserSession(
     request: Interact.DeleteBrowserSessionRequest,
     options?: RequestOptions,
-  ): ApiPromise<InteractResponse2, Interact.DeleteBrowserSessionError> {
+  ): ApiPromise<InteractResponseDeleteBrowserSession, Interact.DeleteBrowserSessionError> {
     return this.#rawClient.execute(
       {
         method: "DELETE",
@@ -97,7 +107,7 @@ export class Interact {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: interactResponse2Schema },
+        success: { kind: "json", schema: interactResponseDeleteBrowserSessionSchema },
         errorFactory: Interact.DeleteBrowserSessionError,
       },
       options,
@@ -128,7 +138,7 @@ export class Interact {
         pathParams: [{ name: "sessionId", value: request.sessionId, schema: s.string() }],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: interactExecuteRequestSchema },
+        body: { kind: "json", value: request.body, schema: interactExecuteRequestInternalSchema },
       },
       {
         success: { kind: "json", schema: interactExecuteResponseSchema },
@@ -151,21 +161,23 @@ export class Interact {
    * could not be obtained
    */
   listBrowserSessions(
-    request: Interact.ListBrowserSessionsRequest,
+    request: Interact.ListBrowserSessionsRequest = {},
     options?: RequestOptions,
-  ): ApiPromise<InteractResponse1, Interact.ListBrowserSessionsError> {
+  ): ApiPromise<InteractResponseListBrowserSessions, Interact.ListBrowserSessionsError> {
     return this.#rawClient.execute(
       {
         method: "GET",
         urlTemplate: this.#servers.default("/interact"),
         auth: this.#auth.bearerAuth,
         pathParams: [],
-        query: [{ name: "status", value: request.status, schema: s.optional(s.lazy(() => status10Schema)) }],
+        query: [
+          { name: "status", value: request.status, schema: s.optional(s.lazy(() => statusDestroyedSchema)) },
+        ],
         headers: [],
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: interactResponse1Schema },
+        success: { kind: "json", schema: interactResponseListBrowserSessionsSchema },
         errorFactory: Interact.ListBrowserSessionsError,
       },
       options,
@@ -179,10 +191,14 @@ export namespace Interact {
   };
 
   export class CreateBrowserSessionError extends ApiError {
-    declare readonly payload: ErrorPayload<Declared<"interact402Error1", Interact402Error1>>;
+    declare readonly payload: Declared<"interact402ErrorModel", Interact402ErrorModel> | Undeclared;
 
     static readonly errors: ErrorDecoders<CreateBrowserSessionError> = [
-      { on: 402, kind: "interact402Error1", decode: { kind: "json", schema: interact402Error1Schema } },
+      {
+        on: 402,
+        kind: "interact402ErrorModel",
+        decode: { kind: "json", schema: interact402ErrorModelSchema },
+      },
     ];
   }
 
@@ -192,10 +208,14 @@ export namespace Interact {
   };
 
   export class DeleteBrowserSessionError extends ApiError {
-    declare readonly payload: ErrorPayload<Declared<"interact402Error1", Interact402Error1>>;
+    declare readonly payload: Declared<"interact402ErrorModel", Interact402ErrorModel> | Undeclared;
 
     static readonly errors: ErrorDecoders<DeleteBrowserSessionError> = [
-      { on: 402, kind: "interact402Error1", decode: { kind: "json", schema: interact402Error1Schema } },
+      {
+        on: 402,
+        kind: "interact402ErrorModel",
+        decode: { kind: "json", schema: interact402ErrorModelSchema },
+      },
     ];
   }
 
@@ -206,27 +226,33 @@ export namespace Interact {
   };
 
   export class ExecuteBrowserCodeError extends ApiError {
-    declare readonly payload: ErrorPayload<Declared<"interactExecute402Error1", InteractExecute402Error1>>;
+    declare readonly payload:
+      | Declared<"interactExecute402ErrorExecuteBrowserCode", InteractExecute402ErrorExecuteBrowserCode>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<ExecuteBrowserCodeError> = [
       {
         on: 402,
-        kind: "interactExecute402Error1",
-        decode: { kind: "json", schema: interactExecute402Error1Schema },
+        kind: "interactExecute402ErrorExecuteBrowserCode",
+        decode: { kind: "json", schema: interactExecute402ErrorExecuteBrowserCodeSchema },
       },
     ];
   }
 
   export type ListBrowserSessionsRequest = {
     /** Filter sessions by status */
-    status?: Status10;
+    status?: StatusDestroyed;
   };
 
   export class ListBrowserSessionsError extends ApiError {
-    declare readonly payload: ErrorPayload<Declared<"interact402Error1", Interact402Error1>>;
+    declare readonly payload: Declared<"interact402ErrorModel", Interact402ErrorModel> | Undeclared;
 
     static readonly errors: ErrorDecoders<ListBrowserSessionsError> = [
-      { on: 402, kind: "interact402Error1", decode: { kind: "json", schema: interact402Error1Schema } },
+      {
+        on: 402,
+        kind: "interact402ErrorModel",
+        decode: { kind: "json", schema: interact402ErrorModelSchema },
+      },
     ];
   }
 }

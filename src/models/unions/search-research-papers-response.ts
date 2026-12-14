@@ -9,12 +9,12 @@ import {
   type ResearchReadPaperResponse,
 } from "../research-read-paper-response.js";
 
-export type SearchResearchPapersResponse = ResearchPaperMetadataResponse | ResearchReadPaperResponse;
+export type SearchResearchPapersResponse = ResearchReadPaperResponse | ResearchPaperMetadataResponse;
 
 export const searchResearchPapersResponseSchema: Schema<SearchResearchPapersResponse> =
   s.of<SearchResearchPapersResponse>(
     s.union([
-      s.lazy(() => researchPaperMetadataResponseSchema),
       s.lazy(() => researchReadPaperResponseSchema),
+      s.lazy(() => researchPaperMetadataResponseSchema),
     ]),
   );

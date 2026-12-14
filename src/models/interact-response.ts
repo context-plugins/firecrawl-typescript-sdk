@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type InteractResponse = {
   success?: boolean;
@@ -13,13 +13,18 @@ export type InteractResponse = {
   interactiveLiveViewUrl?: string;
   /** When the session will expire based on TTL */
   expiresAt?: Date;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const interactResponseSchema: Schema<InteractResponse> = s.object<InteractResponse>({
-  success: s.optional(s.boolean()),
-  id: s.optional(s.string()),
-  cdpUrl: s.optional(s.string()),
-  liveViewUrl: s.optional(s.string()),
-  interactiveLiveViewUrl: s.optional(s.string()),
-  expiresAt: s.optional(s.dateTime()),
-});
+export const interactResponseSchema: Schema<InteractResponse> = s.object<InteractResponse>(
+  {
+    success: s.optional(s.boolean()),
+    id: s.optional(s.string()),
+    cdpUrl: s.optional(s.string()),
+    liveViewUrl: s.optional(s.string()),
+    interactiveLiveViewUrl: s.optional(s.string()),
+    expiresAt: s.optional(s.dateTime()),
+  },
+  { additionalProperties: s.json() },
+);

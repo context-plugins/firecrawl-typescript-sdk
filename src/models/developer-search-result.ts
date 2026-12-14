@@ -1,13 +1,16 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { passageSchema, type Passage } from "./passage.js";
-import { type39Schema, type Type39 } from "./type39.js";
+import {
+  typeDeveloperSearchResultSchema,
+  type TypeDeveloperSearchResult,
+} from "./type-developer-search-result.js";
 
 export type DeveloperSearchResult = {
   /** Stable result id, such as `issue:owner/repo#123`. */
   id?: string;
   /** Result kind. */
-  type?: Type39;
+  type?: TypeDeveloperSearchResult;
   url?: string;
   /**
    * Frequently absent on `doc` results, where the source page carries no usable title. Fall back to
@@ -16,12 +19,27 @@ export type DeveloperSearchResult = {
   title?: string;
   /** Matched passages in markdown, so tables and code blocks survive. */
   passages?: Passage[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const developerSearchResultSchema: Schema<DeveloperSearchResult> = s.object<DeveloperSearchResult>({
+const developerSearchResultProperties: s.Shape<DeveloperSearchResult> = {
   id: s.optional(s.string()),
-  type: s.optional(s.lazy(() => type39Schema)),
+  type: s.optional(s.lazy(() => typeDeveloperSearchResultSchema)),
   url: s.optional(s.string()),
   title: s.optional(s.string()),
   passages: s.optional(s.array(s.lazy(() => passageSchema))),
-});
+};
+
+export const developerSearchResultInternalSchema: Schema<DeveloperSearchResult> =
+  s.object<DeveloperSearchResult>(developerSearchResultProperties, { additionalProperties: s.json() });
+
+export const developerSearchResultSchema: Schema<DeveloperSearchResult> = s.lazySchema(() =>
+  s.object<DeveloperSearchResult>(
+    {
+      ...developerSearchResultProperties,
+      url: s.optional(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

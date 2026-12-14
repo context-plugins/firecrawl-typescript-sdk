@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 /**
  * Enable persistent browser storage across scrape and interact sessions. Pass a profile when
@@ -19,9 +19,25 @@ export type Profile = {
    * @default true
    */
   saveChanges?: boolean;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const profileSchema: Schema<Profile> = s.object<Profile>({
+const profileProperties: s.Shape<Profile> = {
   name: s.string(),
   saveChanges: s.defaulted(s.boolean(), true),
+};
+
+export const profileInternalSchema: Schema<Profile> = s.object<Profile>(profileProperties, {
+  additionalProperties: s.json(),
 });
+
+export const profileSchema: Schema<Profile> = s.lazySchema(() =>
+  s.object<Profile>(
+    {
+      ...profileProperties,
+      name: s.string().check(s.minLength(1), s.maxLength(128)),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

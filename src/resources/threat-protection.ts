@@ -1,16 +1,17 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import {
-  teamThreatProtectionRequestSchema,
+  teamThreatProtectionRequestInternalSchema,
   type TeamThreatProtectionRequest,
 } from "../models/team-threat-protection-request.js";
 import {
-  teamThreatProtectionResponseSchema,
+  teamThreatProtectionResponseInternalSchema,
   type TeamThreatProtectionResponse,
 } from "../models/team-threat-protection-response.js";
 import type { Servers } from "../servers.js";
@@ -52,7 +53,7 @@ export class ThreatProtection {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: teamThreatProtectionResponseSchema },
+        success: { kind: "json", schema: teamThreatProtectionResponseInternalSchema },
         errorFactory: ThreatProtection.GetThreatProtectionError,
       },
       options,
@@ -87,10 +88,10 @@ export class ThreatProtection {
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: teamThreatProtectionRequestSchema },
+        body: { kind: "json", value: request.body, schema: teamThreatProtectionRequestInternalSchema },
       },
       {
-        success: { kind: "json", schema: teamThreatProtectionResponseSchema },
+        success: { kind: "json", schema: teamThreatProtectionResponseInternalSchema },
         errorFactory: ThreatProtection.UpdateThreatProtectionError,
       },
       options,
@@ -100,7 +101,7 @@ export class ThreatProtection {
 
 export namespace ThreatProtection {
   export class GetThreatProtectionError extends ApiError {
-    declare readonly payload: ErrorPayload<Declared<"error403", undefined>>;
+    declare readonly payload: Declared<"error403", undefined> | Undeclared;
 
     static readonly errors: ErrorDecoders<GetThreatProtectionError> = [
       { on: 403, kind: "error403", decode: { kind: "empty" } },
@@ -112,7 +113,7 @@ export namespace ThreatProtection {
   };
 
   export class UpdateThreatProtectionError extends ApiError {
-    declare readonly payload: ErrorPayload<Declared<"error400", undefined> | Declared<"error403", undefined>>;
+    declare readonly payload: Declared<"error400", undefined> | Declared<"error403", undefined> | Undeclared;
 
     static readonly errors: ErrorDecoders<UpdateThreatProtectionError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },

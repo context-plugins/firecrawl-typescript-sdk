@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 /**
  * Inline diff artifact when the page changed. The shape depends on what the monitor's
@@ -17,9 +17,14 @@ export type Diff = {
    * extraction (e.g. `plans[0].price`).
    */
   json?: Record<string, unknown>;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const diffSchema: Schema<Diff> = s.object<Diff>({
-  text: s.optional(s.string()),
-  json: s.optional(s.record(s.string(), s.unknown())),
-});
+export const diffSchema: Schema<Diff> = s.object<Diff>(
+  {
+    text: s.optional(s.string()),
+    json: s.optional(s.record(s.string(), s.unknown())),
+  },
+  { additionalProperties: s.json() },
+);

@@ -4,7 +4,8 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
-import { endpoint1Schema, type Endpoint1 } from "../models/endpoint1.js";
+import type { Schema } from "../core/validation/schema.js";
+import { endpointGetActivitySchema, type EndpointGetActivity } from "../models/endpoint-get-activity.js";
 import { teamActivityResponseSchema, type TeamActivityResponse } from "../models/team-activity-response.js";
 import type { Servers } from "../servers.js";
 
@@ -37,7 +38,7 @@ export class Account {
    * could not be obtained
    */
   getActivity(
-    request: Account.GetActivityRequest,
+    request: Account.GetActivityRequest = {},
     options?: RequestOptions,
   ): ApiPromise<TeamActivityResponse, ApiError> {
     return this.#rawClient.execute(
@@ -47,7 +48,11 @@ export class Account {
         auth: this.#auth.bearerAuth,
         pathParams: [],
         query: [
-          { name: "endpoint", value: request.endpoint, schema: s.optional(s.lazy(() => endpoint1Schema)) },
+          {
+            name: "endpoint",
+            value: request.endpoint,
+            schema: s.optional(s.lazy(() => endpointGetActivitySchema)),
+          },
           { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 50) },
           { name: "cursor", value: request.cursor, schema: s.optional(s.string()) },
         ],
@@ -66,10 +71,18 @@ export class Account {
 export namespace Account {
   export type GetActivityRequest = {
     /** Filter by endpoint */
-    endpoint?: Endpoint1;
+    endpoint?: EndpointGetActivity;
     /** Maximum number of results per page @default 50 */
     limit?: number;
     /** Cursor for pagination. Use the cursor value from the previous response. */
     cursor?: string;
   };
+
+  export const getActivityRequestSchema: Schema<GetActivityRequest> = s.lazySchema(() =>
+    s.object<GetActivityRequest>({
+      endpoint: s.optional(s.lazy(() => endpointGetActivitySchema)),
+      limit: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 50),
+      cursor: s.optional(s.string()),
+    }),
+  );
 }

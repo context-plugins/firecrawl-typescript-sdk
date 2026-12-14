@@ -1,25 +1,36 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  monitorCheckDetailResponseSchema,
+  monitorCheckDetailResponseInternalSchema,
   type MonitorCheckDetailResponse,
 } from "../models/monitor-check-detail-response.js";
 import {
   monitorCheckListResponseSchema,
   type MonitorCheckListResponse,
 } from "../models/monitor-check-list-response.js";
-import { monitorCreateRequestSchema, type MonitorCreateRequest } from "../models/monitor-create-request.js";
-import { monitorListResponseSchema, type MonitorListResponse } from "../models/monitor-list-response.js";
-import { monitorResponseSchema, type MonitorResponse } from "../models/monitor-response.js";
+import {
+  monitorCreateRequestInternalSchema,
+  type MonitorCreateRequest,
+} from "../models/monitor-create-request.js";
+import {
+  monitorListResponseInternalSchema,
+  type MonitorListResponse,
+} from "../models/monitor-list-response.js";
+import { monitorResponseInternalSchema, type MonitorResponse } from "../models/monitor-response.js";
 import { monitorRunResponseSchema, type MonitorRunResponse } from "../models/monitor-run-response.js";
-import { monitorUpdateRequestSchema, type MonitorUpdateRequest } from "../models/monitor-update-request.js";
-import { status2Schema, type Status2 } from "../models/status2.js";
-import { status3Schema, type Status3 } from "../models/status3.js";
+import {
+  monitorUpdateRequestInternalSchema,
+  type MonitorUpdateRequest,
+} from "../models/monitor-update-request.js";
+import { statusQueuedSchema, type StatusQueued } from "../models/status-queued.js";
+import { statusSameSchema, type StatusSame } from "../models/status-same.js";
 import { successResponseSchema, type SuccessResponse } from "../models/success-response.js";
 import type { Servers } from "../servers.js";
 
@@ -58,10 +69,10 @@ export class Monitoring {
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: monitorCreateRequestSchema },
+        body: { kind: "json", value: request.body, schema: monitorCreateRequestInternalSchema },
       },
       {
-        success: { kind: "json", schema: monitorResponseSchema },
+        success: { kind: "json", schema: monitorResponseInternalSchema },
         errorFactory: Monitoring.CreateMonitorError,
       },
       options,
@@ -129,7 +140,7 @@ export class Monitoring {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: monitorResponseSchema },
+        success: { kind: "json", schema: monitorResponseInternalSchema },
         errorFactory: Monitoring.GetMonitorError,
       },
       options,
@@ -164,13 +175,13 @@ export class Monitoring {
         query: [
           { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 25) },
           { name: "skip", value: request.skip, schema: s.defaulted(s.int(), 0) },
-          { name: "status", value: request.status, schema: s.optional(s.lazy(() => status3Schema)) },
+          { name: "status", value: request.status, schema: s.optional(s.lazy(() => statusSameSchema)) },
         ],
         headers: [],
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: monitorCheckDetailResponseSchema },
+        success: { kind: "json", schema: monitorCheckDetailResponseInternalSchema },
         errorFactory: Monitoring.GetMonitorCheckError,
       },
       options,
@@ -201,7 +212,7 @@ export class Monitoring {
         query: [
           { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 25) },
           { name: "offset", value: request.offset, schema: s.defaulted(s.int(), 0) },
-          { name: "status", value: request.status, schema: s.optional(s.lazy(() => status2Schema)) },
+          { name: "status", value: request.status, schema: s.optional(s.lazy(() => statusQueuedSchema)) },
         ],
         headers: [],
         body: { kind: "empty" },
@@ -226,7 +237,7 @@ export class Monitoring {
    * could not be obtained
    */
   listMonitors(
-    request: Monitoring.ListMonitorsRequest,
+    request: Monitoring.ListMonitorsRequest = {},
     options?: RequestOptions,
   ): ApiPromise<MonitorListResponse, ApiError> {
     return this.#rawClient.execute(
@@ -243,7 +254,7 @@ export class Monitoring {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: monitorListResponseSchema },
+        success: { kind: "json", schema: monitorListResponseInternalSchema },
         errorFactory: ApiError,
       },
       options,
@@ -308,10 +319,10 @@ export class Monitoring {
         pathParams: [{ name: "monitorId", value: request.monitorId, schema: s.string() }],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: monitorUpdateRequestSchema },
+        body: { kind: "json", value: request.body, schema: monitorUpdateRequestInternalSchema },
       },
       {
-        success: { kind: "json", schema: monitorResponseSchema },
+        success: { kind: "json", schema: monitorResponseInternalSchema },
         errorFactory: Monitoring.UpdateMonitorError,
       },
       options,
@@ -325,7 +336,7 @@ export namespace Monitoring {
   };
 
   export class CreateMonitorError extends ApiError {
-    declare readonly payload: ErrorPayload<Declared<"error400", undefined>>;
+    declare readonly payload: Declared<"error400", undefined> | Undeclared;
 
     static readonly errors: ErrorDecoders<CreateMonitorError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },
@@ -338,7 +349,7 @@ export namespace Monitoring {
   };
 
   export class DeleteMonitorError extends ApiError {
-    declare readonly payload: ErrorPayload<Declared<"error404", undefined>>;
+    declare readonly payload: Declared<"error404", undefined> | Undeclared;
 
     static readonly errors: ErrorDecoders<DeleteMonitorError> = [
       { on: 404, kind: "error404", decode: { kind: "empty" } },
@@ -351,7 +362,7 @@ export namespace Monitoring {
   };
 
   export class GetMonitorError extends ApiError {
-    declare readonly payload: ErrorPayload<Declared<"error404", undefined>>;
+    declare readonly payload: Declared<"error404", undefined> | Undeclared;
 
     static readonly errors: ErrorDecoders<GetMonitorError> = [
       { on: 404, kind: "error404", decode: { kind: "empty" } },
@@ -371,11 +382,21 @@ export namespace Monitoring {
      * @default 0
      */
     skip?: number;
-    status?: Status3;
+    status?: StatusSame;
   };
 
+  export const getMonitorCheckRequestSchema: Schema<GetMonitorCheckRequest> = s.lazySchema(() =>
+    s.object<GetMonitorCheckRequest>({
+      monitorId: s.string(),
+      checkId: s.string(),
+      limit: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 25),
+      skip: s.defaulted(s.int().check(s.gte(0)), 0),
+      status: s.optional(s.lazy(() => statusSameSchema)),
+    }),
+  );
+
   export class GetMonitorCheckError extends ApiError {
-    declare readonly payload: ErrorPayload<Declared<"error404", undefined>>;
+    declare readonly payload: Declared<"error404", undefined> | Undeclared;
 
     static readonly errors: ErrorDecoders<GetMonitorCheckError> = [
       { on: 404, kind: "error404", decode: { kind: "empty" } },
@@ -390,8 +411,17 @@ export namespace Monitoring {
     /** @default 0 */
     offset?: number;
     /** Filter checks by status. */
-    status?: Status2;
+    status?: StatusQueued;
   };
+
+  export const listMonitorChecksRequestSchema: Schema<ListMonitorChecksRequest> = s.lazySchema(() =>
+    s.object<ListMonitorChecksRequest>({
+      monitorId: s.string(),
+      limit: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 25),
+      offset: s.defaulted(s.int().check(s.gte(0)), 0),
+      status: s.optional(s.lazy(() => statusQueuedSchema)),
+    }),
+  );
 
   export type ListMonitorsRequest = {
     /** @default 25 */
@@ -400,13 +430,20 @@ export namespace Monitoring {
     offset?: number;
   };
 
+  export const listMonitorsRequestSchema: Schema<ListMonitorsRequest> = s.lazySchema(() =>
+    s.object<ListMonitorsRequest>({
+      limit: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 25),
+      offset: s.defaulted(s.int().check(s.gte(0)), 0),
+    }),
+  );
+
   export type RunMonitorRequest = {
     /** The monitor ID */
     monitorId: string;
   };
 
   export class RunMonitorError extends ApiError {
-    declare readonly payload: ErrorPayload<Declared<"error409", undefined>>;
+    declare readonly payload: Declared<"error409", undefined> | Undeclared;
 
     static readonly errors: ErrorDecoders<RunMonitorError> = [
       { on: 409, kind: "error409", decode: { kind: "empty" } },
@@ -420,7 +457,7 @@ export namespace Monitoring {
   };
 
   export class UpdateMonitorError extends ApiError {
-    declare readonly payload: ErrorPayload<Declared<"error404", undefined>>;
+    declare readonly payload: Declared<"error404", undefined> | Undeclared;
 
     static readonly errors: ErrorDecoders<UpdateMonitorError> = [
       { on: 404, kind: "error404", decode: { kind: "empty" } },

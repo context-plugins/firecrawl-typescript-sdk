@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 /**
  * Location settings for the request. When specified, this will use an appropriate proxy if
@@ -15,9 +15,25 @@ export type Location = {
    * https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Accept-Language
    */
   languages?: string[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const locationSchema: Schema<Location> = s.object<Location>({
+const locationProperties: s.Shape<Location> = {
   country: s.defaulted(s.string(), "US"),
   languages: s.optional(s.array(s.string())),
+};
+
+export const locationInternalSchema: Schema<Location> = s.object<Location>(locationProperties, {
+  additionalProperties: s.json(),
 });
+
+export const locationSchema: Schema<Location> = s.lazySchema(() =>
+  s.object<Location>(
+    {
+      ...locationProperties,
+      country: s.defaulted(s.string().check(s.pattern("^[A-Z]{2}$")), "US"),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

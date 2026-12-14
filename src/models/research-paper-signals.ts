@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ResearchPaperSignals = {
   /** Raw structural graph signal. */
@@ -10,11 +10,26 @@ export type ResearchPaperSignals = {
   articleRank: number;
   /** Number of distinct seeds connected to this candidate. */
   seedOverlap: number;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const researchPaperSignalsSchema: Schema<ResearchPaperSignals> = s.object<ResearchPaperSignals>({
+const researchPaperSignalsProperties: s.Shape<ResearchPaperSignals> = {
   structural: s.float64(),
   semantic: s.float64(),
   articleRank: s.float64(),
   seedOverlap: s.int(),
-});
+};
+
+export const researchPaperSignalsInternalSchema: Schema<ResearchPaperSignals> =
+  s.object<ResearchPaperSignals>(researchPaperSignalsProperties, { additionalProperties: s.json() });
+
+export const researchPaperSignalsSchema: Schema<ResearchPaperSignals> = s.lazySchema(() =>
+  s.object<ResearchPaperSignals>(
+    {
+      ...researchPaperSignalsProperties,
+      seedOverlap: s.int().check(s.gte(0)),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

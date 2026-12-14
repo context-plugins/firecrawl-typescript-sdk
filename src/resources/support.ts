@@ -1,8 +1,9 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import { supportAskRequestSchema, type SupportAskRequest } from "../models/support-ask-request.js";
@@ -113,12 +114,12 @@ export namespace Support {
   };
 
   export class AskSupportAgentError extends ApiError {
-    declare readonly payload: ErrorPayload<
+    declare readonly payload:
       | Declared<"supportProxyErrorResponse", SupportProxyErrorResponse>
       | Declared<"supportProxyErrorResponse2", SupportProxyErrorResponse>
       | Declared<"supportProxyErrorResponse3", SupportProxyErrorResponse>
       | Declared<"supportProxyErrorResponse4", SupportProxyErrorResponse>
-    >;
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<AskSupportAgentError> = [
       {
@@ -149,12 +150,12 @@ export namespace Support {
   };
 
   export class SearchSupportDocsError extends ApiError {
-    declare readonly payload: ErrorPayload<
+    declare readonly payload:
       | Declared<"supportProxyErrorResponse", SupportProxyErrorResponse>
       | Declared<"supportProxyErrorResponse2", SupportProxyErrorResponse>
       | Declared<"supportProxyErrorResponse3", SupportProxyErrorResponse>
       | Declared<"supportProxyErrorResponse4", SupportProxyErrorResponse>
-    >;
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<SearchSupportDocsError> = [
       {

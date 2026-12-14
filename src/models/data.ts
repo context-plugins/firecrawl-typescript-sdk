@@ -1,14 +1,18 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { monitorCheckPageSchema, type MonitorCheckPage } from "./monitor-check-page.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  monitorCheckPageInternalSchema,
+  monitorCheckPageSchema,
+  type MonitorCheckPage,
+} from "./monitor-check-page.js";
 import { monitorSummarySchema, type MonitorSummary } from "./monitor-summary.js";
-import { status2Schema, type Status2 } from "./status2.js";
+import { statusQueuedSchema, type StatusQueued } from "./status-queued.js";
 import { triggerSchema, type Trigger } from "./trigger.js";
 
 export type Data = {
   id?: string;
   monitorId?: string;
-  status?: Status2;
+  status?: StatusQueued;
   trigger?: Trigger;
   scheduledFor?: Date | null;
   startedAt?: Date | null;
@@ -34,12 +38,14 @@ export type Data = {
   pages?: MonitorCheckPage[];
   /** URL to fetch the next page of monitor check page results, if any. */
   next?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const dataSchema: Schema<Data> = s.object<Data>({
+const dataProperties: s.Shape<Data> = {
   id: s.optional(s.string()),
   monitorId: s.optional(s.string()),
-  status: s.optional(s.lazy(() => status2Schema)),
+  status: s.optional(s.lazy(() => statusQueuedSchema)),
   trigger: s.optional(s.lazy(() => triggerSchema)),
   scheduledFor: s.optionalNullable(s.dateTime()),
   startedAt: s.optionalNullable(s.dateTime()),
@@ -54,6 +60,20 @@ export const dataSchema: Schema<Data> = s.object<Data>({
   error: s.optionalNullable(s.string()),
   createdAt: s.optional(s.dateTime()),
   updatedAt: s.optional(s.dateTime()),
-  pages: s.optional(s.array(s.lazy(() => monitorCheckPageSchema))),
+  pages: s.optional(s.array(s.lazy(() => monitorCheckPageInternalSchema))),
   next: s.optionalNullable(s.string()),
+};
+
+export const dataInternalSchema: Schema<Data> = s.object<Data>(dataProperties, {
+  additionalProperties: s.json(),
 });
+
+export const dataSchema: Schema<Data> = s.lazySchema(() =>
+  s.object<Data>(
+    {
+      ...dataProperties,
+      pages: s.optional(s.array(s.lazy(() => monitorCheckPageSchema))),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

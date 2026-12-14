@@ -1,10 +1,10 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { modeSchema, type Mode } from "./mode.js";
-import { type9Schema, type Type9 } from "./type9.js";
+import { typeChangeTrackingSchema, type TypeChangeTracking } from "./type-change-tracking.js";
 
 export type ChangeTracking = {
-  type: Type9;
+  type: TypeChangeTracking;
   /**
    * The mode to use for change tracking. 'git-diff' provides a detailed diff, and 'json' compares
    * extracted JSON data.
@@ -26,12 +26,17 @@ export type ChangeTracking = {
    * same tag. If not provided, the default tag (null) will be used.
    */
   tag?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const changeTrackingSchema: Schema<ChangeTracking> = s.object<ChangeTracking>({
-  type: type9Schema,
-  modes: s.optional(s.array(s.lazy(() => modeSchema))),
-  schema: s.optional(s.record(s.string(), s.unknown())),
-  prompt: s.optional(s.string()),
-  tag: s.optionalNullable(s.string()),
-});
+export const changeTrackingSchema: Schema<ChangeTracking> = s.object<ChangeTracking>(
+  {
+    type: typeChangeTrackingSchema,
+    modes: s.optional(s.array(s.lazy(() => modeSchema))),
+    schema: s.optional(s.record(s.string(), s.unknown())),
+    prompt: s.optional(s.string()),
+    tag: s.optionalNullable(s.string()),
+  },
+  { additionalProperties: s.json() },
+);

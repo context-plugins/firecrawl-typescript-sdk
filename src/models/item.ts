@@ -1,9 +1,9 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { availability1Schema, type Availability1 } from "./availability1.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { availabilityItemSchema, type AvailabilityItem } from "./availability-item.js";
 import { identifiersSchema, type Identifiers } from "./identifiers.js";
-import { images4Schema, type Images4 } from "./images4.js";
-import { price1Schema, type Price1 } from "./price1.js";
+import { imagesItemSchema, type ImagesItem } from "./images-item.js";
+import { priceItemSchema, type PriceItem } from "./price-item.js";
 
 export type Item = {
   /** The item identifier. */
@@ -13,11 +13,11 @@ export type Item = {
   /** The item description. */
   description?: string | null;
   /** Item images. */
-  images?: Images4[];
+  images?: ImagesItem[];
   /** The price of the item. */
-  price?: Price1;
+  price?: PriceItem;
   /** The availability of the item. */
-  availability?: Availability1;
+  availability?: AvailabilityItem;
   /** Dietary tags for the item (e.g. ['vegetarian']). */
   dietary?: string[];
   /** The item's calorie count. */
@@ -30,19 +30,24 @@ export type Item = {
   url?: string | null;
   /** The URL the item was extracted from. */
   sourceUrl?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const itemSchema: Schema<Item> = s.object<Item>({
-  id: s.optional(s.string()),
-  name: s.string(),
-  description: s.optionalNullable(s.string()),
-  images: s.optional(s.array(s.lazy(() => images4Schema))),
-  price: s.optional(s.lazy(() => price1Schema)),
-  availability: s.optional(s.lazy(() => availability1Schema)),
-  dietary: s.optional(s.array(s.string())),
-  calories: s.optionalNullable(s.float64()),
-  optionGroups: s.optional(s.array(s.record(s.string(), s.unknown()))),
-  identifiers: s.optional(s.lazy(() => identifiersSchema)),
-  url: s.optionalNullable(s.string()),
-  sourceUrl: s.optionalNullable(s.string()),
-});
+export const itemSchema: Schema<Item> = s.object<Item>(
+  {
+    id: s.optional(s.string()),
+    name: s.string(),
+    description: s.optionalNullable(s.string()),
+    images: s.optional(s.array(s.lazy(() => imagesItemSchema))),
+    price: s.optional(s.lazy(() => priceItemSchema)),
+    availability: s.optional(s.lazy(() => availabilityItemSchema)),
+    dietary: s.optional(s.array(s.string())),
+    calories: s.optionalNullable(s.float64()),
+    optionGroups: s.optional(s.array(s.record(s.string(), s.unknown()))),
+    identifiers: s.optional(s.lazy(() => identifiersSchema)),
+    url: s.optionalNullable(s.string()),
+    sourceUrl: s.optionalNullable(s.string()),
+  },
+  { additionalProperties: s.json() },
+);

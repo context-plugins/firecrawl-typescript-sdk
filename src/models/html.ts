@@ -1,11 +1,16 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { type3Schema, type Type3 } from "./type3.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { typeHtmlSchema, type TypeHtml } from "./type-html.js";
 
 export type Html = {
-  type: Type3;
+  type: TypeHtml;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const htmlSchema: Schema<Html> = s.object<Html>({
-  type: type3Schema,
-});
+export const htmlSchema: Schema<Html> = s.object<Html>(
+  {
+    type: typeHtmlSchema,
+  },
+  { additionalProperties: s.json() },
+);

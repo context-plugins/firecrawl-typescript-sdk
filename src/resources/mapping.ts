@@ -1,15 +1,16 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { mapRequestSchema, type MapRequest } from "../models/map-request.js";
-import { mapResponseSchema, type MapResponse } from "../models/map-response.js";
-import { map402Error1Schema, type Map402Error1 } from "../models/map402-error1.js";
-import { map429Error1Schema, type Map429Error1 } from "../models/map429-error1.js";
-import { map500Error1Schema, type Map500Error1 } from "../models/map500-error1.js";
+import { mapRequestInternalSchema, type MapRequest } from "../models/map-request.js";
+import { mapResponseInternalSchema, type MapResponse } from "../models/map-response.js";
+import { map402ErrorMapUrlsSchema, type Map402ErrorMapUrls } from "../models/map402-error-map-urls.js";
+import { map429ErrorMapUrlsSchema, type Map429ErrorMapUrls } from "../models/map429-error-map-urls.js";
+import { map500ErrorMapUrlsSchema, type Map500ErrorMapUrls } from "../models/map500-error-map-urls.js";
 import type { Servers } from "../servers.js";
 
 export class Mapping {
@@ -47,10 +48,10 @@ export class Mapping {
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: mapRequestSchema },
+        body: { kind: "json", value: request.body, schema: mapRequestInternalSchema },
       },
       {
-        success: { kind: "json", schema: mapResponseSchema },
+        success: { kind: "json", schema: mapResponseInternalSchema },
         errorFactory: Mapping.MapUrlsError,
       },
       options,
@@ -64,16 +65,16 @@ export namespace Mapping {
   };
 
   export class MapUrlsError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<"map402Error1", Map402Error1>
-      | Declared<"map429Error1", Map429Error1>
-      | Declared<"map500Error1", Map500Error1>
-    >;
+    declare readonly payload:
+      | Declared<"map402ErrorMapUrls", Map402ErrorMapUrls>
+      | Declared<"map429ErrorMapUrls", Map429ErrorMapUrls>
+      | Declared<"map500ErrorMapUrls", Map500ErrorMapUrls>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<MapUrlsError> = [
-      { on: 402, kind: "map402Error1", decode: { kind: "json", schema: map402Error1Schema } },
-      { on: 429, kind: "map429Error1", decode: { kind: "json", schema: map429Error1Schema } },
-      { on: 500, kind: "map500Error1", decode: { kind: "json", schema: map500Error1Schema } },
+      { on: 402, kind: "map402ErrorMapUrls", decode: { kind: "json", schema: map402ErrorMapUrlsSchema } },
+      { on: 429, kind: "map429ErrorMapUrls", decode: { kind: "json", schema: map429ErrorMapUrlsSchema } },
+      { on: 500, kind: "map500ErrorMapUrls", decode: { kind: "json", schema: map500ErrorMapUrlsSchema } },
     ];
   }
 }

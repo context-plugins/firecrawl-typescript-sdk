@@ -28,11 +28,11 @@ Accessor: `client.agent` · Source: `src/resources/agent.ts` · 3 operations · 
 
 ### getAgentStatus
 
-- **Signature**: `getAgentStatus(request: Agent.GetAgentStatusRequest, options?: RequestOptions): ApiPromise<AgentResponse1, ApiError>`
+- **Signature**: `getAgentStatus(request: Agent.GetAgentStatusRequest, options?: RequestOptions): ApiPromise<AgentResponseGetAgentStatus, ApiError>`
 - **Wire**: `GET /agent/{jobId}`
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `AgentResponse1`
+- **Returns**: `AgentResponseGetAgentStatus`
 - **Error**: `FirecrawlApiError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `Agent.GetAgentStatusRequest` (1):
@@ -43,7 +43,7 @@ Accessor: `client.agent` · Source: `src/resources/agent.ts` · 3 operations · 
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `AgentResponse1` | `agentResponse1Schema` | `src/models/agent-response1.ts` |
+| `AgentResponseGetAgentStatus` | `agentResponseGetAgentStatusSchema` | `src/models/agent-response-get-agent-status.ts` |
 
 ### startAgent
 
@@ -54,7 +54,7 @@ Accessor: `client.agent` · Source: `src/resources/agent.ts` · 3 operations · 
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `AgentResponse`
 - **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Agent.StartAgentError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"agent402Error1"` [402] `Agent402Error1` · `"agent429Error1"` [429] `Agent429Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"agent402ErrorStartAgent"` [402] `Agent402ErrorStartAgent` · `"agent429ErrorStartAgent"` [429] `Agent429ErrorStartAgent` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Agent.StartAgentRequest` (1):
 
@@ -66,6 +66,6 @@ Accessor: `client.agent` · Source: `src/resources/agent.ts` · 3 operations · 
 | --- | --- | --- |
 | `AgentRequest` | `agentRequestSchema` | `src/models/agent-request.ts` |
 | `AgentResponse` | `agentResponseSchema` | `src/models/agent-response.ts` |
-| `Agent402Error1` | `agent402Error1Schema` | `src/models/agent402-error1.ts` |
-| `Agent429Error1` | `agent429Error1Schema` | `src/models/agent429-error1.ts` |
+| `Agent402ErrorStartAgent` | `agent402ErrorStartAgentSchema` | `src/models/agent402-error-start-agent.ts` |
+| `Agent429ErrorStartAgent` | `agent429ErrorStartAgentSchema` | `src/models/agent429-error-start-agent.ts` |
 

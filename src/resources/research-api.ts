@@ -1,16 +1,21 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import * as s from "../core/validation/index.js";
-import { Mode5, mode5Schema } from "../models/mode5.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  researchSearchPapersResponseSchema,
+  ModeResearchRelatedPapers,
+  modeResearchRelatedPapersSchema,
+} from "../models/mode-research-related-papers.js";
+import {
+  researchSearchPapersResponseInternalSchema,
   type ResearchSearchPapersResponse,
 } from "../models/research-search-papers-response.js";
 import {
-  researchSimilarPapersResponseSchema,
+  researchSimilarPapersResponseInternalSchema,
   type ResearchSimilarPapersResponse,
 } from "../models/research-similar-papers-response.js";
 import {
@@ -91,7 +96,11 @@ export class ResearchApi {
         pathParams: [{ name: "id", value: request.id, schema: s.string() }],
         query: [
           { name: "intent", value: request.intent, schema: s.string() },
-          { name: "mode", value: request.mode, schema: s.defaulted(mode5Schema, Mode5.Similar) },
+          {
+            name: "mode",
+            value: request.mode,
+            schema: s.defaulted(modeResearchRelatedPapersSchema, ModeResearchRelatedPapers.Similar),
+          },
           { name: "k", value: request.k, schema: s.defaulted(s.int(), 40) },
           { name: "rerank", value: request.rerank, schema: s.optional(s.boolean()) },
           { name: "anchor", value: request.anchor, schema: s.optional(s.string()) },
@@ -100,7 +109,7 @@ export class ResearchApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: researchSimilarPapersResponseSchema },
+        success: { kind: "json", schema: researchSimilarPapersResponseInternalSchema },
         errorFactory: ResearchApi.ResearchRelatedPapersError,
       },
       options,
@@ -141,7 +150,7 @@ export class ResearchApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: researchSearchPapersResponseSchema },
+        success: { kind: "json", schema: researchSearchPapersResponseInternalSchema },
         errorFactory: ResearchApi.ResearchSearchPapersError,
       },
       options,
@@ -162,14 +171,22 @@ export namespace ResearchApi {
     k?: number;
   };
 
+  export const researchGetPaperRequestSchema: Schema<ResearchGetPaperRequest> = s.lazySchema(() =>
+    s.object<ResearchGetPaperRequest>({
+      id: s.string(),
+      query: s.optional(s.string().check(s.minLength(1))),
+      k: s.defaulted(s.int().check(s.gte(1), s.lte(50)), 4),
+    }),
+  );
+
   export class ResearchGetPaperError extends ApiError {
-    declare readonly payload: ErrorPayload<
+    declare readonly payload:
       | Declared<"error400", undefined>
       | Declared<"error401", undefined>
       | Declared<"error404", undefined>
       | Declared<"error429", undefined>
       | Declared<"error500", undefined>
-    >;
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<ResearchGetPaperError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },
@@ -185,8 +202,8 @@ export namespace ResearchApi {
     id: string;
     /** Natural-language ranking/filtering intent used for semantic ranking. */
     intent: string;
-    /** Structural expansion mode. @default Mode5.Similar */
-    mode?: Mode5;
+    /** Structural expansion mode. @default ModeResearchRelatedPapers.Similar */
+    mode?: ModeResearchRelatedPapers;
     /** Maximum number of related papers to return. @default 40 */
     k?: number;
     /** Apply an additional rerank over fused candidates. */
@@ -195,13 +212,24 @@ export namespace ResearchApi {
     anchor?: string;
   };
 
+  export const researchRelatedPapersRequestSchema: Schema<ResearchRelatedPapersRequest> = s.lazySchema(() =>
+    s.object<ResearchRelatedPapersRequest>({
+      id: s.string(),
+      intent: s.string().check(s.minLength(1)),
+      mode: s.defaulted(modeResearchRelatedPapersSchema, ModeResearchRelatedPapers.Similar),
+      k: s.defaulted(s.int().check(s.gte(1), s.lte(500)), 40),
+      rerank: s.optional(s.boolean()),
+      anchor: s.optional(s.string()),
+    }),
+  );
+
   export class ResearchRelatedPapersError extends ApiError {
-    declare readonly payload: ErrorPayload<
+    declare readonly payload:
       | Declared<"error400", undefined>
       | Declared<"error401", undefined>
       | Declared<"error429", undefined>
       | Declared<"error500", undefined>
-    >;
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<ResearchRelatedPapersError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },
@@ -226,13 +254,24 @@ export namespace ResearchApi {
     to?: string;
   };
 
+  export const researchSearchPapersRequestSchema: Schema<ResearchSearchPapersRequest> = s.lazySchema(() =>
+    s.object<ResearchSearchPapersRequest>({
+      query: s.string().check(s.minLength(1)),
+      k: s.defaulted(s.int().check(s.gte(1), s.lte(500)), 40),
+      authors: s.optional(s.string()),
+      categories: s.optional(s.string()),
+      from: s.optional(s.dateOnly()),
+      to: s.optional(s.dateOnly()),
+    }),
+  );
+
   export class ResearchSearchPapersError extends ApiError {
-    declare readonly payload: ErrorPayload<
+    declare readonly payload:
       | Declared<"error400", undefined>
       | Declared<"error401", undefined>
       | Declared<"error429", undefined>
       | Declared<"error500", undefined>
-    >;
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<ResearchSearchPapersError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },

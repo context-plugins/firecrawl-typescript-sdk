@@ -10,6 +10,16 @@ export type AuditMetadata = {
   username: string;
 };
 
-export const auditMetadataSchema: Schema<AuditMetadata> = s.object<AuditMetadata>({
+const auditMetadataProperties: s.Shape<AuditMetadata> = {
   username: s.string(),
-});
+};
+
+export const auditMetadataInternalSchema: Schema<AuditMetadata> =
+  s.object<AuditMetadata>(auditMetadataProperties);
+
+export const auditMetadataSchema: Schema<AuditMetadata> = s.lazySchema(() =>
+  s.object<AuditMetadata>({
+    ...auditMetadataProperties,
+    username: s.string().check(s.maxLength(1024)),
+  }),
+);

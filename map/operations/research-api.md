@@ -44,14 +44,14 @@ Accessor: `client.researchApi` · Source: `src/resources/research-api.ts` · 3 o
 | --- | --- | --- | --- | --- |
 | `id` | `path` | `string` | yes | — |
 | `intent` | `query` | `string` | yes | — |
-| `mode` | `query` | `Mode5` | no | `Mode5.Similar` |
+| `mode` | `query` | `ModeResearchRelatedPapers` | no | `ModeResearchRelatedPapers.Similar` |
 | `k` | `query` | `number` | no | `40` |
 | `rerank` | `query` | `boolean` | no | — |
 | `anchor` | `query` | `string` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Mode5` | `mode5Schema` | `src/models/mode5.ts` |
+| `ModeResearchRelatedPapers` | `modeResearchRelatedPapersSchema` | `src/models/mode-research-related-papers.ts` |
 | `ResearchSimilarPapersResponse` | `researchSimilarPapersResponseSchema` | `src/models/research-similar-papers-response.ts` |
 
 ### researchSearchPapers

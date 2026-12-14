@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ScrapeInteractResponse = {
   success?: boolean;
@@ -26,18 +26,23 @@ export type ScrapeInteractResponse = {
   killed?: boolean;
   /** Error message if the code raised an exception */
   error?: string | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const scrapeInteractResponseSchema: Schema<ScrapeInteractResponse> = s.object<ScrapeInteractResponse>({
-  success: s.optional(s.boolean()),
-  cdpUrl: s.optionalNullable(s.string()),
-  liveViewUrl: s.optionalNullable(s.string()),
-  interactiveLiveViewUrl: s.optionalNullable(s.string()),
-  output: s.optionalNullable(s.string()),
-  stdout: s.optionalNullable(s.string()),
-  result: s.optionalNullable(s.string()),
-  stderr: s.optionalNullable(s.string()),
-  exitCode: s.optionalNullable(s.int()),
-  killed: s.optional(s.boolean()),
-  error: s.optionalNullable(s.string()),
-});
+export const scrapeInteractResponseSchema: Schema<ScrapeInteractResponse> = s.object<ScrapeInteractResponse>(
+  {
+    success: s.optional(s.boolean()),
+    cdpUrl: s.optionalNullable(s.string()),
+    liveViewUrl: s.optionalNullable(s.string()),
+    interactiveLiveViewUrl: s.optionalNullable(s.string()),
+    output: s.optionalNullable(s.string()),
+    stdout: s.optionalNullable(s.string()),
+    result: s.optionalNullable(s.string()),
+    stderr: s.optionalNullable(s.string()),
+    exitCode: s.optionalNullable(s.int()),
+    killed: s.optional(s.boolean()),
+    error: s.optionalNullable(s.string()),
+  },
+  { additionalProperties: s.json() },
+);

@@ -1,49 +1,50 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import * as s from "../core/validation/index.js";
 import {
   teamCreditUsageHistoricalResponseSchema,
   type TeamCreditUsageHistoricalResponse,
 } from "../models/team-credit-usage-historical-response.js";
 import {
-  teamCreditUsageHistorical500Error1Schema,
-  type TeamCreditUsageHistorical500Error1,
-} from "../models/team-credit-usage-historical500-error1.js";
+  teamCreditUsageHistorical500ErrorGetHistoricalCreditUsageSchema,
+  type TeamCreditUsageHistorical500ErrorGetHistoricalCreditUsage,
+} from "../models/team-credit-usage-historical500-error-get-historical-credit-usage.js";
 import {
   teamCreditUsageResponseSchema,
   type TeamCreditUsageResponse,
 } from "../models/team-credit-usage-response.js";
 import {
-  teamCreditUsage404Error1Schema,
-  type TeamCreditUsage404Error1,
-} from "../models/team-credit-usage404-error1.js";
+  teamCreditUsage404ErrorGetCreditUsageSchema,
+  type TeamCreditUsage404ErrorGetCreditUsage,
+} from "../models/team-credit-usage404-error-get-credit-usage.js";
 import {
-  teamCreditUsage500Error1Schema,
-  type TeamCreditUsage500Error1,
-} from "../models/team-credit-usage500-error1.js";
+  teamCreditUsage500ErrorGetCreditUsageSchema,
+  type TeamCreditUsage500ErrorGetCreditUsage,
+} from "../models/team-credit-usage500-error-get-credit-usage.js";
 import {
   teamTokenUsageHistoricalResponseSchema,
   type TeamTokenUsageHistoricalResponse,
 } from "../models/team-token-usage-historical-response.js";
 import {
-  teamTokenUsageHistorical500Error1Schema,
-  type TeamTokenUsageHistorical500Error1,
-} from "../models/team-token-usage-historical500-error1.js";
+  teamTokenUsageHistorical500ErrorGetHistoricalTokenUsageSchema,
+  type TeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage,
+} from "../models/team-token-usage-historical500-error-get-historical-token-usage.js";
 import {
   teamTokenUsageResponseSchema,
   type TeamTokenUsageResponse,
 } from "../models/team-token-usage-response.js";
 import {
-  teamTokenUsage404Error1Schema,
-  type TeamTokenUsage404Error1,
-} from "../models/team-token-usage404-error1.js";
+  teamTokenUsage404ErrorGetTokenUsageSchema,
+  type TeamTokenUsage404ErrorGetTokenUsage,
+} from "../models/team-token-usage404-error-get-token-usage.js";
 import {
-  teamTokenUsage500Error1Schema,
-  type TeamTokenUsage500Error1,
-} from "../models/team-token-usage500-error1.js";
+  teamTokenUsage500ErrorGetTokenUsageSchema,
+  type TeamTokenUsage500ErrorGetTokenUsage,
+} from "../models/team-token-usage500-error-get-token-usage.js";
 import type { Servers } from "../servers.js";
 
 export class Billing {
@@ -101,7 +102,7 @@ export class Billing {
    * could not be obtained
    */
   getHistoricalCreditUsage(
-    request: Billing.GetHistoricalCreditUsageRequest,
+    request: Billing.GetHistoricalCreditUsageRequest = {},
     options?: RequestOptions,
   ): ApiPromise<TeamCreditUsageHistoricalResponse, Billing.GetHistoricalCreditUsageError> {
     return this.#rawClient.execute(
@@ -135,7 +136,7 @@ export class Billing {
    * could not be obtained
    */
   getHistoricalTokenUsage(
-    request: Billing.GetHistoricalTokenUsageRequest,
+    request: Billing.GetHistoricalTokenUsageRequest = {},
     options?: RequestOptions,
   ): ApiPromise<TeamTokenUsageHistoricalResponse, Billing.GetHistoricalTokenUsageError> {
     return this.#rawClient.execute(
@@ -190,21 +191,21 @@ export class Billing {
 
 export namespace Billing {
   export class GetCreditUsageError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<"teamCreditUsage404Error1", TeamCreditUsage404Error1>
-      | Declared<"teamCreditUsage500Error1", TeamCreditUsage500Error1>
-    >;
+    declare readonly payload:
+      | Declared<"teamCreditUsage404ErrorGetCreditUsage", TeamCreditUsage404ErrorGetCreditUsage>
+      | Declared<"teamCreditUsage500ErrorGetCreditUsage", TeamCreditUsage500ErrorGetCreditUsage>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<GetCreditUsageError> = [
       {
         on: 404,
-        kind: "teamCreditUsage404Error1",
-        decode: { kind: "json", schema: teamCreditUsage404Error1Schema },
+        kind: "teamCreditUsage404ErrorGetCreditUsage",
+        decode: { kind: "json", schema: teamCreditUsage404ErrorGetCreditUsageSchema },
       },
       {
         on: 500,
-        kind: "teamCreditUsage500Error1",
-        decode: { kind: "json", schema: teamCreditUsage500Error1Schema },
+        kind: "teamCreditUsage500ErrorGetCreditUsage",
+        decode: { kind: "json", schema: teamCreditUsage500ErrorGetCreditUsageSchema },
       },
     ];
   }
@@ -215,15 +216,18 @@ export namespace Billing {
   };
 
   export class GetHistoricalCreditUsageError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"teamCreditUsageHistorical500Error1", TeamCreditUsageHistorical500Error1>
-    >;
+    declare readonly payload:
+      | Declared<
+          "teamCreditUsageHistorical500ErrorGetHistoricalCreditUsage",
+          TeamCreditUsageHistorical500ErrorGetHistoricalCreditUsage
+        >
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<GetHistoricalCreditUsageError> = [
       {
         on: 500,
-        kind: "teamCreditUsageHistorical500Error1",
-        decode: { kind: "json", schema: teamCreditUsageHistorical500Error1Schema },
+        kind: "teamCreditUsageHistorical500ErrorGetHistoricalCreditUsage",
+        decode: { kind: "json", schema: teamCreditUsageHistorical500ErrorGetHistoricalCreditUsageSchema },
       },
     ];
   }
@@ -234,35 +238,38 @@ export namespace Billing {
   };
 
   export class GetHistoricalTokenUsageError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"teamTokenUsageHistorical500Error1", TeamTokenUsageHistorical500Error1>
-    >;
+    declare readonly payload:
+      | Declared<
+          "teamTokenUsageHistorical500ErrorGetHistoricalTokenUsage",
+          TeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage
+        >
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<GetHistoricalTokenUsageError> = [
       {
         on: 500,
-        kind: "teamTokenUsageHistorical500Error1",
-        decode: { kind: "json", schema: teamTokenUsageHistorical500Error1Schema },
+        kind: "teamTokenUsageHistorical500ErrorGetHistoricalTokenUsage",
+        decode: { kind: "json", schema: teamTokenUsageHistorical500ErrorGetHistoricalTokenUsageSchema },
       },
     ];
   }
 
   export class GetTokenUsageError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      | Declared<"teamTokenUsage404Error1", TeamTokenUsage404Error1>
-      | Declared<"teamTokenUsage500Error1", TeamTokenUsage500Error1>
-    >;
+    declare readonly payload:
+      | Declared<"teamTokenUsage404ErrorGetTokenUsage", TeamTokenUsage404ErrorGetTokenUsage>
+      | Declared<"teamTokenUsage500ErrorGetTokenUsage", TeamTokenUsage500ErrorGetTokenUsage>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<GetTokenUsageError> = [
       {
         on: 404,
-        kind: "teamTokenUsage404Error1",
-        decode: { kind: "json", schema: teamTokenUsage404Error1Schema },
+        kind: "teamTokenUsage404ErrorGetTokenUsage",
+        decode: { kind: "json", schema: teamTokenUsage404ErrorGetTokenUsageSchema },
       },
       {
         on: 500,
-        kind: "teamTokenUsage500Error1",
-        decode: { kind: "json", schema: teamTokenUsage500Error1Schema },
+        kind: "teamTokenUsage500ErrorGetTokenUsage",
+        decode: { kind: "json", schema: teamTokenUsage500ErrorGetTokenUsageSchema },
       },
     ];
   }

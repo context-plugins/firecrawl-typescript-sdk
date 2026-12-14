@@ -1,11 +1,16 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { type10Schema, type Type10 } from "./type10.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { typeBrandingSchema, type TypeBranding } from "./type-branding.js";
 
 export type Branding = {
-  type: Type10;
+  type: TypeBranding;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const brandingSchema: Schema<Branding> = s.object<Branding>({
-  type: type10Schema,
-});
+export const brandingSchema: Schema<Branding> = s.object<Branding>(
+  {
+    type: typeBrandingSchema,
+  },
+  { additionalProperties: s.json() },
+);

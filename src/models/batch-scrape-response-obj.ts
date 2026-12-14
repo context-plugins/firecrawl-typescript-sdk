@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type BatchScrapeResponseObj = {
   success?: boolean;
@@ -11,9 +11,11 @@ export type BatchScrapeResponseObj = {
    * ignoreInvalidURLs is false, this field will be undefined.
    */
   invalidUrLs?: string[] | null;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const batchScrapeResponseObjSchema: Schema<BatchScrapeResponseObj> = s.object<BatchScrapeResponseObj>({
+const batchScrapeResponseObjProperties: s.Shape<BatchScrapeResponseObj> = {
   success: s.optional(s.boolean()),
   id: s.optional(s.string()),
   url: s.optional(s.string()),
@@ -21,4 +23,17 @@ export const batchScrapeResponseObjSchema: Schema<BatchScrapeResponseObj> = s.ob
   _keysMap: {
     invalidUrLs: "invalidURLs",
   },
-});
+};
+
+export const batchScrapeResponseObjInternalSchema: Schema<BatchScrapeResponseObj> =
+  s.object<BatchScrapeResponseObj>(batchScrapeResponseObjProperties, { additionalProperties: s.json() });
+
+export const batchScrapeResponseObjSchema: Schema<BatchScrapeResponseObj> = s.lazySchema(() =>
+  s.object<BatchScrapeResponseObj>(
+    {
+      ...batchScrapeResponseObjProperties,
+      url: s.optional(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

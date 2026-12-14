@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 /** The availability of the variant. Always present on a variant. */
 export type Availability = {
@@ -7,9 +7,14 @@ export type Availability = {
   inStock: boolean;
   /** Human-readable availability text (e.g. 'In Stock'). */
   text?: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const availabilitySchema: Schema<Availability> = s.object<Availability>({
-  inStock: s.boolean(),
-  text: s.optional(s.string()),
-});
+export const availabilitySchema: Schema<Availability> = s.object<Availability>(
+  {
+    inStock: s.boolean(),
+    text: s.optional(s.string()),
+  },
+  { additionalProperties: s.json() },
+);

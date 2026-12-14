@@ -1,6 +1,10 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { data2Schema, type Data2 } from "./data2.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  dataWithMarkdownInternalSchema,
+  dataWithMarkdownSchema,
+  type DataWithMarkdown,
+} from "./data-with-markdown.js";
 
 export type CrawlStatusResponseObj = {
   /** The current status of the crawl. Can be `scraping`, `completed`, or `failed`. */
@@ -31,10 +35,12 @@ export type CrawlStatusResponseObj = {
    */
   next?: string | null;
   /** The data of the crawl. */
-  data?: Data2[];
+  data?: DataWithMarkdown[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const crawlStatusResponseObjSchema: Schema<CrawlStatusResponseObj> = s.object<CrawlStatusResponseObj>({
+const crawlStatusResponseObjProperties: s.Shape<CrawlStatusResponseObj> = {
   status: s.optional(s.string()),
   total: s.optional(s.int()),
   completed: s.optional(s.int()),
@@ -44,5 +50,18 @@ export const crawlStatusResponseObjSchema: Schema<CrawlStatusResponseObj> = s.ob
   completedAt: s.optional(s.dateTime()),
   duration: s.optional(s.float64()),
   next: s.optionalNullable(s.string()),
-  data: s.optional(s.array(s.lazy(() => data2Schema))),
-});
+  data: s.optional(s.array(s.lazy(() => dataWithMarkdownInternalSchema))),
+};
+
+export const crawlStatusResponseObjInternalSchema: Schema<CrawlStatusResponseObj> =
+  s.object<CrawlStatusResponseObj>(crawlStatusResponseObjProperties, { additionalProperties: s.json() });
+
+export const crawlStatusResponseObjSchema: Schema<CrawlStatusResponseObj> = s.lazySchema(() =>
+  s.object<CrawlStatusResponseObj>(
+    {
+      ...crawlStatusResponseObjProperties,
+      data: s.optional(s.array(s.lazy(() => dataWithMarkdownSchema))),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

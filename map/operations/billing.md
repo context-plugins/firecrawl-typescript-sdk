@@ -14,23 +14,23 @@ Accessor: `client.billing` · Source: `src/resources/billing.ts` · 4 operations
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `TeamCreditUsageResponse`
 - **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Billing.GetCreditUsageError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"teamCreditUsage404Error1"` [404] `TeamCreditUsage404Error1` · `"teamCreditUsage500Error1"` [500] `TeamCreditUsage500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"teamCreditUsage404ErrorGetCreditUsage"` [404] `TeamCreditUsage404ErrorGetCreditUsage` · `"teamCreditUsage500ErrorGetCreditUsage"` [500] `TeamCreditUsage500ErrorGetCreditUsage` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `TeamCreditUsageResponse` | `teamCreditUsageResponseSchema` | `src/models/team-credit-usage-response.ts` |
-| `TeamCreditUsage404Error1` | `teamCreditUsage404Error1Schema` | `src/models/team-credit-usage404-error1.ts` |
-| `TeamCreditUsage500Error1` | `teamCreditUsage500Error1Schema` | `src/models/team-credit-usage500-error1.ts` |
+| `TeamCreditUsage404ErrorGetCreditUsage` | `teamCreditUsage404ErrorGetCreditUsageSchema` | `src/models/team-credit-usage404-error-get-credit-usage.ts` |
+| `TeamCreditUsage500ErrorGetCreditUsage` | `teamCreditUsage500ErrorGetCreditUsageSchema` | `src/models/team-credit-usage500-error-get-credit-usage.ts` |
 
 ### getHistoricalCreditUsage
 
-- **Signature**: `getHistoricalCreditUsage(request: Billing.GetHistoricalCreditUsageRequest, options?: RequestOptions): ApiPromise<TeamCreditUsageHistoricalResponse, Billing.GetHistoricalCreditUsageError>`
+- **Signature**: `getHistoricalCreditUsage(request?: Billing.GetHistoricalCreditUsageRequest, options?: RequestOptions): ApiPromise<TeamCreditUsageHistoricalResponse, Billing.GetHistoricalCreditUsageError>`
 - **Wire**: `GET /team/credit-usage/historical`
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `TeamCreditUsageHistoricalResponse`
 - **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Billing.GetHistoricalCreditUsageError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"teamCreditUsageHistorical500Error1"` [500] `TeamCreditUsageHistorical500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"teamCreditUsageHistorical500ErrorGetHistoricalCreditUsage"` [500] `TeamCreditUsageHistorical500ErrorGetHistoricalCreditUsage` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Billing.GetHistoricalCreditUsageRequest` (1):
 
@@ -41,17 +41,17 @@ Accessor: `client.billing` · Source: `src/resources/billing.ts` · 4 operations
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `TeamCreditUsageHistoricalResponse` | `teamCreditUsageHistoricalResponseSchema` | `src/models/team-credit-usage-historical-response.ts` |
-| `TeamCreditUsageHistorical500Error1` | `teamCreditUsageHistorical500Error1Schema` | `src/models/team-credit-usage-historical500-error1.ts` |
+| `TeamCreditUsageHistorical500ErrorGetHistoricalCreditUsage` | `teamCreditUsageHistorical500ErrorGetHistoricalCreditUsageSchema` | `src/models/team-credit-usage-historical500-error-get-historical-credit-usage.ts` |
 
 ### getHistoricalTokenUsage
 
-- **Signature**: `getHistoricalTokenUsage(request: Billing.GetHistoricalTokenUsageRequest, options?: RequestOptions): ApiPromise<TeamTokenUsageHistoricalResponse, Billing.GetHistoricalTokenUsageError>`
+- **Signature**: `getHistoricalTokenUsage(request?: Billing.GetHistoricalTokenUsageRequest, options?: RequestOptions): ApiPromise<TeamTokenUsageHistoricalResponse, Billing.GetHistoricalTokenUsageError>`
 - **Wire**: `GET /team/token-usage/historical`
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `TeamTokenUsageHistoricalResponse`
 - **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Billing.GetHistoricalTokenUsageError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"teamTokenUsageHistorical500Error1"` [500] `TeamTokenUsageHistorical500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"teamTokenUsageHistorical500ErrorGetHistoricalTokenUsage"` [500] `TeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Billing.GetHistoricalTokenUsageRequest` (1):
 
@@ -62,7 +62,7 @@ Accessor: `client.billing` · Source: `src/resources/billing.ts` · 4 operations
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `TeamTokenUsageHistoricalResponse` | `teamTokenUsageHistoricalResponseSchema` | `src/models/team-token-usage-historical-response.ts` |
-| `TeamTokenUsageHistorical500Error1` | `teamTokenUsageHistorical500Error1Schema` | `src/models/team-token-usage-historical500-error1.ts` |
+| `TeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage` | `teamTokenUsageHistorical500ErrorGetHistoricalTokenUsageSchema` | `src/models/team-token-usage-historical500-error-get-historical-token-usage.ts` |
 
 ### getTokenUsage
 
@@ -72,11 +72,11 @@ Accessor: `client.billing` · Source: `src/resources/billing.ts` · 4 operations
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `TeamTokenUsageResponse`
 - **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Billing.GetTokenUsageError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"teamTokenUsage404Error1"` [404] `TeamTokenUsage404Error1` · `"teamTokenUsage500Error1"` [500] `TeamTokenUsage500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"teamTokenUsage404ErrorGetTokenUsage"` [404] `TeamTokenUsage404ErrorGetTokenUsage` · `"teamTokenUsage500ErrorGetTokenUsage"` [500] `TeamTokenUsage500ErrorGetTokenUsage` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `TeamTokenUsageResponse` | `teamTokenUsageResponseSchema` | `src/models/team-token-usage-response.ts` |
-| `TeamTokenUsage404Error1` | `teamTokenUsage404Error1Schema` | `src/models/team-token-usage404-error1.ts` |
-| `TeamTokenUsage500Error1` | `teamTokenUsage500Error1Schema` | `src/models/team-token-usage500-error1.ts` |
+| `TeamTokenUsage404ErrorGetTokenUsage` | `teamTokenUsage404ErrorGetTokenUsageSchema` | `src/models/team-token-usage404-error-get-token-usage.ts` |
+| `TeamTokenUsage500ErrorGetTokenUsage` | `teamTokenUsage500ErrorGetTokenUsageSchema` | `src/models/team-token-usage500-error-get-token-usage.ts` |
 

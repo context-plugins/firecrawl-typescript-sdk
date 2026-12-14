@@ -48,7 +48,7 @@ export class FirecrawlApiClient {
 
   constructor(options: ClientOptions = {}) {
     this.#rawClient = new RawClient({
-      ...buildCoreClientOptions(options, "FIRECRAWL_API_CLIENT_LOG"),
+      ...buildCoreClientOptions(options, "FIRECRAWL_API_LOG"),
       defaultHeaders: [
         { name: "User-Agent", value: "FirecrawlApiClient/2.0.0 TypeScript", schema: s.string() },
         { name: "X-APIMatic-Lang", value: "TypeScript", schema: s.string() },

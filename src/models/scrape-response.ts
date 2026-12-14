@@ -1,13 +1,34 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { data1Schema, type Data1 } from "./data1.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  dataScrapeResponseInternalSchema,
+  dataScrapeResponseSchema,
+  type DataScrapeResponse,
+} from "./data-scrape-response.js";
 
 export type ScrapeResponse = {
   success?: boolean;
-  data?: Data1;
+  data?: DataScrapeResponse;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const scrapeResponseSchema: Schema<ScrapeResponse> = s.object<ScrapeResponse>({
+const scrapeResponseProperties: s.Shape<ScrapeResponse> = {
   success: s.optional(s.boolean()),
-  data: s.optional(s.lazy(() => data1Schema)),
-});
+  data: s.optional(s.lazy(() => dataScrapeResponseInternalSchema)),
+};
+
+export const scrapeResponseInternalSchema: Schema<ScrapeResponse> = s.object<ScrapeResponse>(
+  scrapeResponseProperties,
+  { additionalProperties: s.json() },
+);
+
+export const scrapeResponseSchema: Schema<ScrapeResponse> = s.lazySchema(() =>
+  s.object<ScrapeResponse>(
+    {
+      ...scrapeResponseProperties,
+      data: s.optional(s.lazy(() => dataScrapeResponseSchema)),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

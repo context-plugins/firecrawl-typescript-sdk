@@ -1,11 +1,16 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { type17Schema, type Type17 } from "./type17.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { typePdfSchema, type TypePdf } from "./type-pdf.js";
 
 export type Pdf = {
-  type: Type17;
+  type: TypePdf;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const pdfSchema: Schema<Pdf> = s.object<Pdf>({
-  type: type17Schema,
-});
+export const pdfSchema: Schema<Pdf> = s.object<Pdf>(
+  {
+    type: typePdfSchema,
+  },
+  { additionalProperties: s.json() },
+);

@@ -1,12 +1,13 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import {
-  endpointFeedbackRequestSchema,
+  endpointFeedbackRequestInternalSchema,
   type EndpointFeedbackRequest,
 } from "../models/endpoint-feedback-request.js";
 import {
@@ -15,7 +16,7 @@ import {
 } from "../models/feedback-error-response.js";
 import { feedbackResponseSchema, type FeedbackResponse } from "../models/feedback-response.js";
 import {
-  searchFeedbackRequestSchema,
+  searchFeedbackRequestInternalSchema,
   type SearchFeedbackRequest,
 } from "../models/search-feedback-request.js";
 import type { Servers } from "../servers.js";
@@ -55,7 +56,7 @@ export class Feedback {
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: endpointFeedbackRequestSchema },
+        body: { kind: "json", value: request.body, schema: endpointFeedbackRequestInternalSchema },
       },
       {
         success: { kind: "json", schema: feedbackResponseSchema },
@@ -89,7 +90,7 @@ export class Feedback {
         pathParams: [{ name: "jobId", value: request.jobId, schema: s.string() }],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: searchFeedbackRequestSchema },
+        body: { kind: "json", value: request.body, schema: searchFeedbackRequestInternalSchema },
       },
       {
         success: { kind: "json", schema: feedbackResponseSchema },
@@ -106,13 +107,13 @@ export namespace Feedback {
   };
 
   export class SubmitEndpointFeedbackError extends ApiError {
-    declare readonly payload: ErrorPayload<
+    declare readonly payload:
       | Declared<"feedbackErrorResponse", FeedbackErrorResponse>
       | Declared<"feedbackErrorResponse2", FeedbackErrorResponse>
       | Declared<"feedbackErrorResponse3", FeedbackErrorResponse>
       | Declared<"feedbackErrorResponse4", FeedbackErrorResponse>
       | Declared<"feedbackErrorResponse5", FeedbackErrorResponse>
-    >;
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<SubmitEndpointFeedbackError> = [
       {
@@ -150,13 +151,13 @@ export namespace Feedback {
   };
 
   export class SubmitSearchFeedbackError extends ApiError {
-    declare readonly payload: ErrorPayload<
+    declare readonly payload:
       | Declared<"feedbackErrorResponse", FeedbackErrorResponse>
       | Declared<"feedbackErrorResponse2", FeedbackErrorResponse>
       | Declared<"feedbackErrorResponse3", FeedbackErrorResponse>
       | Declared<"feedbackErrorResponse4", FeedbackErrorResponse>
       | Declared<"feedbackErrorResponse5", FeedbackErrorResponse>
-    >;
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<SubmitSearchFeedbackError> = [
       {

@@ -1,11 +1,16 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { type1Schema, type Type1 } from "./type1.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { typeMarkdownSchema, type TypeMarkdown } from "./type-markdown.js";
 
 export type Markdown = {
-  type: Type1;
+  type: TypeMarkdown;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const markdownSchema: Schema<Markdown> = s.object<Markdown>({
-  type: type1Schema,
-});
+export const markdownSchema: Schema<Markdown> = s.object<Markdown>(
+  {
+    type: typeMarkdownSchema,
+  },
+  { additionalProperties: s.json() },
+);

@@ -1,8 +1,12 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { auditMetadataSchema, type AuditMetadata } from "./audit-metadata.js";
-import { parser1Schema, type Parser1 } from "./parser1.js";
-import { proxy1Schema, type Proxy1 } from "./proxy1.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { auditMetadataInternalSchema, auditMetadataSchema, type AuditMetadata } from "./audit-metadata.js";
+import {
+  parserParseOptionsInternalSchema,
+  parserParseOptionsSchema,
+  type ParserParseOptions,
+} from "./parser-parse-options.js";
+import { proxyParseOptionsSchema, type ProxyParseOptions } from "./proxy-parse-options.js";
 import { parseFormatSchema, type ParseFormat } from "./unions/parse-format.js";
 import { redactPiiSchema, type RedactPii } from "./unions/redact-pii.js";
 
@@ -33,7 +37,7 @@ export type ParseOptions = {
    */
   timeout?: number;
   /** Controls file parser behavior when relevant (for example PDF parser mode). */
-  parsers?: Parser1[];
+  parsers?: ParserParseOptions[];
   /** Skip TLS certificate verification when making requests. @default true */
   skipTlsVerification?: boolean;
   /** Remove base64-encoded images from output and keep alt text placeholders. @default true */
@@ -46,7 +50,7 @@ export type ParseOptions = {
    */
   redactPii?: RedactPii;
   /** Proxy mode for parse uploads. `/parse` supports only `basic` and `auto`. */
-  proxy?: Proxy1;
+  proxy?: ProxyParseOptions;
   /** Origin identifier for analytics and logging. @default "api" */
   origin?: string;
   /** Optional integration identifier. */
@@ -63,26 +67,45 @@ export type ParseOptions = {
    * @default false
    */
   zeroDataRetention?: boolean;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const parseOptionsSchema: Schema<ParseOptions> = s.object<ParseOptions>({
+const parseOptionsProperties: s.Shape<ParseOptions> = {
   formats: s.optional(s.array(s.lazy(() => parseFormatSchema))),
   onlyMainContent: s.defaulted(s.boolean(), true),
   includeTags: s.optional(s.array(s.string())),
   excludeTags: s.optional(s.array(s.string())),
   headers: s.optional(s.record(s.string(), s.unknown())),
   timeout: s.defaulted(s.int(), 30000),
-  parsers: s.optional(s.array(s.lazy(() => parser1Schema))),
+  parsers: s.optional(s.array(s.lazy(() => parserParseOptionsInternalSchema))),
   skipTlsVerification: s.defaulted(s.boolean(), true),
   removeBase64Images: s.defaulted(s.boolean(), true),
   blockAds: s.defaulted(s.boolean(), true),
   redactPii: s.optional(s.lazy(() => redactPiiSchema)),
-  proxy: s.optional(s.lazy(() => proxy1Schema)),
+  proxy: s.optional(s.lazy(() => proxyParseOptionsSchema)),
   origin: s.defaulted(s.string(), "api"),
   integration: s.optionalNullable(s.string()),
-  auditMetadata: s.optional(s.lazy(() => auditMetadataSchema)),
+  auditMetadata: s.optional(s.lazy(() => auditMetadataInternalSchema)),
   zeroDataRetention: s.defaulted(s.boolean(), false),
   _keysMap: {
     redactPii: "redactPII",
   },
-});
+};
+
+export const parseOptionsInternalSchema: Schema<ParseOptions> = s.object<ParseOptions>(
+  parseOptionsProperties,
+  { additionalProperties: s.json() },
+);
+
+export const parseOptionsSchema: Schema<ParseOptions> = s.lazySchema(() =>
+  s.object<ParseOptions>(
+    {
+      ...parseOptionsProperties,
+      timeout: s.defaulted(s.int().check(s.lte(300000)), 30000),
+      parsers: s.optional(s.array(s.lazy(() => parserParseOptionsSchema))),
+      auditMetadata: s.optional(s.lazy(() => auditMetadataSchema)),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

@@ -1,8 +1,8 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { scrapeOptionsSchema, type ScrapeOptions } from "./scrape-options.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { scrapeOptionsInternalSchema, scrapeOptionsSchema, type ScrapeOptions } from "./scrape-options.js";
 import { Sitemap, sitemapSchema } from "./sitemap.js";
-import { webhook1Schema, type Webhook1 } from "./webhook1.js";
+import { webhookCrawlRequestSchema, type WebhookCrawlRequest } from "./webhook-crawl-request.js";
 
 export type CrawlRequest = {
   /** The base URL to start crawling from */
@@ -103,7 +103,7 @@ export type CrawlRequest = {
    */
   maxConcurrency?: number;
   /** A webhook specification object. */
-  webhook?: Webhook1;
+  webhook?: WebhookCrawlRequest;
   scrapeOptions?: ScrapeOptions;
   /**
    * If true, this will enable zero data retention for this crawl. To enable this feature, please
@@ -112,9 +112,11 @@ export type CrawlRequest = {
    * @default false
    */
   zeroDataRetention?: boolean;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const crawlRequestSchema: Schema<CrawlRequest> = s.object<CrawlRequest>({
+const crawlRequestProperties: s.Shape<CrawlRequest> = {
   url: s.string(),
   prompt: s.optional(s.string()),
   excludePaths: s.optional(s.array(s.string())),
@@ -131,10 +133,26 @@ export const crawlRequestSchema: Schema<CrawlRequest> = s.object<CrawlRequest>({
   robotsUserAgent: s.optional(s.string()),
   delay: s.optional(s.float64()),
   maxConcurrency: s.optional(s.int()),
-  webhook: s.optional(s.lazy(() => webhook1Schema)),
-  scrapeOptions: s.optional(s.lazy(() => scrapeOptionsSchema)),
+  webhook: s.optional(s.lazy(() => webhookCrawlRequestSchema)),
+  scrapeOptions: s.optional(s.lazy(() => scrapeOptionsInternalSchema)),
   zeroDataRetention: s.defaulted(s.boolean(), false),
   _keysMap: {
     regexOnFullUrl: "regexOnFullURL",
   },
-});
+};
+
+export const crawlRequestInternalSchema: Schema<CrawlRequest> = s.object<CrawlRequest>(
+  crawlRequestProperties,
+  { additionalProperties: s.json() },
+);
+
+export const crawlRequestSchema: Schema<CrawlRequest> = s.lazySchema(() =>
+  s.object<CrawlRequest>(
+    {
+      ...crawlRequestProperties,
+      url: s.string().check(s.url()),
+      scrapeOptions: s.optional(s.lazy(() => scrapeOptionsSchema)),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

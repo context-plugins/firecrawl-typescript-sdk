@@ -1,12 +1,17 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { type14Schema, type Type14 } from "./type14.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { typeVideoSchema, type TypeVideo } from "./type-video.js";
 
 /** Extract best-quality video from supported video URLs, e.g. YouTube. Returns a signed GCS URL. */
 export type Video = {
-  type: Type14;
+  type: TypeVideo;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const videoSchema: Schema<Video> = s.object<Video>({
-  type: type14Schema,
-});
+export const videoSchema: Schema<Video> = s.object<Video>(
+  {
+    type: typeVideoSchema,
+  },
+  { additionalProperties: s.json() },
+);

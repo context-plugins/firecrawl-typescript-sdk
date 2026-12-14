@@ -1,16 +1,21 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { auditMetadataSchema, type AuditMetadata } from "./audit-metadata.js";
-import { locationSchema, type Location } from "./location.js";
-import { parserSchema, type Parser } from "./parser.js";
-import { profileSchema, type Profile } from "./profile.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { auditMetadataInternalSchema, auditMetadataSchema, type AuditMetadata } from "./audit-metadata.js";
+import { locationInternalSchema, locationSchema, type Location } from "./location.js";
+import { parserInternalSchema, parserSchema, type Parser } from "./parser.js";
+import { profileInternalSchema, profileSchema, type Profile } from "./profile.js";
 import { Proxy, proxySchema } from "./proxy.js";
 import {
+  threatProtectionOverrideInternalSchema,
   threatProtectionOverrideSchema,
   type ThreatProtectionOverride,
 } from "./threat-protection-override.js";
-import { actionSchema, type Action } from "./unions/action.js";
-import { format1Schema, type Format1 } from "./unions/format1.js";
+import { actionInternalSchema, actionSchema, type Action } from "./unions/action.js";
+import {
+  formatScrapeOptionsInternalSchema,
+  formatScrapeOptionsSchema,
+  type FormatScrapeOptions,
+} from "./unions/format-scrape-options.js";
 import { redactPiiSchema, type RedactPii } from "./unions/redact-pii.js";
 
 export type ScrapeOptions = {
@@ -20,7 +25,7 @@ export type ScrapeOptions = {
    * schema: {...} }`). Some formats require specific options to be set. Example: `['markdown', {
    * type: 'json', schema: {...} }]`.
    */
-  formats?: Format1[];
+  formats?: FormatScrapeOptions[];
   /**
    * Only return the main content of the page excluding headers, navs, footers, etc. This is a
    * deterministic HTML-level filter applied before markdown is generated; no LLM is involved.
@@ -169,10 +174,12 @@ export type ScrapeOptions = {
    * organization.
    */
   auditMetadata?: AuditMetadata;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const scrapeOptionsSchema: Schema<ScrapeOptions> = s.object<ScrapeOptions>({
-  formats: s.optional(s.array(s.lazy(() => format1Schema))),
+const scrapeOptionsProperties: s.Shape<ScrapeOptions> = {
+  formats: s.optional(s.array(s.lazy(() => formatScrapeOptionsInternalSchema))),
   onlyMainContent: s.defaulted(s.boolean(), true),
   onlyCleanContent: s.defaulted(s.boolean(), false),
   includeTags: s.optional(s.array(s.string())),
@@ -184,19 +191,41 @@ export const scrapeOptionsSchema: Schema<ScrapeOptions> = s.object<ScrapeOptions
   mobile: s.defaulted(s.boolean(), false),
   skipTlsVerification: s.defaulted(s.boolean(), true),
   timeout: s.defaulted(s.int(), 60000),
-  parsers: s.optional(s.array(s.lazy(() => parserSchema))),
-  actions: s.optional(s.array(s.lazy(() => actionSchema))),
-  location: s.optional(s.lazy(() => locationSchema)),
+  parsers: s.optional(s.array(s.lazy(() => parserInternalSchema))),
+  actions: s.optional(s.array(s.lazy(() => actionInternalSchema))),
+  location: s.optional(s.lazy(() => locationInternalSchema)),
   removeBase64Images: s.defaulted(s.boolean(), true),
   blockAds: s.defaulted(s.boolean(), true),
   proxy: s.defaulted(proxySchema, Proxy.Auto),
   storeInCache: s.defaulted(s.boolean(), true),
   lockdown: s.defaulted(s.boolean(), false),
   redactPii: s.optional(s.lazy(() => redactPiiSchema)),
-  profile: s.optional(s.lazy(() => profileSchema)),
-  threatProtection: s.optional(s.lazy(() => threatProtectionOverrideSchema)),
-  auditMetadata: s.optional(s.lazy(() => auditMetadataSchema)),
+  profile: s.optional(s.lazy(() => profileInternalSchema)),
+  threatProtection: s.optional(s.lazy(() => threatProtectionOverrideInternalSchema)),
+  auditMetadata: s.optional(s.lazy(() => auditMetadataInternalSchema)),
   _keysMap: {
     redactPii: "redactPII",
   },
-});
+};
+
+export const scrapeOptionsInternalSchema: Schema<ScrapeOptions> = s.object<ScrapeOptions>(
+  scrapeOptionsProperties,
+  { additionalProperties: s.json() },
+);
+
+export const scrapeOptionsSchema: Schema<ScrapeOptions> = s.lazySchema(() =>
+  s.object<ScrapeOptions>(
+    {
+      ...scrapeOptionsProperties,
+      formats: s.optional(s.array(s.lazy(() => formatScrapeOptionsSchema))),
+      timeout: s.defaulted(s.int().check(s.gte(1000), s.lte(300000)), 60000),
+      parsers: s.optional(s.array(s.lazy(() => parserSchema))),
+      actions: s.optional(s.array(s.lazy(() => actionSchema))),
+      location: s.optional(s.lazy(() => locationSchema)),
+      profile: s.optional(s.lazy(() => profileSchema)),
+      threatProtection: s.optional(s.lazy(() => threatProtectionOverrideSchema)),
+      auditMetadata: s.optional(s.lazy(() => auditMetadataSchema)),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

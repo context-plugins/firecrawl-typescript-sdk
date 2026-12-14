@@ -1,13 +1,14 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { enterpriseSchema, type Enterprise } from "./enterprise.js";
-import { scrapeOptionsSchema, type ScrapeOptions } from "./scrape-options.js";
+import { scrapeOptionsInternalSchema, scrapeOptionsSchema, type ScrapeOptions } from "./scrape-options.js";
 import {
+  threatProtectionOverrideInternalSchema,
   threatProtectionOverrideSchema,
   type ThreatProtectionOverride,
 } from "./threat-protection-override.js";
 import { categorySchema, type Category } from "./unions/category.js";
-import { source1Schema, type Source1 } from "./unions/source1.js";
+import { sourceSearchRequestSchema, type SourceSearchRequest } from "./unions/source-search-request.js";
 
 export type SearchRequest = {
   /** The search query */
@@ -21,7 +22,7 @@ export type SearchRequest = {
   /**
    * Sources to search. Will determine the arrays available in the response. Defaults to ['web'].
    */
-  sources?: Source1[];
+  sources?: SourceSearchRequest[];
   /**
    * Categories to filter results by. Defaults to [], which means results will not be filtered by
    * any categories.
@@ -94,12 +95,14 @@ export type SearchRequest = {
    * be set to `off`.
    */
   threatProtection?: ThreatProtectionOverride;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const searchRequestSchema: Schema<SearchRequest> = s.object<SearchRequest>({
+const searchRequestProperties: s.Shape<SearchRequest> = {
   query: s.string(),
   limit: s.defaulted(s.int(), 10),
-  sources: s.optional(s.array(s.lazy(() => source1Schema))),
+  sources: s.optional(s.array(s.lazy(() => sourceSearchRequestSchema))),
   categories: s.optional(s.array(s.lazy(() => categorySchema))),
   includeDomains: s.optional(s.array(s.string())),
   excludeDomains: s.optional(s.array(s.string())),
@@ -111,9 +114,29 @@ export const searchRequestSchema: Schema<SearchRequest> = s.object<SearchRequest
   ignoreInvalidUrLs: s.defaulted(s.boolean(), false),
   highlights: s.defaulted(s.boolean(), true),
   enterprise: s.optional(s.array(s.lazy(() => enterpriseSchema))),
-  scrapeOptions: s.optional(s.lazy(() => scrapeOptionsSchema)),
-  threatProtection: s.optional(s.lazy(() => threatProtectionOverrideSchema)),
+  scrapeOptions: s.optional(s.lazy(() => scrapeOptionsInternalSchema)),
+  threatProtection: s.optional(s.lazy(() => threatProtectionOverrideInternalSchema)),
   _keysMap: {
     ignoreInvalidUrLs: "ignoreInvalidURLs",
   },
-});
+};
+
+export const searchRequestInternalSchema: Schema<SearchRequest> = s.object<SearchRequest>(
+  searchRequestProperties,
+  { additionalProperties: s.json() },
+);
+
+export const searchRequestSchema: Schema<SearchRequest> = s.lazySchema(() =>
+  s.object<SearchRequest>(
+    {
+      ...searchRequestProperties,
+      query: s.string().check(s.maxLength(500)),
+      limit: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 10),
+      includeDomains: s.optional(s.array(s.string().check(s.hostname()))),
+      excludeDomains: s.optional(s.array(s.string().check(s.hostname()))),
+      scrapeOptions: s.optional(s.lazy(() => scrapeOptionsSchema)),
+      threatProtection: s.optional(s.lazy(() => threatProtectionOverrideSchema)),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

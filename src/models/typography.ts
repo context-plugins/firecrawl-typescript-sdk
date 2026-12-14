@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { fontFamiliesSchema, type FontFamilies } from "./font-families.js";
 import { fontSizesSchema, type FontSizes } from "./font-sizes.js";
 import { fontWeightsSchema, type FontWeights } from "./font-weights.js";
@@ -15,11 +15,16 @@ export type Typography = {
   fontWeights?: FontWeights;
   /** Line height values for different text types. */
   lineHeights?: LineHeights;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const typographySchema: Schema<Typography> = s.object<Typography>({
-  fontFamilies: s.optional(s.lazy(() => fontFamiliesSchema)),
-  fontSizes: s.optional(s.lazy(() => fontSizesSchema)),
-  fontWeights: s.optional(s.lazy(() => fontWeightsSchema)),
-  lineHeights: s.optional(s.lazy(() => lineHeightsSchema)),
-});
+export const typographySchema: Schema<Typography> = s.object<Typography>(
+  {
+    fontFamilies: s.optional(s.lazy(() => fontFamiliesSchema)),
+    fontSizes: s.optional(s.lazy(() => fontSizesSchema)),
+    fontWeights: s.optional(s.lazy(() => fontWeightsSchema)),
+    lineHeights: s.optional(s.lazy(() => lineHeightsSchema)),
+  },
+  { additionalProperties: s.json() },
+);

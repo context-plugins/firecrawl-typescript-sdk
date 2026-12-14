@@ -1,6 +1,6 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { event1Schema, type Event1 } from "./event1.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { eventWebhookSchema, type EventWebhook } from "./event-webhook.js";
 
 /** A webhook specification object. */
 export type Webhook = {
@@ -16,12 +16,17 @@ export type Webhook = {
   /** Custom metadata that will be included in all webhook payloads for this crawl */
   metadata?: Record<string, unknown>;
   /** Type of events that should be sent to the webhook URL. (default: all) */
-  events?: Event1[];
+  events?: EventWebhook[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const webhookSchema: Schema<Webhook> = s.object<Webhook>({
-  url: s.string(),
-  headers: s.optional(s.record(s.string(), s.string())),
-  metadata: s.optional(s.record(s.string(), s.unknown())),
-  events: s.optional(s.array(s.lazy(() => event1Schema))),
-});
+export const webhookSchema: Schema<Webhook> = s.object<Webhook>(
+  {
+    url: s.string(),
+    headers: s.optional(s.record(s.string(), s.string())),
+    metadata: s.optional(s.record(s.string(), s.unknown())),
+    events: s.optional(s.array(s.lazy(() => eventWebhookSchema))),
+  },
+  { additionalProperties: s.json() },
+);

@@ -1,16 +1,21 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { auditMetadataSchema, type AuditMetadata } from "./audit-metadata.js";
-import { locationSchema, type Location } from "./location.js";
-import { parserSchema, type Parser } from "./parser.js";
-import { profileSchema, type Profile } from "./profile.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { auditMetadataInternalSchema, auditMetadataSchema, type AuditMetadata } from "./audit-metadata.js";
+import { locationInternalSchema, locationSchema, type Location } from "./location.js";
+import { parserInternalSchema, parserSchema, type Parser } from "./parser.js";
+import { profileInternalSchema, profileSchema, type Profile } from "./profile.js";
 import { Proxy, proxySchema } from "./proxy.js";
 import {
+  threatProtectionOverrideInternalSchema,
   threatProtectionOverrideSchema,
   type ThreatProtectionOverride,
 } from "./threat-protection-override.js";
-import { actionSchema, type Action } from "./unions/action.js";
-import { format1Schema, type Format1 } from "./unions/format1.js";
+import { actionInternalSchema, actionSchema, type Action } from "./unions/action.js";
+import {
+  formatScrapeOptionsInternalSchema,
+  formatScrapeOptionsSchema,
+  type FormatScrapeOptions,
+} from "./unions/format-scrape-options.js";
 import { redactPiiSchema, type RedactPii } from "./unions/redact-pii.js";
 import { webhookSchema, type Webhook } from "./webhook.js";
 
@@ -37,7 +42,7 @@ export type BatchScrapeRequest = {
    * schema: {...} }`). Some formats require specific options to be set. Example: `['markdown', {
    * type: 'json', schema: {...} }]`.
    */
-  formats?: Format1[];
+  formats?: FormatScrapeOptions[];
   /**
    * Only return the main content of the page excluding headers, navs, footers, etc. This is a
    * deterministic HTML-level filter applied before markdown is generated; no LLM is involved.
@@ -193,14 +198,16 @@ export type BatchScrapeRequest = {
    * @default false
    */
   zeroDataRetention?: boolean;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const batchScrapeRequestSchema: Schema<BatchScrapeRequest> = s.object<BatchScrapeRequest>({
+const batchScrapeRequestProperties: s.Shape<BatchScrapeRequest> = {
   urls: s.array(s.string()),
   webhook: s.optional(s.lazy(() => webhookSchema)),
   maxConcurrency: s.optional(s.int()),
   ignoreInvalidUrLs: s.defaulted(s.boolean(), true),
-  formats: s.optional(s.array(s.lazy(() => format1Schema))),
+  formats: s.optional(s.array(s.lazy(() => formatScrapeOptionsInternalSchema))),
   onlyMainContent: s.defaulted(s.boolean(), true),
   onlyCleanContent: s.defaulted(s.boolean(), false),
   includeTags: s.optional(s.array(s.string())),
@@ -212,21 +219,44 @@ export const batchScrapeRequestSchema: Schema<BatchScrapeRequest> = s.object<Bat
   mobile: s.defaulted(s.boolean(), false),
   skipTlsVerification: s.defaulted(s.boolean(), true),
   timeout: s.defaulted(s.int(), 60000),
-  parsers: s.optional(s.array(s.lazy(() => parserSchema))),
-  actions: s.optional(s.array(s.lazy(() => actionSchema))),
-  location: s.optional(s.lazy(() => locationSchema)),
+  parsers: s.optional(s.array(s.lazy(() => parserInternalSchema))),
+  actions: s.optional(s.array(s.lazy(() => actionInternalSchema))),
+  location: s.optional(s.lazy(() => locationInternalSchema)),
   removeBase64Images: s.defaulted(s.boolean(), true),
   blockAds: s.defaulted(s.boolean(), true),
   proxy: s.defaulted(proxySchema, Proxy.Auto),
   storeInCache: s.defaulted(s.boolean(), true),
   lockdown: s.defaulted(s.boolean(), false),
   redactPii: s.optional(s.lazy(() => redactPiiSchema)),
-  profile: s.optional(s.lazy(() => profileSchema)),
-  threatProtection: s.optional(s.lazy(() => threatProtectionOverrideSchema)),
-  auditMetadata: s.optional(s.lazy(() => auditMetadataSchema)),
+  profile: s.optional(s.lazy(() => profileInternalSchema)),
+  threatProtection: s.optional(s.lazy(() => threatProtectionOverrideInternalSchema)),
+  auditMetadata: s.optional(s.lazy(() => auditMetadataInternalSchema)),
   zeroDataRetention: s.defaulted(s.boolean(), false),
   _keysMap: {
     ignoreInvalidUrLs: "ignoreInvalidURLs",
     redactPii: "redactPII",
   },
-});
+};
+
+export const batchScrapeRequestInternalSchema: Schema<BatchScrapeRequest> = s.object<BatchScrapeRequest>(
+  batchScrapeRequestProperties,
+  { additionalProperties: s.json() },
+);
+
+export const batchScrapeRequestSchema: Schema<BatchScrapeRequest> = s.lazySchema(() =>
+  s.object<BatchScrapeRequest>(
+    {
+      ...batchScrapeRequestProperties,
+      urls: s.array(s.string().check(s.url())),
+      formats: s.optional(s.array(s.lazy(() => formatScrapeOptionsSchema))),
+      timeout: s.defaulted(s.int().check(s.gte(1000), s.lte(300000)), 60000),
+      parsers: s.optional(s.array(s.lazy(() => parserSchema))),
+      actions: s.optional(s.array(s.lazy(() => actionSchema))),
+      location: s.optional(s.lazy(() => locationSchema)),
+      profile: s.optional(s.lazy(() => profileSchema)),
+      threatProtection: s.optional(s.lazy(() => threatProtectionOverrideSchema)),
+      auditMetadata: s.optional(s.lazy(() => auditMetadataSchema)),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

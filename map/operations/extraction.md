@@ -15,7 +15,7 @@ Accessor: `client.extraction` · Source: `src/resources/extraction.ts` · 2 oper
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ExtractResponse`
 - **Error**: `FirecrawlApiError` with `kind: "api"`, an instance of `Extraction.ExtractDataError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"extract400Error1"` [400] `Extract400Error1` · `"extract500Error1"` [500] `Extract500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"extract400ErrorExtractData"` [400] `Extract400ErrorExtractData` · `"extract500ErrorExtractData"` [500] `Extract500ErrorExtractData` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Extraction.ExtractDataRequest` (1):
 
@@ -27,8 +27,8 @@ Accessor: `client.extraction` · Source: `src/resources/extraction.ts` · 2 oper
 | --- | --- | --- |
 | `ExtractRequest` | `extractRequestSchema` | `src/models/extract-request.ts` |
 | `ExtractResponse` | `extractResponseSchema` | `src/models/extract-response.ts` |
-| `Extract400Error1` | `extract400Error1Schema` | `src/models/extract400-error1.ts` |
-| `Extract500Error1` | `extract500Error1Schema` | `src/models/extract500-error1.ts` |
+| `Extract400ErrorExtractData` | `extract400ErrorExtractDataSchema` | `src/models/extract400-error-extract-data.ts` |
+| `Extract500ErrorExtractData` | `extract500ErrorExtractDataSchema` | `src/models/extract500-error-extract-data.ts` |
 
 ### getExtractStatus
 

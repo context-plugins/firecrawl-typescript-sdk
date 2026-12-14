@@ -1,12 +1,17 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { type25Schema, type Type25 } from "./type25.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { typeScrapeSchema, type TypeScrape } from "./type-scrape.js";
 
 export type Scrape = {
   /** Scrape the current page content, returns the url and the html. */
-  type: Type25;
+  type: TypeScrape;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const scrapeSchema: Schema<Scrape> = s.object<Scrape>({
-  type: type25Schema,
-});
+export const scrapeSchema: Schema<Scrape> = s.object<Scrape>(
+  {
+    type: typeScrapeSchema,
+  },
+  { additionalProperties: s.json() },
+);

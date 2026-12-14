@@ -1,11 +1,16 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { status7Schema, type Status7 } from "./status7.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { statusCancelledSchema, type StatusCancelled } from "./status-cancelled.js";
 
 export type BatchScrapeResponse = {
-  status?: Status7;
+  status?: StatusCancelled;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const batchScrapeResponseSchema: Schema<BatchScrapeResponse> = s.object<BatchScrapeResponse>({
-  status: s.optional(s.lazy(() => status7Schema)),
-});
+export const batchScrapeResponseSchema: Schema<BatchScrapeResponse> = s.object<BatchScrapeResponse>(
+  {
+    status: s.optional(s.lazy(() => statusCancelledSchema)),
+  },
+  { additionalProperties: s.json() },
+);

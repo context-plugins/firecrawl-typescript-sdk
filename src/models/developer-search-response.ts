@@ -1,7 +1,11 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { coverageSchema, type Coverage } from "./coverage.js";
-import { developerSearchResultSchema, type DeveloperSearchResult } from "./developer-search-result.js";
+import {
+  developerSearchResultInternalSchema,
+  developerSearchResultSchema,
+  type DeveloperSearchResult,
+} from "./developer-search-result.js";
 import { repoSchema, type Repo } from "./repo.js";
 import { sourceSchema, type Source } from "./source.js";
 
@@ -30,14 +34,28 @@ export type DeveloperSearchResponse = {
    * distinguishes an id that is not in the index from a query that simply found nothing.
    */
   sources?: Source[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const developerSearchResponseSchema: Schema<DeveloperSearchResponse> =
-  s.object<DeveloperSearchResponse>({
-    success: s.optional(s.boolean()),
-    results: s.optional(s.array(s.lazy(() => developerSearchResultSchema))),
-    coverage: s.optional(s.lazy(() => coverageSchema)),
-    reranked: s.optional(s.boolean()),
-    repos: s.optional(s.array(s.lazy(() => repoSchema))),
-    sources: s.optional(s.array(s.lazy(() => sourceSchema))),
-  });
+const developerSearchResponseProperties: s.Shape<DeveloperSearchResponse> = {
+  success: s.optional(s.boolean()),
+  results: s.optional(s.array(s.lazy(() => developerSearchResultInternalSchema))),
+  coverage: s.optional(s.lazy(() => coverageSchema)),
+  reranked: s.optional(s.boolean()),
+  repos: s.optional(s.array(s.lazy(() => repoSchema))),
+  sources: s.optional(s.array(s.lazy(() => sourceSchema))),
+};
+
+export const developerSearchResponseInternalSchema: Schema<DeveloperSearchResponse> =
+  s.object<DeveloperSearchResponse>(developerSearchResponseProperties, { additionalProperties: s.json() });
+
+export const developerSearchResponseSchema: Schema<DeveloperSearchResponse> = s.lazySchema(() =>
+  s.object<DeveloperSearchResponse>(
+    {
+      ...developerSearchResponseProperties,
+      results: s.optional(s.array(s.lazy(() => developerSearchResultSchema))),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

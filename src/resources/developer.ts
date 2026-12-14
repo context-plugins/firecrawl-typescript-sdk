@@ -1,20 +1,22 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import type { Schema } from "../core/validation/schema.js";
 import {
-  developerSearchResponseSchema,
+  developerSearchResponseInternalSchema,
   type DeveloperSearchResponse,
 } from "../models/developer-search-response.js";
 import {
-  searchDeveloperRequestSchema,
+  searchDeveloperRequestInternalSchema,
   type SearchDeveloperRequest,
 } from "../models/search-developer-request.js";
 import { skillsSchema, type Skills } from "../models/skills.js";
-import { types1Schema, type Types1 } from "../models/types1.js";
+import { typesDocSchema, type TypesDoc } from "../models/types-doc.js";
 import type { Servers } from "../servers.js";
 
 export class Developer {
@@ -53,7 +55,7 @@ export class Developer {
         query: [
           { name: "query", value: request.query, schema: s.string() },
           { name: "k", value: request.k, schema: s.defaulted(s.int(), 10) },
-          { name: "types", value: request.types, schema: s.optional(s.array(s.lazy(() => types1Schema))) },
+          { name: "types", value: request.types, schema: s.optional(s.array(s.lazy(() => typesDocSchema))) },
           { name: "repos", value: request.repos, schema: s.optional(s.array(s.string())) },
           { name: "sources", value: request.sources, schema: s.optional(s.array(s.string())) },
           { name: "skills", value: request.skills, schema: s.optional(s.lazy(() => skillsSchema)) },
@@ -70,7 +72,7 @@ export class Developer {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: developerSearchResponseSchema },
+        success: { kind: "json", schema: developerSearchResponseInternalSchema },
         errorFactory: Developer.DeveloperSearchError,
       },
       options,
@@ -101,10 +103,10 @@ export class Developer {
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: searchDeveloperRequestSchema },
+        body: { kind: "json", value: request.body, schema: searchDeveloperRequestInternalSchema },
       },
       {
-        success: { kind: "json", schema: developerSearchResponseSchema },
+        success: { kind: "json", schema: developerSearchResponseInternalSchema },
         errorFactory: Developer.DeveloperSearchPostError,
       },
       options,
@@ -122,7 +124,7 @@ export namespace Developer {
      * Result kinds to search. Defaults to all four. Accepts a repeated parameter
      * (`types=issue&types=pull_request`) or one comma-separated value (`types=issue,pull_request`).
      */
-    types?: Types1[];
+    types?: TypesDoc[];
     /**
      * Repository slugs to scope the repository half of the index to, such as `firecrawl/firecrawl`.
      * Applies to the `issue`, `pull_request`, and `readme` types only. Sent together with
@@ -181,13 +183,32 @@ export namespace Developer {
     fork?: boolean;
   };
 
+  export const developerSearchRequestSchema: Schema<DeveloperSearchRequest> = s.lazySchema(() =>
+    s.object<DeveloperSearchRequest>({
+      query: s.string().check(s.minLength(1)),
+      k: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 10),
+      types: s.optional(s.array(s.lazy(() => typesDocSchema))),
+      repos: s.optional(s.array(s.string())),
+      sources: s.optional(s.array(s.string().check(s.minLength(1), s.maxLength(512))).check(s.maxLength(20))),
+      skills: s.optional(s.lazy(() => skillsSchema)),
+      passages: s.defaulted(s.int().check(s.gte(1), s.lte(5)), 1),
+      language: s.optional(s.string()),
+      topic: s.optional(s.string()),
+      license: s.optional(s.string()),
+      minStars: s.optional(s.int().check(s.gte(0))),
+      maxStars: s.optional(s.int().check(s.gte(0))),
+      archived: s.optional(s.boolean()),
+      fork: s.optional(s.boolean()),
+    }),
+  );
+
   export class DeveloperSearchError extends ApiError {
-    declare readonly payload: ErrorPayload<
+    declare readonly payload:
       | Declared<"error400", undefined>
       | Declared<"error401", undefined>
       | Declared<"error429", undefined>
       | Declared<"error500", undefined>
-    >;
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<DeveloperSearchError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },
@@ -202,12 +223,12 @@ export namespace Developer {
   };
 
   export class DeveloperSearchPostError extends ApiError {
-    declare readonly payload: ErrorPayload<
+    declare readonly payload:
       | Declared<"error400", undefined>
       | Declared<"error401", undefined>
       | Declared<"error429", undefined>
       | Declared<"error500", undefined>
-    >;
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<DeveloperSearchPostError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },

@@ -1,10 +1,11 @@
-import type { TokenProvider } from "./core/auth/credentials.js";
+import type { SecretProvider } from "./core/auth/credentials.js";
 import type { CoreClientOptions } from "./core/client-options.js";
 
 export type ClientOptions = SdkClientOptions & CoreClientOptions;
 
 type SdkClientOptions = ServerOptions & {
-  readonly bearerAuth?: TokenProvider | undefined;
+  /** Unset, it is read from `FIRECRAWL_API_BEARER_AUTH`. */
+  readonly bearerAuth?: SecretProvider | undefined;
 };
 
 type ServerOptions = {

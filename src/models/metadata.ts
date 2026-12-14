@@ -1,9 +1,9 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { anyOtherMetadataSchema, type AnyOtherMetadata } from "./unions/any-other-metadata.js";
 import { descriptionSchema, type Description } from "./unions/description.js";
 import { keywordsSchema, type Keywords } from "./unions/keywords.js";
-import { language1Schema, type Language1 } from "./unions/language1.js";
+import { languageMetadataSchema, type LanguageMetadata } from "./unions/language-metadata.js";
 import { titleSchema, type Title } from "./unions/title.js";
 
 export type Metadata = {
@@ -12,7 +12,7 @@ export type Metadata = {
   /** Description extracted from the page, can be a string or array of strings */
   description?: Description;
   /** Language extracted from the page, can be a string or array of strings */
-  language?: Language1 | null;
+  language?: LanguageMetadata | null;
   /**
    * The original URL that was requested. May differ from the page's final URL if redirects
    * occurred.
@@ -46,12 +46,14 @@ export type Metadata = {
    * concurrencyLimited is true.
    */
   concurrencyQueueDurationMs?: number;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const metadataSchema: Schema<Metadata> = s.object<Metadata>({
+const metadataProperties: s.Shape<Metadata> = {
   title: s.optional(s.lazy(() => titleSchema)),
   description: s.optional(s.lazy(() => descriptionSchema)),
-  language: s.optionalNullable(s.lazy(() => language1Schema)),
+  language: s.optionalNullable(s.lazy(() => languageMetadataSchema)),
   sourceUrl: s.optional(s.string()),
   url: s.optional(s.string()),
   keywords: s.optional(s.lazy(() => keywordsSchema)),
@@ -68,4 +70,19 @@ export const metadataSchema: Schema<Metadata> = s.object<Metadata>({
     sourceUrl: "sourceURL",
     anyOtherMetadata: "<any other metadata>",
   },
+};
+
+export const metadataInternalSchema: Schema<Metadata> = s.object<Metadata>(metadataProperties, {
+  additionalProperties: s.json(),
 });
+
+export const metadataSchema: Schema<Metadata> = s.lazySchema(() =>
+  s.object<Metadata>(
+    {
+      ...metadataProperties,
+      sourceUrl: s.optional(s.string().check(s.url())),
+      url: s.optional(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);

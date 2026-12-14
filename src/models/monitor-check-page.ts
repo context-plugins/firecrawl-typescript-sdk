@@ -1,15 +1,15 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { diffSchema, type Diff } from "./diff.js";
 import { monitorPageJudgmentSchema, type MonitorPageJudgment } from "./monitor-page-judgment.js";
 import { snapshotSchema, type Snapshot } from "./snapshot.js";
-import { status3Schema, type Status3 } from "./status3.js";
+import { statusSameSchema, type StatusSame } from "./status-same.js";
 
 export type MonitorCheckPage = {
   id?: string;
   targetId?: string;
   url?: string;
-  status?: Status3;
+  status?: StatusSame;
   previousScrapeId?: string | null;
   currentScrapeId?: string | null;
   statusCode?: number | null;
@@ -35,13 +35,15 @@ export type MonitorCheckPage = {
    */
   snapshot?: Snapshot | null;
   createdAt?: Date;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const monitorCheckPageSchema: Schema<MonitorCheckPage> = s.object<MonitorCheckPage>({
+const monitorCheckPageProperties: s.Shape<MonitorCheckPage> = {
   id: s.optional(s.string()),
   targetId: s.optional(s.string()),
   url: s.optional(s.string()),
-  status: s.optional(s.lazy(() => status3Schema)),
+  status: s.optional(s.lazy(() => statusSameSchema)),
   previousScrapeId: s.optionalNullable(s.string()),
   currentScrapeId: s.optionalNullable(s.string()),
   statusCode: s.optionalNullable(s.int()),
@@ -51,4 +53,19 @@ export const monitorCheckPageSchema: Schema<MonitorCheckPage> = s.object<Monitor
   diff: s.optionalNullable(s.lazy(() => diffSchema)),
   snapshot: s.optionalNullable(s.lazy(() => snapshotSchema)),
   createdAt: s.optional(s.dateTime()),
-});
+};
+
+export const monitorCheckPageInternalSchema: Schema<MonitorCheckPage> = s.object<MonitorCheckPage>(
+  monitorCheckPageProperties,
+  { additionalProperties: s.json() },
+);
+
+export const monitorCheckPageSchema: Schema<MonitorCheckPage> = s.lazySchema(() =>
+  s.object<MonitorCheckPage>(
+    {
+      ...monitorCheckPageProperties,
+      url: s.optional(s.string().check(s.url())),
+    },
+    { additionalProperties: s.json() },
+  ),
+);
